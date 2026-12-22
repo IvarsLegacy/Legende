@@ -519,6 +519,12 @@ namespace Legende
 			}
 			if (d.news.reach == 0) strength *= 0.6f;  // local talk: the rest of the hold hears less
 		}
+		// love life and friendships: nobody cares about a nobody's heart (user, 23.12.). Below fame 80 only witnesses know,
+		// up to 300 the talk grows; other holds only care from fame 250
+		if (IsRelationshipDeed(d)) {
+			strength *= std::clamp((d.fameAtTime - 80.0f) / 220.0f, 0.0f, 1.0f);
+			if (strength <= 0 || (hops > 0 && d.fameAtTime < 250.0f)) return 0;
+		}
 		double arrival = hops * data.world.daysPerHop[tempo];
 		if (t < arrival) return 0;
 		double sat = data.world.saturation[tempo] * (1.0 + hops * 0.5);

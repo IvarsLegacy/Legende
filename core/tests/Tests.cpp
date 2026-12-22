@@ -529,6 +529,24 @@ int main(int argc, char** argv)
 	{
 		std::printf("[R] Beziehungsgeruechte\n");
 		Core c = base;
+		{  // a nobody: only the witnesses know, nobody else cares
+			Core n = base;
+			auto nid = n.RecordAct("affair_discovered", 10.0, Hold::WR, { 0x700 });
+			int heard = 0;
+			for (std::uint32_t k = 0; k < 400; ++k) heard += !n.StoriesHeard(Npc(0x1000 + k, Hold::WR), 30.0).empty();
+			CHECK(heard == 0 && !n.StoriesHeard(Npc(0x700, Hold::WR), 11.0).empty() && n.Gossip(Hold::WR, 30.0).empty(), "unknown: nobody talks about it (%d, deed %u)", heard, nid);
+			Core m2 = base;
+			m2.state.fame = 150;
+			m2.RecordAct("affair_discovered", 10.0, Hold::WR, { 0x700 });
+			int wr2 = 0, re2 = 0;
+			for (std::uint32_t k = 0; k < 400; ++k) {
+				wr2 += !m2.StoriesHeard(Npc(0x1000 + k, Hold::WR), 16.0).empty();
+				re2 += !m2.StoriesHeard(Npc(0x1000 + k, Hold::RE), 16.0).empty();
+			}
+			std::printf("    Ruhm 150: Weisslauf %d/400, Reach %d/400\n", wr2, re2);
+			CHECK(wr2 > 10 && re2 == 0, "a bit known: talk in the hold only");
+		}
+		c.state.fame = 400;  // well known: it spreads
 		// seen affair in Whiterun: the betrayed wife (0x700) saw it, a stranger in Whiterun hears later, Markarth (one hop) a bit
 		const std::uint32_t wife = 0x700;
 		auto id = c.RecordAct("affair_discovered", 10.0, Hold::WR, { wife });
@@ -559,6 +577,7 @@ int main(int argc, char** argv)
 		CHECK(m.Gossip(Hold::RI, 20.0).empty() && !m.StoriesHeard(Npc(0x800, Hold::RI), 6.0).empty(), "marriage: story, not gossip (%u)", mid);
 		// friendliness: rogues like a bad name as a mate, decent people do not
 		Core e = base;
+		e.state.fame = 400;
 		for (int i = 0; i < 12; ++i) e.RecordAct("partner_mistreated", 2.0 + i, Hold::RI, { 0x900 });
 		e.RecordAct("friend_betrayed", 3.0, Hold::RI, { 0x900 });
 		Listener thief = Npc(0x901, Hold::RI, Role::Commoner, -0.6f); thief.factions = kFacThieves;
