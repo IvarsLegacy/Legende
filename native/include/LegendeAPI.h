@@ -16,6 +16,25 @@ namespace LegendeAPI
 	inline constexpr const char*   kPluginName = "LegendeCore";
 	inline constexpr std::uint32_t kGiveDrink = 0x4C474444;  // 'LGDD'
 
+	// Relationship stories (Heartbound reads them, Legende 1.0.0+). GetProcAddress(GetModuleHandleA("LegendeCore.dll"), ...):
+	//   int32  Legende_GetHeardStories(uint32 npc, Story* out, int32 max)      stories this NPC has seen or heard, strongest first
+	//   uint32 Legende_RecordActAbout(const char* act, float amount, uint32 about)  like Legende_RecordAct, remembers whom it concerns
+	//   bool   Legende_GetRelationshipMod2(uint32 npc, float* out, int32 count)  out[0..5] as Legende_GetRelationshipMod, out[6] friendliness
+	// acts Heartbound may send: partner_mistreated, heart_broken, devoted_partner, friend_betrayed (HB_FriendChanged is read by Legende itself)
+	// stories reported: marriage, divorce_or_breakup, affair_discovered, affair_married, infidelity, public_indecency, partner_mistreated,
+	//   heart_broken, devoted_partner, best_friend, friend_praise, friendship_ended, friend_betrayed
+	struct Story
+	{
+		std::uint32_t deedId = 0;      // stable per story: apply it once per NPC
+		char          act[24] = {};    // deed key, see above
+		float         strength = 0;    // 0..1 how firmly this NPC believes it (hearsay: spread in her hold x age; seen: age only)
+		float         day = 0;         // GameDaysPassed when it happened
+		std::uint32_t about = 0;       // FormID of the person it concerns (betrayed partner, mistreated friend), 0 = nobody in particular
+		std::uint8_t  witnessed = 0;   // 1 = she saw it herself
+		std::uint8_t  pad[3] = {};
+	};
+	static_assert(sizeof(Story) == 44);
+
 	struct GiveDrink
 	{
 		std::uint32_t giver = 0;     // FormID of the actor who gives (player = 0x14)

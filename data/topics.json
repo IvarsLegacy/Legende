@@ -40,6 +40,7 @@
   "justice":          {"factionStance": {"GuardFaction": 1}},
   "skooma":           {"holdRelevance": {"RI": 1.3}},
   "betrayal":         {"holdRelevance": {"*": 1.2}},
+  "friendship":       {"holdRelevance": {"*": 1.0}, "_doc": "Heartbound friendships (best friend, ended, betrayed)"},
   "praise":           {"stance": 1, "_doc": "paid good word (Effects > Rumours): everyone who hears it approves"}
  },
  "faith": {

@@ -208,7 +208,8 @@ namespace Legende
 	{
 		bool moral = true, transformation = true, outcast = true, news = true, standing = true, greetings = true,
 		     titles = true, gameEffects = true, factionsLetters = true, vampireWerewolf = true, npcBehavior = true, rumourAttacks = true,
-		     relationships = true, rewards = true, notifications = true;
+		     relationships = true, rewards = true, notifications = true,
+		     remarks = true;  // unvoiced remarks as a subtitle line
 		bool statistics = true;     // ETHOS statistics (MCM switch; switching off clears them, like ETHOS)
 		float axisToMoral = 4.0f;   // one axis point = 4 moral points
 		float fameScale = 1.0f;
@@ -276,6 +277,18 @@ namespace Legende
 		float firstAff = 0;        // starting affection on first meeting
 		float firstTrust = 0;
 		float weight = 1;          // 1 - acquaintance (already applied)
+		float friendliness = 0;    // reputation as a friend, apart from romance (rogues like a bad name in a mate), -10..10
+	};
+
+	// a story about the player's relationships that this NPC knows (Heartbound reads these: Legende_GetHeardStories)
+	struct HeardStory
+	{
+		std::uint32_t deedId = 0;
+		std::string   act;              // deed key: affair_discovered, infidelity, partner_mistreated, ...
+		float         strength = 0;     // 0..1: how firmly this NPC believes it (seen = by age only)
+		double        day = 0;          // when it happened
+		std::uint32_t about = 0;        // the person it concerns (betrayed partner, mistreated friend), 0 = nobody in particular
+		bool          witnessed = false;
 	};
 
 	enum class Behavior : std::uint8_t { None, Admire, FanFollow, ChildFollow, Curious, Whisper, Mock, Contempt, ThrowRotten, Fear, StepAside, Suspicion, Hostile, Mob, Worry,
@@ -438,6 +451,13 @@ namespace Legende
 		// target: "vampire" | "werewolf" | "deed:<id>" | "praise"; false (why) if one is already on its way or the target is unknown
 		bool StartRumour(const std::string& target, int tier, Role spreader, Hold h, bool capital, double now, std::string& why);
 		std::vector<std::string> SettleRumours(double now);                       // due rumours -> messages for the player
+
+		// relationship stories (Heartbound): deeds with a love / betrayal / friendship topic
+		static bool IsRelationshipDeed(const Deed& d);
+		std::vector<HeardStory> StoriesHeard(const Listener& l, double now) const;
+		std::vector<DarkRumour> Gossip(Hold h, double now) const;  // bad relationship stories going round in a hold (no attacks)
+		void          SetAbout(std::uint32_t deedId, std::uint32_t who);   // kept in state.stats ("about:<id>"), no save format change
+		std::uint32_t About(std::uint32_t deedId) const;
 
 		// titles -------------------------------------------------------------
 		std::vector<std::string> UnlockedTitles(double now) const;

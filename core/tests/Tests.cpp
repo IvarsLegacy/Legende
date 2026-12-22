@@ -525,6 +525,50 @@ int main(int argc, char** argv)
 		CHECK(pr.Stat("rumours_believed") > 25 && pr.HoldStanding(Hold::WR, 90.0) > 5.0f, "paid praise lifts standing (%d told, %.1f)", pr.Stat("rumours_believed"), pr.HoldStanding(Hold::WR, 90.0));
 	}
 
+	// ---------------------------------------------------------------- relationship stories (Heartbound)
+	{
+		std::printf("[R] Beziehungsgeruechte\n");
+		Core c = base;
+		// seen affair in Whiterun: the betrayed wife (0x700) saw it, a stranger in Whiterun hears later, Markarth (one hop) a bit
+		const std::uint32_t wife = 0x700;
+		auto id = c.RecordAct("affair_discovered", 10.0, Hold::WR, { wife });
+		c.SetAbout(id, wife);
+		CHECK(id && c.About(id) == wife, "about remembered");
+		auto sw = c.StoriesHeard(Npc(wife, Hold::WR), 10.1);
+		CHECK(sw.size() == 1 && sw[0].witnessed && sw[0].about == wife && sw[0].act == "affair_discovered" && sw[0].strength > 0.9f, "the wife knows it at once");
+		int wr = 0, re = 0;
+		for (std::uint32_t n = 0; n < 400; ++n) {
+			wr += !c.StoriesHeard(Npc(0x1000 + n, Hold::WR), 16.0).empty();
+			re += !c.StoriesHeard(Npc(0x1000 + n, Hold::RE), 16.0).empty();
+		}
+		std::printf("    nach 6 Tagen gehoert: Weisslauf %d/400, Reach %d/400\n", wr, re);
+		CHECK(wr > 80 && re > 0 && re < wr, "spreads in Whiterun, less in the Reach");
+		auto g = c.Gossip(Hold::WR, 16.0);
+		CHECK(!g.empty() && g[0].deedId == id, "gossip page lists it");
+		CHECK(c.HoldStanding(Hold::WR, 16.0) < 0, "standing in Whiterun drops (%.1f)", c.HoldStanding(Hold::WR, 16.0));
+		// a counter-rumour weakens it for those who hear it
+		float s0 = 0;
+		for (std::uint32_t n = 0; n < 400 && s0 == 0; ++n) if (auto v = c.StoriesHeard(Npc(0x1000 + n, Hold::WR), 16.0); !v.empty()) s0 = v[0].strength;
+		for (auto& d : c.state.deeds) if (d.id == id) d.news.brisanz *= 0.3f;
+		float s1 = 0;
+		for (std::uint32_t n = 0; n < 400 && s1 == 0; ++n) if (auto v = c.StoriesHeard(Npc(0x1000 + n, Hold::WR), 16.0); !v.empty()) s1 = v[0].strength;
+		CHECK(s1 < s0, "counter-rumour lowers strength (%.2f -> %.2f)", s0, s1);
+		// good stories are no gossip; a marriage is a story
+		Core m = base;
+		auto mid = m.RecordAct("marriage", 5.0, Hold::RI, { 0x800 });
+		CHECK(m.Gossip(Hold::RI, 20.0).empty() && !m.StoriesHeard(Npc(0x800, Hold::RI), 6.0).empty(), "marriage: story, not gossip (%u)", mid);
+		// friendliness: rogues like a bad name as a mate, decent people do not
+		Core e = base;
+		for (int i = 0; i < 12; ++i) e.RecordAct("partner_mistreated", 2.0 + i, Hold::RI, { 0x900 });
+		e.RecordAct("friend_betrayed", 3.0, Hold::RI, { 0x900 });
+		Listener thief = Npc(0x901, Hold::RI, Role::Commoner, -0.6f); thief.factions = kFacThieves;
+		Listener priest = Npc(0x902, Hold::RI, Role::Priest, 0.8f);
+		auto jt = e.Judge(thief, {}, {}, 40.0), jp = e.Judge(priest, {}, {}, 40.0);
+		auto ft = e.Relationship(jt, thief, {}).friendliness, fp = e.Relationship(jp, priest, {}).friendliness;
+		std::printf("    friendliness: Dieb %.1f (score %.2f), Priester %.1f (score %.2f)\n", ft, jt.score, fp, jp.score);
+		CHECK(ft > fp, "a thief likes the rogue more than a priest does");
+	}
+
 	std::printf("\n%d bestanden, %d fehlgeschlagen\n", g_pass, g_fail);
 	return g_fail ? 1 : 0;
 }

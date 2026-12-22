@@ -1,6 +1,7 @@
 // Legende - SKSE entry, Papyrus natives (script LGD_Core), exported C API for Heartbound
 #include "Plugin.h"
 #include "../include/LegendeAPI.h"
+extern "C" __declspec(dllexport) std::uint32_t Legende_RecordActAbout(const char* id, float amount, std::uint32_t about);
 
 #include <spdlog/sinks/basic_file_sink.h>
 
@@ -222,7 +223,34 @@ namespace
 		return false;
 	}
 
-	void DebugBook(SFT*, RE::BSFixedString cmd) { Book::Debug(Str(cmd)); }
+	// test entry: book commands, plus remark:<hex npc> (a passer-by remark now) and about:<act>:<hex npc> (Legende_RecordActAbout)
+	void DebugBook(SFT*, RE::BSFixedString cmd)
+	{
+		const std::string c = Str(cmd);
+		if (c.starts_with("remark:")) {
+			const auto id = static_cast<RE::FormID>(std::strtoul(c.c_str() + 7, nullptr, 16));
+			SKSE::GetTaskInterface()->AddTask([id] {
+				auto a = RE::TESForm::LookupByID<RE::Actor>(id);
+				auto pc = RE::PlayerCharacter::GetSingleton();
+				if (!a || !pc) return;
+				std::scoped_lock l(Lock());
+				auto L = ListenerOf(a);
+				auto J = Engine().Judge(L, PersonalOf(a), PlayerAppearance(), Now());
+				Remarks::Force();
+				Remarks::Passing(a, J, L, 100.0f);
+			});
+			return;
+		}
+		if (c.starts_with("about:")) {
+			const auto colon = c.find(':', 6);
+			if (colon == std::string::npos) return;
+			const std::string act = c.substr(6, colon - 6);
+			const auto id = static_cast<std::uint32_t>(std::strtoul(c.c_str() + colon + 1, nullptr, 16));
+			SKSE::GetTaskInterface()->AddTask([act, id] { Legende_RecordActAbout(act.c_str(), 1.0f, id); });
+			return;
+		}
+		Book::Debug(c);
+	}
 	void DebugEstateMigrate(SFT*) { Estates::DebugRemigrate(); }
 	void DebugMissiveP(SFT*, RE::TESQuest* q, bool done) { DebugMissive(q, done); }
 	// test: set one of Legende's own counters (state.stats, the same keys GetCounter reads); 0 removes it
@@ -558,6 +586,42 @@ extern "C"
 		out[0] = m.charm; out[1] = m.attraction; out[2] = m.initiativeMult; out[3] = m.firstAff; out[4] = m.firstTrust; out[5] = m.weight;
 		return true;
 	}
+	// same as Legende_GetRelationshipMod, plus out[6] = friendliness (reputation as a friend, -10..10); count = size of out
+	__declspec(dllexport) bool Legende_GetRelationshipMod2(std::uint32_t npc, float* out, std::int32_t count)
+	{
+		if (!out || count < 6) return false;
+		auto a = RE::TESForm::LookupByID<RE::Actor>(npc);
+		if (!a) return false;
+		std::scoped_lock l(Lock());
+		auto L = ListenerOf(a);
+		auto ap = PlayerAppearance();
+		auto m = Engine().Relationship(Engine().Judge(L, PersonalOf(a), ap, Now()), L, ap);
+		out[0] = m.charm; out[1] = m.attraction; out[2] = m.initiativeMult; out[3] = m.firstAff; out[4] = m.firstTrust; out[5] = m.weight;
+		if (count > 6) out[6] = m.friendliness;
+		return true;
+	}
+	// relationship stories this NPC knows (seen or heard), strongest first; returns how many were written (LegendeAPI::Story)
+	__declspec(dllexport) std::int32_t Legende_GetHeardStories(std::uint32_t npc, LegendeAPI::Story* out, std::int32_t max)
+	{
+		if (!out || max <= 0) return 0;
+		auto a = RE::TESForm::LookupByID<RE::Actor>(npc);
+		if (!a) return 0;
+		std::scoped_lock l(Lock());
+		const auto stories = Engine().StoriesHeard(ListenerOf(a), Now());
+		std::int32_t n = 0;
+		for (auto& s : stories) {
+			if (n >= max) break;
+			LegendeAPI::Story& o = out[n++];
+			o = {};
+			o.deedId = s.deedId;
+			strncpy_s(o.act, s.act.c_str(), _TRUNCATE);
+			o.strength = s.strength;
+			o.day = static_cast<float>(s.day);
+			o.about = s.about;
+			o.witnessed = s.witnessed ? 1 : 0;
+		}
+		return n;
+	}
 	__declspec(dllexport) float Legende_GetMoral() { std::scoped_lock l(Lock()); return Engine().Moral(); }
 	__declspec(dllexport) float Legende_GetFame() { std::scoped_lock l(Lock()); return Engine().Fame(); }
 	// relationship events from Heartbound become deeds (marriage, affair_discovered, divorce_or_breakup)
@@ -568,19 +632,38 @@ extern "C"
 		auto pc = RE::PlayerCharacter::GetSingleton();
 		return Engine().RecordAct(id, Now(), HoldOfRef(pc), Witnesses(pc), amount);
 	}
+	// the same, remembering whom it concerns (partner_mistreated, friend_betrayed, ...): Legende_GetHeardStories reports it as "about"
+	__declspec(dllexport) std::uint32_t Legende_RecordActAbout(const char* id, float amount, std::uint32_t about)
+	{
+		if (!id) return 0;
+		std::scoped_lock l(Lock());
+		auto pc = RE::PlayerCharacter::GetSingleton();
+		auto wit = Witnesses(pc);
+		if (about && std::find(wit.begin(), wit.end(), about) == wit.end()) wit.push_back(about);  // she knows what happened to her
+		const auto deed = Engine().RecordAct(id, Now(), HoldOfRef(pc), wit, amount);
+		Engine().SetAbout(deed, about);
+		spdlog::info("heartbound: {} about {:08X} -> deed {}", id, about, deed);
+		return deed;
+	}
 }
 
-extern "C" __declspec(dllexport) bool SKSEPlugin_Query(const SKSE::QueryInterface* skse, SKSE::PluginInfo* info)
-{
-	info->infoVersion = SKSE::PluginInfo::kVersion;
-	info->name = "LegendeCore";
-	info->version = kVersion;
-	return !skse->IsEditor() && skse->RuntimeVersion() == REL::Version(1, 5, 97, 0);
-}
+#ifndef LEGENDE_BUILD17  // the 1.7 beta build (native/build17) gets this from the library's plugin rule
+using namespace std::literals;
+// one DLL for SE 1.5.97 and AE 1.6.x: all game addresses come from the Address Library (no fixed offsets),
+// version-dependent structs go through CommonLibSSE-NG's runtime accessors. VR is not supported.
+SKSEPluginInfo(
+	.Version = { 1, 0, 0, 0 },
+	.Name = "LegendeCore"sv,
+	.Author = "LencevioX"sv,
+	.SupportEmail = ""sv,
+	.StructCompatibility = SKSE::StructCompatibility::Independent,
+	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary
+)
+#endif
 
 extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface* skse)
 {
-	if (skse->IsEditor() || skse->RuntimeVersion() != REL::Version(1, 5, 97, 0)) return false;
+	if (skse->IsEditor() || REL::Module::IsVR()) return false;
 	SKSE::Init(skse);
 	SetupLog();
 	auto serial = SKSE::GetSerializationInterface();
@@ -598,6 +681,6 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 			LGD::Drunk::GiveDrink(RE::TESForm::LookupByID<RE::Actor>(g.giver), RE::TESForm::LookupByID<RE::Actor>(g.receiver), g.drink);
 		});
 	});
-	spdlog::info("Legende {} loaded", kVersion);
+	spdlog::info("Legende {} loaded (game {})", kVersion, REL::Module::get().version().string());
 	return true;
 }

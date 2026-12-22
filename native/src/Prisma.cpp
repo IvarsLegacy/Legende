@@ -463,6 +463,12 @@ namespace LGD::Book
 			}
 			if (rows.empty() || rows.back()["group"] != "Stories about you")
 				rows.push_back(Row("Stories about you", "No dark stories about you here", "", "", ""));
+			for (auto& r0 : c.Gossip(here, now)) {
+				auto r = GoRow("Gossip about your heart", RumourLabel(c, "deed:" + std::to_string(r0.deedId)), "sub:rumours:" + PageTarget(r0),
+					"People talk about your love life and your friendships. Friends and lovers who hear it think less of you. Pay someone to tell it differently.",
+					fmt::format("{:.0f} %", r0.strength * 100.0f));
+				rows.push_back(r);
+			}
 			rows.push_back(GoRow("Your good name", "Spread a good word about yourself", "sub:rumours:praise", "A paid good word raises your standing in this hold, if people believe it."));
 		}
 
@@ -739,6 +745,7 @@ namespace LGD::Book
 				{ "World", "Greetings", s.greetings, "Greetings", "Voiced greetings from Skyrim Reputation, depending on your reputation." },
 				{ "World", "Reactions and gestures", s.npcBehavior, "NPCBehavior", "Applause, fleeing, mockery, stepping aside." },
 				{ "World", "Attacks over dark rumours", s.rumourAttacks, "RumourAttacks", "While people say you are a vampire, werewolf or murderer, a bold one may attack. At most once a day per place, never in an inn." },
+				{ "World", "Remarks as subtitles", s.remarks, "Remarks", "What people say about you as you pass, shown as a subtitle line (not voiced yet). Whispered stories, your title, praise and insults." },
 				{ "World", "Gameplay effects", s.gameEffects, "GameEffects", "Prices, bonuses, fleeing and guards depending on your standing." },
 				{ "World", "Factions and courier letters", s.factionsLetters, "FactionsLetters", "Guilds react, letters arrive." },
 				{ "World", "Relationships (Heartbound)", s.relationships, "Relationships", "Your reputation affects Heartbound." },
@@ -844,7 +851,7 @@ namespace LGD::Book
 			} else if (p[0] == "mod" && p.size() > 1) {
 				auto& s = Engine().settings;
 				const std::pair<const char*, bool*> keys[] = { { "Moral", &s.moral }, { "News", &s.news }, { "Standing", &s.standing }, { "Titles", &s.titles },
-					{ "VampireWerewolf", &s.vampireWerewolf }, { "Greetings", &s.greetings }, { "NPCBehavior", &s.npcBehavior }, { "RumourAttacks", &s.rumourAttacks }, { "GameEffects", &s.gameEffects },
+					{ "VampireWerewolf", &s.vampireWerewolf }, { "Greetings", &s.greetings }, { "NPCBehavior", &s.npcBehavior }, { "RumourAttacks", &s.rumourAttacks }, { "Remarks", &s.remarks }, { "GameEffects", &s.gameEffects },
 					{ "FactionsLetters", &s.factionsLetters }, { "Relationships", &s.relationships }, { "Notifications", &s.notifications },
 					{ "Transformation", &s.transformation }, { "Outcast", &s.outcast } };
 				for (auto& [k, v] : keys)  // the test entry (DebugBook) hands the command over in lower case

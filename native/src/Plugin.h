@@ -82,6 +82,15 @@ namespace LGD
 		void        Forget(RE::FormID id);
 		void        Clear();
 	}
+	namespace Remarks  // unvoiced remarks as a HUD subtitle line (Remarks.cpp, data/remarks.json)
+	{
+		void Load(const std::string& dataFolder);
+		void Show(const std::string& speaker, const std::string& text, bool whisper);
+		void React(RE::Actor* a, Legende::Behavior b, const Legende::Judgement& j, const Legende::Listener& l, float dist);
+		void Passing(RE::Actor* a, const Legende::Judgement& j, const Legende::Listener& l, float dist);
+		void Force();  // test: the next React / Passing speaks regardless of chance and rate limits
+		void Clear();
+	}
 	bool IsThaneOf(Legende::Hold h);
 	void SaveModuleSetting(const std::string& key, bool on);  // [Modules] in Legende.ini
 

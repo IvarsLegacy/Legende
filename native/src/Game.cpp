@@ -71,7 +71,7 @@ namespace LGD
 		if (!g_core.settings.notifications || text.empty()) return;
 		// the vanilla notification queue (same path as Debug.Notification), never a direct HUD message
 		using Fn = void(const char*, const char*, bool);
-		static REL::Relocation<Fn> debugNotification{ REL::ID(52050) };  // SE 1.5.97 DebugNotification
+		static REL::Relocation<Fn> debugNotification{ RELOCATION_ID(52050, 52933) };  // DebugNotification (SE, AE)
 		debugNotification(text.c_str(), nullptr, false);
 	}
 
@@ -100,6 +100,7 @@ namespace LGD
 		B("Moral", s.moral); B("Transformation", s.transformation); B("Outcast", s.outcast); B("News", s.news);
 		B("Standing", s.standing); B("Greetings", s.greetings); B("Titles", s.titles); B("GameEffects", s.gameEffects);
 		B("FactionsLetters", s.factionsLetters); B("VampireWerewolf", s.vampireWerewolf); B("NPCBehavior", s.npcBehavior); B("RumourAttacks", s.rumourAttacks);
+		B("Remarks", s.remarks);
 		B("Relationships", s.relationships); B("Rewards", s.rewards); B("Notifications", s.notifications);
 		g_ignoreDeaths = ini.GetBoolValue("Debug", "IgnoreDeaths", false);
 		if (ini.GetBoolValue("Debug", "Verbose", false)) {  // test runs: why people react or not (Game.cpp nearby counters)
@@ -118,6 +119,7 @@ namespace LGD
 		auto err = g_core.data.LoadFolder(kDir + "data");
 		if (!err.empty()) spdlog::error("data: {}", err);
 		Gestures::Load(kDir + "data");
+		Remarks::Load(kDir + "data");
 		Herald::Load(kDir + "data");
 		Letters::Load(kDir + "data");
 		ModLinks::Load(kDir + "data");
@@ -452,9 +454,11 @@ namespace LGD
 				SetRank(a, fBehave, static_cast<int>(b));
 				SendEvent("LGD_React", static_cast<float>(b), a);
 				Gestures::Start(a, b, L, dist);
+				Remarks::React(a, b, J, L, dist);
 				spdlog::info("{} reacts: {} ({})", a->GetDisplayFullName(), BehaviorName(b), LevelName(J.level));
 			} else if (!c.npcInDialogue && !c.npcInCombat && !c.playerInCombat) {
 				Gestures::Passing(a, J.level, L, dist);
+				Remarks::Passing(a, J, L, dist);
 			}
 		};
 		if (only) {
@@ -492,6 +496,9 @@ namespace LGD
 			const double now = Now();
 			g_react[a->GetFormID()] = { now, now, b };
 			SetRank(a, EspFaction(0x801), static_cast<int>(b));
+			auto L = ListenerOf(a);
+			Remarks::Force();
+			Remarks::React(a, b, g_core.Judge(L, PersonalOf(a), PlayerAppearance(), now), L, 100.0f);
 		}
 		SendEvent("LGD_React", static_cast<float>(b), a);
 		Gestures::Start(a, b, ListenerOf(a), a->GetPosition().GetDistance(pc->GetPosition()));
@@ -698,6 +705,7 @@ namespace LGD
 		g_react.clear();
 		g_listeners.clear();
 		Gestures::Clear();
+		Remarks::Clear();
 		ResetSuspicionRuntime();
 		g_personal.clear();
 	}

@@ -818,7 +818,68 @@ namespace Legende
 		m.firstAff *= m.weight;
 		m.firstTrust *= m.weight;
 		m.initiativeMult = 1.0f + (m.initiativeMult - 1.0f) * m.weight;
+		// as a friend: decent people like a good name, rogues like a bad one in a mate (Heartbound out[6])
+		const bool rogue = (l.factions & (kFacThieves | kFacBandit | kFacDarkBrotherhood | kFacForsworn)) != 0 || l.goodness < -0.2f;
+		float fr = rogue ? (j.score >= 0 ? j.score * 4.0f : -j.score * 6.0f) : j.score * 10.0f;
+		if (liked) fr += famous * 4.0f;                     // everyone wants to be the legend's friend
+		if (j.level == Level::Feared && !rogue) fr -= 4.0f;
+		m.friendliness = std::clamp(fr * m.weight, -10.0f, 10.0f);
 		return m;
+	}
+
+	// ======================================================================= relationship stories
+	bool Core::IsRelationshipDeed(const Deed& d)
+	{
+		for (auto& t : d.news.topics)
+			if (t == "love" || t == "betrayal" || t == "friendship") return true;
+		return false;
+	}
+
+	void Core::SetAbout(std::uint32_t deedId, std::uint32_t who)
+	{
+		if (deedId && who) state.stats["about:" + std::to_string(deedId)] = static_cast<std::int32_t>(who);
+	}
+
+	std::uint32_t Core::About(std::uint32_t deedId) const
+	{
+		auto it = state.stats.find("about:" + std::to_string(deedId));
+		return it == state.stats.end() ? 0u : static_cast<std::uint32_t>(it->second);
+	}
+
+	std::vector<DarkRumour> Core::Gossip(Hold h, double now) const
+	{
+		std::vector<DarkRumour> out;
+		if (h >= Hold::Count || !settings.relationships) return out;
+		for (auto& d : state.deeds) {
+			if (!IsRelationshipDeed(d) || d.moral + d.axes.MoralScore() * settings.axisToMoral >= 0) continue;
+			const float cov = Coverage(d, h, now);
+			const float s = std::clamp(cov * std::min(1.0f, d.news.brisanz / 25.0f) * Weight(d, now), 0.0f, 1.0f);
+			if (cov >= 0.15f && s > 0.05f) out.push_back({ "deed", d.id, s });
+		}
+		std::sort(out.begin(), out.end(), [](auto& a, auto& b) { return a.strength > b.strength; });
+		return out;
+	}
+
+	std::vector<HeardStory> Core::StoriesHeard(const Listener& l, double now) const
+	{
+		std::vector<HeardStory> out;
+		if (!settings.relationships) return out;
+		for (auto& d : state.deeds) {
+			if (!IsRelationshipDeed(d) || !HasHeard(d, l, now)) continue;
+			HeardStory s;
+			s.deedId = d.id;
+			s.act = d.key;
+			s.day = d.day;
+			s.about = About(d.id);
+			s.witnessed = std::find(d.witnesses.begin(), d.witnesses.end(), l.formId) != d.witnesses.end();
+			const float w = Weight(d, now);
+			// hearsay: how far it is round in this hold and how juicy it still is (a counter-rumour lowers brisanz)
+			s.strength = s.witnessed ? w : std::clamp(w * std::min(1.0f, Coverage(d, l.hold, now) * 2.0f) * std::min(1.0f, d.news.brisanz / 25.0f), 0.0f, 1.0f);
+			if (s.about && s.about == l.formId) s.strength = std::max(s.strength, 0.5f * w);  // it is about her: she takes it to heart
+			if (s.strength >= 0.05f) out.push_back(std::move(s));
+		}
+		std::sort(out.begin(), out.end(), [](auto& a, auto& b) { return a.strength > b.strength; });
+		return out;
 	}
 
 	Behavior Core::ChooseBehavior(const Judgement& j, const Listener& l, const Appearance& a, const BehaviorContext& c) const

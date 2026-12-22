@@ -5,7 +5,8 @@ Skyrim remembers who you are. Legende merges a reputation system, a morality sys
 into one native system, inspired by Fable.
 
 Requirements
-- Skyrim Special Edition 1.5.97 with Dawnguard, Hearthfire and Dragonborn
+- Skyrim Special Edition 1.5.97 or Anniversary Edition 1.6.x with Dawnguard, Hearthfire and Dragonborn (one DLL for
+  both, not VR). For Skyrim 1.7 there is a separate untested beta file on the Nexus page.
 - SKSE64, Address Library for SKSE Plugins, RaceMenu, powerofthree's Papyrus Extender
 - Angelic Halos and Demonic Horns (meshes and textures for halo and horns)
 - Optional: Prisma UI or Magelight UI (Book of Legend; Legende takes whichever is installed,
@@ -23,6 +24,8 @@ Installation
 How to use
 - The lesser power "Book of Legend" opens the book (Prisma UI or Magelight UI). Fully playable with a controller.
 - Settings and modules: SKSE Menu Framework (F1), entry "Legende". There is no MCM.
+- What people say as you pass is shown as a subtitle line (not voiced yet). Switch: module "Remarks as subtitles"
+  or Legende.ini [Modules] Remarks = 0. The lines are in SKSE\Plugins\Legende\data\remarks.json.
 - Settings file: SKSE\Plugins\Legende\Legende.ini. Log: Documents\My Games\Skyrim Special Edition\SKSE\Legende.log
 
 Troubleshooting

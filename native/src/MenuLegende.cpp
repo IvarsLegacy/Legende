@@ -42,6 +42,9 @@ namespace LGD::UI
 				{ "cannibalism_seen", "Seen eating the dead" }, { "marriage", "Wedding" }, { "affair_discovered", "Affair discovered" },
 				{ "divorce_or_breakup", "Breakup" }, { "kill", "Killing" }, { "property_bought", "Bought property" }, { "property_sold", "Sold property" },
 				{ "rent_gouging", "Charged extortionate rent" }, { "thalmor", "Killed Thalmor" }, { "affair_married", "Affair with a married person" }, { "infidelity", "Infidelity" },
+				{ "partner_mistreated", "Mistreated a partner" }, { "heart_broken", "Broke someone's heart" }, { "devoted_partner", "Devoted partner" },
+				{ "best_friend", "A best friend speaks for you" }, { "friend_praise", "Friends speak well of you" }, { "friendship_ended", "Ended a friendship" },
+				{ "friend_betrayed", "Betrayed a friend" },
 				{ "public_indecency", "Public indecency" }, { "sexual_assault", "Sexual assault" }, { "drunk_in_public", "Drunk in public" },
 				{ "drink_given", "Bought a round" }, { "brothel_opened", "Opened a brothel" }, { "rumour_praise", "Paid for a good word" } };
 			for (auto& [id, label] : k)
@@ -233,6 +236,7 @@ namespace LGD::UI
 			ModuleBox("Greetings (Skyrim Reputation voices)", "Greetings", s.greetings, "");
 			ModuleBox("Reactions and gestures of people", "NPCBehavior", s.npcBehavior, "");
 			ModuleBox("Attacks over dark rumours", "RumourAttacks", s.rumourAttacks, "(vampire, werewolf, murder ...)");
+			ModuleBox("Remarks as subtitles", "Remarks", s.remarks, "(what people say as you pass, not voiced)");
 			ModuleBox("Gameplay effects (prices, fleeing, guards)", "GameEffects", s.gameEffects, "");
 			ModuleBox("Factions and courier letters", "FactionsLetters", s.factionsLetters, "");
 			ModuleBox("Relationships (Heartbound)", "Relationships", s.relationships, "");

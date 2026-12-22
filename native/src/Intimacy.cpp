@@ -237,8 +237,24 @@ namespace LGD::Intimacy
 			if (auto it = PersonalCache().find(npc->GetFormID()); it != PersonalCache().end()) it->second.stage = to;
 			const char* act = to == 6 && from < 6 ? "marriage" : (from >= 4 && to < 4 ? "divorce_or_breakup" : nullptr);
 			if (!act) return;
-			Engine().RecordAct(act, Now(), h, wit);
+			Engine().SetAbout(Engine().RecordAct(act, Now(), h, wit), npc->GetFormID());
 			spdlog::info("heartbound: {:08X} stage {} -> {}: {}", npc->GetFormID(), from, to, act);
+		}
+
+		// Heartbound 1.1 friendships: best friend vouches for you, friends tell good things, an ended friendship is a small stain
+		void FriendChanged(RE::Actor* npc, const std::string& what, int level)
+		{
+			if (!npc) return;
+			const char* act = what == "best" ? "best_friend" : (what == "good" || what == "close") ? "friend_praise" : what == "ended" ? "friendship_ended" : nullptr;
+			if (!act) return;
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			auto wit = Witnesses(pc);
+			if (std::find(wit.begin(), wit.end(), npc->GetFormID()) == wit.end()) wit.push_back(npc->GetFormID());
+			// the friend is the one who talks: the story starts in the friend's hold
+			const Hold h = HoldOfRef(npc) != Hold::None ? HoldOfRef(npc) : HoldOfRef(pc);
+			std::scoped_lock l(Lock());
+			Engine().SetAbout(Engine().RecordAct(act, Now(), h, wit), npc->GetFormID());
+			spdlog::info("heartbound: friend {:08X} {} (level {}): {}", npc->GetFormID(), what, level, act);
 		}
 
 		void Infidelity(RE::Actor* partner, RE::FormID other, bool seen)
@@ -255,7 +271,7 @@ namespace LGD::Intimacy
 			if (seen) c.AddStat("affairs_known", Now());
 			c.AddStat("intim_infidelity", Now());
 			c.state.stats["faithful_spouse"] = 0;
-			if (Once(act)) c.RecordAct(act, Now(), h, seen ? wit : std::vector<std::uint32_t>{});
+			if (Once(act)) c.SetAbout(c.RecordAct(act, Now(), h, seen ? wit : std::vector<std::uint32_t>{}), partner->GetFormID());
 			spdlog::info("heartbound: infidelity, partner {:08X}, with {:08X}, seen {}", partner->GetFormID(), other, seen);
 		}
 
@@ -280,6 +296,12 @@ namespace LGD::Intimacy
 					auto a = ev->sender ? ev->sender->As<RE::Actor>() : nullptr;
 					const int to = static_cast<int>(ev->numArg), from = std::atoi(ev->strArg.c_str() ? ev->strArg.c_str() : "0");
 					if (a) SKSE::GetTaskInterface()->AddTask([a, from, to] { StageChanged(a, from, to); });
+				} else if (name == "HB_FriendChanged") {
+					if (!Integr::On("Heartbound")) return RE::BSEventNotifyControl::kContinue;
+					auto a = ev->sender ? ev->sender->As<RE::Actor>() : nullptr;
+					std::string what = ev->strArg.c_str() ? ev->strArg.c_str() : "";
+					const int level = static_cast<int>(ev->numArg);
+					if (a) SKSE::GetTaskInterface()->AddTask([a, what, level] { FriendChanged(a, what, level); });
 				} else if (name == "HB_Infidelity") {
 					if (!Integr::On("Heartbound")) return RE::BSEventNotifyControl::kContinue;
 					auto a = ev->sender ? ev->sender->As<RE::Actor>() : nullptr;

@@ -1,0 +1,18 @@
+Legende - Skyrim 1.7 beta (UNTESTED)
+====================================
+
+This is the normal Legende with its DLL built for Skyrim 1.7.104 (SKSE 2.3.1, Address Library v13).
+It has NOT been tested in game on 1.7: the author does not run 1.7. It is built from the same source as the
+SE/AE version, against alandtse's CommonLibSSE-NG 22.3, which supports 1.7.104. Legende uses no fixed game
+addresses of its own, so the port should work, but please treat it as a beta.
+
+Use it only on Skyrim 1.7.x. On SE 1.5.97 and AE 1.6.x use the main file.
+
+The Book of Legend is drawn by Prisma UI or Magelight UI, so for the book you also need a Prisma UI or
+Magelight UI build that runs on Skyrim 1.7. Everything else works without them. The same goes for the other
+requirements (RaceMenu, powerofthree's Papyrus Extender, SKSE Menu Framework): use their 1.7 versions.
+
+If something goes wrong, please report on the Nexus page with:
+- your game version and SKSE version
+- Documents\My Games\Skyrim Special Edition\SKSE\Legende.log (with the game closed)
+- a crash log, if the game crashed
