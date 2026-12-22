@@ -44,7 +44,7 @@ namespace LGD::UI
 				{ "rent_gouging", "Charged extortionate rent" }, { "thalmor", "Killed Thalmor" }, { "affair_married", "Affair with a married person" }, { "infidelity", "Infidelity" },
 				{ "partner_mistreated", "Mistreated a partner" }, { "heart_broken", "Broke someone's heart" }, { "devoted_partner", "Devoted partner" },
 				{ "best_friend", "A best friend speaks for you" }, { "friend_praise", "Friends speak well of you" }, { "friendship_ended", "Ended a friendship" },
-				{ "friend_betrayed", "Betrayed a friend" },
+				{ "friend_betrayed", "Betrayed a friend" }, { "partner_neglected", "Neglected a partner" },
 				{ "public_indecency", "Public indecency" }, { "sexual_assault", "Sexual assault" }, { "drunk_in_public", "Drunk in public" },
 				{ "drink_given", "Bought a round" }, { "brothel_opened", "Opened a brothel" }, { "rumour_praise", "Paid for a good word" } };
 			for (auto& [id, label] : k)

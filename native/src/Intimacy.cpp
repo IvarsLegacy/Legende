@@ -245,7 +245,10 @@ namespace LGD::Intimacy
 		void FriendChanged(RE::Actor* npc, const std::string& what, int level)
 		{
 			if (!npc) return;
-			const char* act = what == "best" ? "best_friend" : (what == "good" || what == "close") ? "friend_praise" : what == "ended" ? "friendship_ended" : nullptr;
+			// "ended" carries the former level: a close or best friendship (2..3) that ends is a broken heart (agreed with Heartbound 23.12.:
+			// Legende records it, Heartbound does not send heart_broken for it)
+			const char* act = what == "best" ? "best_friend" : (what == "good" || what == "close") ? "friend_praise" :
+				what == "ended" ? (level >= 2 ? "heart_broken" : "friendship_ended") : nullptr;
 			if (!act) return;
 			auto pc = RE::PlayerCharacter::GetSingleton();
 			auto wit = Witnesses(pc);

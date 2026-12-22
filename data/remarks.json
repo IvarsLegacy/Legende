@@ -61,6 +61,7 @@
   "friend_praise": ["{partner} told me {he}'s a good sort.", "Heard good things about {him} from {partner}."],
   "friendship_ended": ["{He} and {partner} aren't friends anymore. Wonder what happened.", "{partner} won't say a word about {him} these days."],
   "friend_betrayed": ["{He} turned on {partner}. A friend!", "Never turn your back on that one. Ask {partner}."],
+  "partner_neglected": ["Haven't seen {him} home in days. Poor {partner}.", "{partner} waits for {him} every night, they say."],
   "public_indecency": ["Did you see what {he} did in broad daylight? No shame at all.", "Has {he} no decency at all?"]
  },
  "dark": {

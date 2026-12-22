@@ -60,6 +60,7 @@
   {"id": "best_friend","moral": 1, "dailyCap": 2, "axes": {"dependability": 0.5}, "news": {"brisanz": 12, "reach": 0, "visibility": "public", "topics": ["friendship"], "halfLifeDays": 60, "note": "HB_FriendChanged best: ein bester Freund verbuergt sich"}},
   {"id": "friend_praise","moral": 0, "dailyCap": 2, "axes": {"fame": 0.1}, "news": {"brisanz": 8, "reach": 0, "visibility": "public", "topics": ["friendship", "praise"], "halfLifeDays": 20, "note": "HB_FriendChanged good/close: Freunde erzaehlen Gutes weiter"}},
   {"id": "friendship_ended","moral": -0.5, "dailyCap": 2, "axes": {"dependability": -0.3}, "news": {"brisanz": 8, "reach": 0, "visibility": "public", "topics": ["friendship"], "halfLifeDays": 30, "note": "HB_FriendChanged ended: kleiner Makel"}},
+  {"id": "partner_neglected","moral": -1, "dailyCap": 1, "axes": {"dependability": -0.5}, "news": {"brisanz": 10, "reach": 0, "visibility": "public", "topics": ["love"], "halfLifeDays": 30, "note": "Heartbound: Partner tagelang allein gelassen (amount 0.5)"}},
   {"id": "friend_betrayed","moral": -3, "axes": {"dependability": -1}, "news": {"brisanz": 20, "reach": 0, "visibility": "public", "topics": ["friendship", "betrayal"], "halfLifeDays": 45, "witnessedOnly": true, "note": "Heartbound: Freund bestohlen oder geschlagen (Legende_RecordActAbout)"}}
  ]
 }

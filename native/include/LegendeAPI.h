@@ -20,9 +20,11 @@ namespace LegendeAPI
 	//   int32  Legende_GetHeardStories(uint32 npc, Story* out, int32 max)      stories this NPC has seen or heard, strongest first
 	//   uint32 Legende_RecordActAbout(const char* act, float amount, uint32 about)  like Legende_RecordAct, remembers whom it concerns
 	//   bool   Legende_GetRelationshipMod2(uint32 npc, float* out, int32 count)  out[0..5] as Legende_GetRelationshipMod, out[6] friendliness
-	// acts Heartbound may send: partner_mistreated, heart_broken, devoted_partner, friend_betrayed (HB_FriendChanged is read by Legende itself)
+	// acts Heartbound may send: partner_mistreated, heart_broken, devoted_partner, friend_betrayed, partner_neglected, affair_married
+	//   (HB_FriendChanged is read by Legende itself; "ended" with num >= 2 becomes heart_broken there)
 	// stories reported: marriage, divorce_or_breakup, affair_discovered, affair_married, infidelity, public_indecency, partner_mistreated,
-	//   heart_broken, devoted_partner, best_friend, friend_praise, friendship_ended, friend_betrayed
+	//   heart_broken, devoted_partner, best_friend, friend_praise, friendship_ended, friend_betrayed, partner_neglected
+	// the struct is frozen (44 bytes): a change needs a new export name
 	struct Story
 	{
 		std::uint32_t deedId = 0;      // stable per story: apply it once per NPC
