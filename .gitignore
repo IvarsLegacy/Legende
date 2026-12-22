@@ -12,6 +12,7 @@
 !/tools/
 !/view/
 !/esp/
+!/dist/
 /esp/*
 !/esp/EspBuilder/
 !/esp/WeltBuilder/
