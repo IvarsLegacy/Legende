@@ -8,7 +8,8 @@ Requirements
 - Skyrim Special Edition 1.5.97 with Dawnguard, Hearthfire and Dragonborn
 - SKSE64, Address Library for SKSE Plugins, RaceMenu, powerofthree's Papyrus Extender
 - Angelic Halos and Demonic Horns (meshes and textures for halo and horns)
-- Optional: Prisma UI (Book of Legend), SKSE Menu Framework (settings menu)
+- Optional: Prisma UI or Magelight UI (Book of Legend; Legende takes whichever is installed,
+  Legende.ini [Book] UIHost = auto | prisma | magelight), SKSE Menu Framework (settings menu)
 - Works together with Heartbound: https://www.nexusmods.com/skyrimspecialedition/mods/204498
 
 Do not use together with (Legende replaces them):
@@ -20,7 +21,7 @@ Installation
 - Install with Vortex or Mod Organizer 2. You can add it to an existing save.
 
 How to use
-- The lesser power "Book of Legend" opens the book (Prisma UI). Fully playable with a controller.
+- The lesser power "Book of Legend" opens the book (Prisma UI or Magelight UI). Fully playable with a controller.
 - Settings and modules: SKSE Menu Framework (F1), entry "Legende". There is no MCM.
 - Settings file: SKSE\Plugins\Legende\Legende.ini. Log: Documents\My Games\Skyrim Special Edition\SKSE\Legende.log
 
@@ -45,5 +46,28 @@ License
 Credits
 - See the mod page for the full list: Skyrim Reputation (dcyren), Skyrim Reputation Improved (kieranjohn1),
   Real Estate (Habalak), Angelic Halos and Demonic Horns (volvaga0), Tamriel Renown contributors,
-  CommonLibSSE-NG, nlohmann/json, spdlog, fmt.
+  CommonLibSSE-NG, Magelight UI API header (Severause, MIT), nlohmann/json, spdlog, fmt.
 - The herald's voice was made with ElevenLabs. Legende was written with AI assistance (Claude by Anthropic).
+
+Third-party notice: Magelight UI API header
+MIT License
+
+Copyright (c) 2026 Severause
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,4 +1,5 @@
-// Legende - the Book of Legend: one Prisma UI menu for everything (view/Legende/menu.html).
+// Legende - the Book of Legend: one web page for everything (view/Legende/menu.html), shown by Prisma UI or, when Prisma UI
+// is not installed, by Magelight UI (same page, loaded from Data\PrismaUI\views\Legende by its absolute path).
 // Opened by the lesser power "Book of Legend" (Legende.esp 0x890, no cost) or by activating a property sign.
 // Tabs: Overview, Standing, Effects, Reputation, Titles, Property, Chronicle, Statistics, Settings; sub pages for long lists and
 // the page of a single property. The overview is the long main page with the most important values (user wish 2026-12-18);
@@ -6,12 +7,16 @@
 // The page sends lgSend("close" | "back" | "tab:<id>" | "act:<action>"); actions run on the game thread, then the page is redrawn.
 #include "Plugin.h"
 #include "PrismaUI_API.h"
+#include "MagelightUI_API.h"
 
 #include <SimpleIni.h>
 
 #include <nlohmann/json.hpp>
 
+#include <atomic>
 #include <chrono>
+#include <filesystem>
+#include <memory>
 
 namespace LGD::Book
 {
@@ -22,9 +27,46 @@ namespace LGD::Book
 	{
 		PRISMA_UI_API::IVPrismaUI1* prisma = nullptr;
 		PrismaView                  view = 0;
-		bool                        ready = false, open = false;
+		// Magelight UI (second host): its own API, views, UI mode; used only when Prisma UI is missing
+		namespace ML = MAGELIGHT_API;
+		const ML::MagelightApi4* ml = nullptr;
+		ML::ModId                mlMod = 0;
+		ML::ViewId               mlView = 0;
+		std::atomic<bool>           ready = false;
+		bool                        open = false;
 		std::string                 tab = "overview", estate, sub, message;  // sub: a sub page of the tab ("unearned", "market:WR" ...)
 		bool                        atSign = false;  // opened at a property sign: a small window for this one property, back closes it
+
+		// --- the two hosts behind one small set of calls ---
+		bool UiValid()
+		{
+			if (prisma) return prisma->IsValid(view);
+			return ml && mlView && ml->IsViewValid(mlView);
+		}
+		void UiInvoke(const std::string& js)  // UI thread for Prisma; Magelight takes any thread
+		{
+			if (prisma) { if (prisma->IsValid(view)) prisma->Invoke(view, js.c_str()); }
+			else if (ml && mlView) ml->InvokeJS(mlView, js.c_str());
+		}
+		void UiShowFocus(const std::string& js)
+		{
+			if (prisma) {
+				if (!prisma->IsValid(view)) return;
+				prisma->Show(view);
+				prisma->Invoke(view, js.c_str());
+				prisma->Focus(view, true);
+			} else if (ml && mlView) {
+				ml->ShowView(mlView, true);
+				ml->InvokeJS(mlView, js.c_str());
+				const auto r = ml->RequestUIMode(mlView, ML::kUIModeFlagPause);  // paused, as with Prisma
+				if (r != ML::Result::Ok) spdlog::warn("Magelight UI refused the book (result {}): another page holds the UI", static_cast<int>(r));
+			}
+		}
+		void UiHide()
+		{
+			if (prisma) { if (prisma->IsValid(view)) { prisma->Unfocus(view); prisma->Hide(view); } }
+			else if (ml && mlView) { ml->ReleaseUIMode(mlMod); ml->ShowView(mlView, false); }
+		}
 
 		// look of the book (Settings > Book), kept in Legende.ini [Book]
 		const std::pair<const char*, const char*> kThemes[] = { { "gold", "Nordic Gold" }, { "parchment", "Parchment" }, { "frost", "Frost" }, { "daedric", "Daedric" }, { "dwemer", "Dwemer" },
@@ -757,7 +799,7 @@ namespace LGD::Book
 		void Render()
 		{
 			const std::string js = "render(" + Build() + ");";
-			SKSE::GetTaskInterface()->AddUITask([js] { if (prisma && prisma->IsValid(view)) prisma->Invoke(view, js.c_str()); });
+			SKSE::GetTaskInterface()->AddUITask([js] { UiInvoke(js); });
 		}
 
 		void Close()
@@ -766,7 +808,7 @@ namespace LGD::Book
 			estate.clear();
 			sub.clear();
 			message.clear();
-			if (prisma && prisma->IsValid(view)) { prisma->Unfocus(view); prisma->Hide(view); }
+			UiHide();
 		}
 
 		void Act(const std::string& a)
@@ -832,15 +874,12 @@ namespace LGD::Book
 
 		void Show()
 		{
-			if (!prisma || !ready) { Notify("Legende: Prisma UI is missing or not ready yet."); return; }
+			// Magelight loads a hidden page late and delivers calls made before DOM ready afterwards: never wait for it there
+			if (!prisma && !ml) { Notify("Legende: the Book of Legend needs Prisma UI or Magelight UI."); return; }
+			if (prisma && !ready) { Notify("Legende: the Book of Legend is not ready yet."); return; }
 			open = true;
 			const std::string js = "render(" + Build() + ");";
-			SKSE::GetTaskInterface()->AddUITask([js] {
-				if (!prisma->IsValid(view)) return;
-				prisma->Show(view);
-				prisma->Invoke(view, js.c_str());
-				prisma->Focus(view, true);
-			});
+			SKSE::GetTaskInterface()->AddUITask([js] { UiShowFocus(js); });
 		}
 	}
 
@@ -877,7 +916,7 @@ namespace LGD::Book
 		void Pad(const char* act)
 		{
 			const std::string a = act;
-			SKSE::GetTaskInterface()->AddUITask([a] { if (open && prisma && prisma->IsValid(view)) prisma->Invoke(view, ("padInput('" + a + "');").c_str()); });
+			SKSE::GetTaskInterface()->AddUITask([a] { if (open) UiInvoke("padInput('" + a + "');"); });
 		}
 		struct InputSink : RE::BSTEventSink<RE::InputEvent*>
 		{
@@ -923,6 +962,65 @@ namespace LGD::Book
 		} g_input;
 	}
 
+	namespace
+	{
+		// Magelight calls page listeners on its render thread, inside the frame: copy the text and hand the work to the
+		// game thread with its own PostGameTask (SKSE's AddTask from there can hang), the rest runs as with Prisma
+		void MlPost(const char* arg, void (*fn)(const char*))
+		{
+			struct Job { std::string text; void (*fn)(const char*); };
+			auto job = new Job{ arg ? arg : "", fn };
+			if (ml->PostGameTask([](void* u) { std::unique_ptr<Job> j(static_cast<Job*>(u)); j->fn(j->text.c_str()); }, job) != ML::Result::Ok) delete job;
+		}
+		void MlEvent(const ML::EventData* e, void*)  // game thread (callbackThread GameThread)
+		{
+			if (!e || e->view != mlView) return;
+			if (e->type == ML::Event::ViewDomReady) { ready = true; spdlog::info("book view ready (Magelight UI)"); }
+			else if (e->type == ML::Event::ViewLoadFailed) spdlog::error("Magelight UI could not load the book: {}", e->detail ? e->detail : "");
+			else if (e->type == ML::Event::UIModeExited && open) {  // a load boundary or the host closed it: hide like our own close
+				open = false;
+				ml->ShowView(mlView, false);
+			}
+		}
+	}
+
+	static bool InitMagelight()
+	{
+		ml = ML::RequestApi4();
+		if (!ml) return false;
+		if (ml->hostVersionNumber < ML::PackVersion(1, 0, 0)) { spdlog::warn("Magelight UI {} is too old for the book (needs 1.0.0)", ml->hostVersion); ml = nullptr; return false; }
+		ML::ModDesc md{};
+		md.size = sizeof(md);
+		md.modId = "Legende";
+		md.displayName = "Legende";
+		md.modVersion = ML::PackVersion(1, 0, 0);
+		md.minHostVersion = ML::PackVersion(1, 0, 0);
+		md.callbackThread = ML::CallbackThread::GameThread;
+		md.onEvent = MlEvent;
+		if (ml->RegisterMod(&md, &mlMod) != ML::Result::Ok) { spdlog::warn("Magelight UI did not register Legende"); ml = nullptr; return false; }
+		// the page stays where Prisma UI reads it, Magelight gets its absolute path (the page reads only its own folder)
+		wchar_t exe[MAX_PATH]{};
+		GetModuleFileNameW(nullptr, exe, MAX_PATH);
+		const auto page = (std::filesystem::path(exe).parent_path() / L"Data" / L"PrismaUI" / L"views" / L"Legende" / L"menu.html").u8string();
+		ML::ViewDesc vd{};
+		vd.size = sizeof(vd);
+		vd.name = "book";
+		vd.htmlPath = reinterpret_cast<const char*>(page.c_str());
+		vd.fullscreen = true;
+		vd.startVisible = false;
+		vd.layer = ML::Layer::Panel;
+		if (const auto r = ml->CreateViewEx(mlMod, &vd, &mlView); r != ML::Result::Ok) {
+			spdlog::error("Magelight UI could not create the book (result {}): {}", static_cast<int>(r), ml->GetLastErrorMessage ? ml->GetLastErrorMessage(mlMod) : "");
+			ml = nullptr;
+			return false;
+		}
+		ml->RegisterJSListenerEx(mlView, "lgSend", [](ML::ViewId, const char* a, void*) { MlPost(a, OnCommand); }, nullptr);
+		ml->RegisterJSListenerEx(mlView, "pageLog", [](ML::ViewId, const char* a, void*) { MlPost(a, OnPageLog); }, nullptr);
+		ml->SetEscapeCapture(mlView, true);  // Escape goes to the page (back one level, then close), as with Prisma
+		spdlog::info("Book of Legend runs on Magelight UI {}", ml->hostVersion);
+		return true;
+	}
+
 	// the player always has the power (also on old saves)
 	void GivePower()
 	{
@@ -938,13 +1036,28 @@ namespace LGD::Book
 			h->AddEventSink<RE::TESSpellCastEvent>(&g_cast);
 			h->AddEventSink<RE::TESActivateEvent>(&g_activate);
 		}
-		prisma = static_cast<PRISMA_UI_API::IVPrismaUI1*>(PRISMA_UI_API::RequestPluginAPI(PRISMA_UI_API::InterfaceVersion::V1));
-		if (!prisma) { spdlog::warn("Prisma UI not installed - the book of the legend is unavailable (SKSE menu still works)"); return; }
-		view = prisma->CreateView("Legende/menu.html", [](PrismaView v) { prisma->Hide(v); ready = true; spdlog::info("book view ready"); });
-		prisma->Hide(view);
-		prisma->RegisterJSListener(view, "lgSend", OnCommand);
-		prisma->RegisterJSListener(view, "pageLog", OnPageLog);
-		prisma->SetOrder(view, 8);
+		// [Book] UIHost = auto (Prisma UI if installed, else Magelight UI) | prisma | magelight
+		std::string host = "auto";
+		{
+			CSimpleIniA ini;
+			ini.SetUnicode();
+			ini.LoadFile(kIni.c_str());
+			host = ini.GetValue("Book", "UIHost", "auto");
+			for (auto& ch : host) ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+		}
+		if (host != "magelight")
+			prisma = static_cast<PRISMA_UI_API::IVPrismaUI1*>(PRISMA_UI_API::RequestPluginAPI(PRISMA_UI_API::InterfaceVersion::V1));
+		if (!prisma && host == "prisma") { spdlog::warn("UIHost = prisma, but Prisma UI is not installed - the Book of Legend is unavailable"); return; }
+		if (prisma) {
+			view = prisma->CreateView("Legende/menu.html", [](PrismaView v) { prisma->Hide(v); ready = true; spdlog::info("book view ready (Prisma UI)"); });
+			prisma->Hide(view);
+			prisma->RegisterJSListener(view, "lgSend", OnCommand);
+			prisma->RegisterJSListener(view, "pageLog", OnPageLog);
+			prisma->SetOrder(view, 8);
+		} else if (!InitMagelight()) {
+			spdlog::warn("Neither Prisma UI nor Magelight UI is installed - the Book of Legend is unavailable (SKSE menu still works)");
+			return;
+		}
 		if (auto idm = RE::BSInputDeviceManager::GetSingleton()) idm->AddEventSink(&g_input);
 	}
 
