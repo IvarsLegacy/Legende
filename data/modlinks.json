@@ -1,0 +1,310 @@
+{
+ "version": 1,
+ "_doc": "built by tools/build_mod_links.py; read by native/src/ModLinks.cpp. when: stage [plugin|id, n], item plugin|id (in the inventory), global [plugin|id, min], perk plugin|id - all must hold; fires once per save.",
+ "links": [
+  {
+   "id": "vanilla_house_0A7B37",
+   "when": {
+    "item": "Skyrim.esm|0A7B37"
+   },
+   "act": "property_bought",
+   "estate": "house",
+   "hold": "HA"
+  },
+  {
+   "id": "vanilla_house_0A7B36",
+   "when": {
+    "item": "Skyrim.esm|0A7B36"
+   },
+   "act": "property_bought",
+   "estate": "house",
+   "hold": "RI"
+  },
+  {
+   "id": "vanilla_house_094391",
+   "when": {
+    "item": "Skyrim.esm|094391"
+   },
+   "act": "property_bought",
+   "estate": "house",
+   "hold": "RE"
+  },
+  {
+   "id": "vanilla_house_093B08",
+   "when": {
+    "item": "Skyrim.esm|093B08"
+   },
+   "act": "property_bought",
+   "estate": "house",
+   "hold": "WR"
+  },
+  {
+   "id": "vanilla_house_hjerim",
+   "when": {
+    "item": "Skyrim.esm|021679",
+    "stage": [
+     "Skyrim.esm|0A7B33",
+     10
+    ]
+   },
+   "act": "property_bought",
+   "estate": "house",
+   "hold": "EM"
+  },
+  {
+   "id": "hearthfire_01579F",
+   "when": {
+    "item": "HearthFires.esm|01579F"
+   },
+   "act": "property_bought",
+   "estate": "house",
+   "hold": "FK"
+  },
+  {
+   "id": "hearthfire_0157A0",
+   "when": {
+    "item": "HearthFires.esm|0157A0"
+   },
+   "act": "property_bought",
+   "estate": "house",
+   "hold": "HJ"
+  },
+  {
+   "id": "hearthfire_0157A1",
+   "when": {
+    "item": "HearthFires.esm|0157A1"
+   },
+   "act": "property_bought",
+   "estate": "house",
+   "hold": "PA"
+  },
+  {
+   "id": "utgard_0196C3",
+   "when": {
+    "stage": [
+     "LC_BecomeLordOfUtgard.esp|0196C3",
+     20
+    ]
+   },
+   "act": "property_bought",
+   "estate": "house"
+  },
+  {
+   "id": "utgard_01914F",
+   "when": {
+    "stage": [
+     "LC_BecomeLordOfUtgard.esp|01914F",
+     20
+    ]
+   },
+   "act": "property_bought",
+   "estate": "shop"
+  },
+  {
+   "id": "utgard_017B2C",
+   "when": {
+    "stage": [
+     "LC_BecomeLordOfUtgard.esp|017B2C",
+     20
+    ]
+   },
+   "act": "property_bought",
+   "estate": "mine"
+  },
+  {
+   "id": "utgard_017B2D",
+   "when": {
+    "stage": [
+     "LC_BecomeLordOfUtgard.esp|017B2D",
+     20
+    ]
+   },
+   "act": "property_bought",
+   "estate": "shop"
+  },
+  {
+   "id": "utgard_0196C2",
+   "when": {
+    "stage": [
+     "LC_BecomeLordOfUtgard.esp|0196C2",
+     20
+    ]
+   },
+   "act": "property_bought",
+   "estate": "farm"
+  },
+  {
+   "id": "utgard_0180FA",
+   "when": {
+    "stage": [
+     "LC_BecomeLordOfUtgard.esp|0180FA",
+     20
+    ]
+   },
+   "act": "property_bought",
+   "estate": "farm"
+  },
+  {
+   "id": "white_river_farm",
+   "when": {
+    "stage": [
+     "White River Farm.esp|0005FC",
+     100
+    ]
+   },
+   "act": "property_bought",
+   "estate": "farm"
+  },
+  {
+   "id": "hjertesten",
+   "when": {
+    "stage": [
+     "dt_hjertesten hall.esp|755AAE",
+     100
+    ]
+   },
+   "act": "property_bought",
+   "estate": "house"
+  },
+  {
+   "id": "drunken_dragon",
+   "when": {
+    "stage": [
+     "DrunkenDragon.esp|000002",
+     100
+    ]
+   },
+   "act": "property_bought",
+   "estate": "inn"
+  },
+  {
+   "id": "golden_hen",
+   "when": {
+    "item": "SolitudeRestaurant.esp|00AB07"
+   },
+   "act": "property_bought",
+   "estate": "inn"
+  },
+  {
+   "id": "nowhere_bar",
+   "when": {
+    "item": "TheBar.esp|0A7DE7"
+   },
+   "act": "property_bought",
+   "estate": "inn"
+  },
+  {
+   "id": "my_little_shop",
+   "when": {
+    "item": "Mylittleshop.esp|024005"
+   },
+   "act": "property_bought",
+   "estate": "shop"
+  },
+  {
+   "id": "booksmith",
+   "when": {
+    "item": "Thebooksmith.esp|040EDD"
+   },
+   "act": "property_bought",
+   "estate": "shop"
+  },
+  {
+   "id": "peregrine",
+   "when": {
+    "item": "Peregrine_Highwatch_HFX.esp|180F5C"
+   },
+   "act": "property_bought",
+   "estate": "house"
+  },
+  {
+   "id": "winterhold_restored",
+   "when": {
+    "global": [
+     "Winterhold Restored.esp|339B42",
+     1
+    ]
+   },
+   "act": "property_bought",
+   "estate": "house"
+  },
+  {
+   "id": "leaf_rest",
+   "when": {
+    "item": "LeafRest OnePiece.esp|069C60"
+   },
+   "act": "property_bought",
+   "estate": "house"
+  },
+  {
+   "id": "travellers_inn",
+   "when": {
+    "item": "Travellersinn.esp|0007D0"
+   },
+   "act": "property_bought",
+   "estate": "inn"
+  },
+  {
+   "id": "st_venue",
+   "when": {
+    "global": [
+     "Sanguine's Trade - An Economy Mod.esp|0D0C73",
+     1
+    ]
+   },
+   "act": "brothel_opened",
+   "stat": {
+    "st_houses": 1
+   }
+  },
+  {
+   "id": "st_home_venue",
+   "when": {
+    "global": [
+     "Sanguine's Trade - An Economy Mod.esp|0D98CE",
+     1
+    ]
+   },
+   "estate": "special"
+  },
+  {
+   "id": "st_house_2",
+   "when": {
+    "perk": "Sanguine's Trade - An Economy Mod.esp|0F6CA9"
+   },
+   "act": "brothel_opened",
+   "stat": {
+    "st_houses": 1
+   }
+  },
+  {
+   "id": "st_house_3",
+   "when": {
+    "perk": "Sanguine's Trade - An Economy Mod.esp|0F6CB1"
+   },
+   "act": "brothel_opened",
+   "stat": {
+    "st_houses": 1
+   }
+  },
+  {
+   "id": "st_house_4",
+   "when": {
+    "perk": "Sanguine's Trade - An Economy Mod.esp|1A93B9"
+   },
+   "act": "brothel_opened",
+   "stat": {
+    "st_houses": 1
+   }
+  },
+  {
+   "id": "st_whispered_reputation",
+   "when": {
+    "perk": "Sanguine's Trade - An Economy Mod.esp|0F6CA8"
+   },
+   "stat": {
+    "st_whispered": 1
+   }
+  }
+ ]
+}

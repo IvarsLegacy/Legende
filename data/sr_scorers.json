@@ -1,0 +1,5330 @@
+[
+ {
+  "script": "sr_rqc_scr_bardsdrum.psc",
+  "quests": [
+   {
+    "edid": "BardsCollegeDrum",
+    "comment": "Rjorn's Drum"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(BardsCollegeDrum.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_bardsflute.psc",
+  "quests": [
+   {
+    "edid": "BardsCollegeFlute",
+    "comment": "Pantea's Flute"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(BardsCollegeFlute.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_bardslute.psc",
+  "quests": [
+   {
+    "edid": "BardsCollegeLute",
+    "comment": "Finn's Lute"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(BardsCollegeLute.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_blades1.psc",
+  "quests": [
+   {
+    "edid": "FreeformSkyhavenTempleA",
+    "comment": "Rebuilding the Blades"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformSkyhavenTempleA.IsStageDone(40))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_blades2.psc",
+  "quests": [
+   {
+    "edid": "FreeformSkyHavenTempleB",
+    "comment": "Dragon Hunting"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformSkyHavenTempleB.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_blades3.psc",
+  "quests": [
+   {
+    "edid": "FreeformSkyHavenTempleD",
+    "comment": "Dragon Research"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformSkyHavenTempleD.IsStageDone(10))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_c03.psc",
+  "quests": [
+   {
+    "edid": "C03",
+    "comment": "The Companions: The Silver Hand"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_LocalQuest_Whiterun"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(C03.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 5,
+     "daedric": 1,
+     "law": 5,
+     "dependability": 5
+    },
+    "flags": [
+     "CrimeWerewolfSeen"
+    ],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Whiterun": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_c04.psc",
+  "quests": [
+   {
+    "edid": "C04",
+    "comment": "The Companions: Blood's Honor"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(C04.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_c06.psc",
+  "quests": [
+   {
+    "edid": "C06",
+    "comment": "The Companions: Glory of the Dead"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(C06.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 5,
+     "aedric": 1,
+     "law": 5,
+     "dependability": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_cr09.psc",
+  "quests": [
+   {
+    "edid": "CR09",
+    "comment": "The Companions: Striking the Heart"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(CR09.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_cr12.psc",
+  "quests": [
+   {
+    "edid": "CR12",
+    "comment": "The Companions: Totems of Hircine"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(CR12.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_cr13.psc",
+  "quests": [
+   {
+    "edid": "CR13",
+    "comment": "The Companions: Purity"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(CR13.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_cw02.psc",
+  "quests": [
+   {
+    "edid": "CW02A",
+    "comment": "The Jagged Crown (Imperial)"
+   },
+   {
+    "edid": "CW02B",
+    "comment": "The Jagged Crown (Stormcloaks)"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_LocalQuest_Eastmarch",
+   "SR_MCM_Factions_LocalQuest_Haafingar"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(CW02A.IsStageDone(200))"
+    ],
+    "note": "The Jagged Crown (Imperial)",
+    "deltas": {
+     "fame": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Haafingar": 1
+    }
+   },
+   {
+    "when": [
+     "(CW02B.IsStageDone(200))"
+    ],
+    "note": "The Jagged Crown (Stormcloaks)",
+    "deltas": {
+     "fame": 1,
+     "dependability": 1
+    },
+    "flags": [
+     "ThalmorQuestEnemy"
+    ],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Eastmarch": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_cwobj.psc",
+  "quests": [
+   {
+    "edid": "CWObj",
+    "comment": "Civil War: Reunification/Liberation of Skyrim"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_LocalQuest_Eastmarch",
+   "SR_MCM_Factions_LocalQuest_Haafingar"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(CWObj.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 10
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Eastmarch": 1,
+     "SR_MCM_Factions_LocalQuest_Haafingar": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da01.psc",
+  "quests": [
+   {
+    "edid": "DA01",
+    "comment": "Daedric Quests: The Black Star"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA01.IsStageDone(100))"
+    ],
+    "note": "White star",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 3
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA01.IsStageDone(110))"
+    ],
+    "note": "Black star",
+    "deltas": {
+     "daedric": 1,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da02.psc",
+  "quests": [
+   {
+    "edid": "DA02",
+    "comment": "Daedric Quests: Boethiah's Calling"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA02.IsStageDone(40))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 5,
+     "crime": 2,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da03.psc",
+  "quests": [
+   {
+    "edid": "DA03",
+    "comment": "Daedric Quests: A Daedra's Best Friend"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA03.IsStageDone(155))"
+    ],
+    "note": "Rueful Axe",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA03.IsStageDone(200))"
+    ],
+    "note": "Mask of Clavicus Vile",
+    "deltas": {
+     "daedric": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da04.psc",
+  "quests": [
+   {
+    "edid": "DA04",
+    "comment": "Daedric Quests: Discerning the Transmundane"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA04.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da05.psc",
+  "quests": [
+   {
+    "edid": "DA05",
+    "comment": "Daedric Quests: Ill Met By Moonlight"
+   }
+  ],
+  "props": [
+   "DA05SindingRef"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(DA05.IsStageDone(100))",
+     "(SindingDead == true)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA05.IsStageDone(100))",
+     "(SindingDead == false)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA05.IsStageDone(105))",
+     "(SindingDead == true)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA05.IsStageDone(105))",
+     "(SindingDead == false)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da06.psc",
+  "quests": [
+   {
+    "edid": "DA06",
+    "comment": "Daedric Quests: The Cursed Tribe"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA06.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "daedric": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da07.psc",
+  "quests": [
+   {
+    "edid": "DA07",
+    "comment": "Daedric Quests: Pieces of the Past"
+   }
+  ],
+  "props": [
+   "SilusREF"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(DA07.IsStageDone(100))",
+     "(SilusVesuiusDead == true)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 5,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA07.IsStageDone(100))",
+     "(SilusVesuiusDead == false)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA07.IsStageDone(150))"
+    ],
+    "note": "Refuse the Razor",
+    "deltas": {
+     "aedric": 5,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da08.psc",
+  "quests": [
+   {
+    "edid": "DA08",
+    "comment": "Daedric Quests: The Whispering Door"
+   }
+  ],
+  "props": [
+   "FarengarSecretFireREF"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(DA08.IsStageDone(60))",
+     "(FarengarDead == true)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 5,
+     "crime": 2,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA08.IsStageDone(60))",
+     "(FarengarDead == false)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 4,
+     "crime": 1,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da09.psc",
+  "quests": [
+   {
+    "edid": "DA09",
+    "comment": "Daedric Quests: The Break of Dawn"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA09.IsStageDone(500))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2,
+     "law": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da10.psc",
+  "quests": [
+   {
+    "edid": "DA10",
+    "comment": "Daedric Quests: The House of Horrors"
+   }
+  ],
+  "props": [
+   "LogrolfREF",
+   "TyranusREF"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(DA10.IsStageDone(200))",
+     "((LogrolfDead == true) && (TyranusDead == true))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 7,
+     "ambition": 6
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA10.IsStageDone(200))",
+     "((LogrolfDead == false) && (TyranusDead == true))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 2
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA10.IsStageDone(200))",
+     "((LogrolfDead == false) && (TyranusDead == false))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 2
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da11.psc",
+  "quests": [
+   {
+    "edid": "DA11",
+    "comment": "Daedric Quests: Ill The Taste of Death"
+   }
+  ],
+  "props": [
+   "BrotherVerulusREF",
+   "EolaREF"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(DA11.IsStageDone(100))",
+     "(VerulusDead == true)",
+     "(EolaDead == false)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 5,
+     "crime": 3,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA11.IsStageDone(100))",
+     "(VerulusDead == true)",
+     "(EolaDead == true)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 3,
+     "crime": 1,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA11.IsStageDone(100))",
+     "(VerulusDead == false)",
+     "(EolaDead == false)"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA11.IsStageDone(100))",
+     "(VerulusDead == false)",
+     "(EolaDead == true)"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "law": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA11.IsStageDone(250))"
+    ],
+    "note": "I killed Eola",
+    "deltas": {
+     "aedric": 5,
+     "law": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA11.IsStageDone(500))"
+    ],
+    "note": "I killed Verulus outside of the shrine",
+    "deltas": {
+     "crime": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da13.psc",
+  "quests": [
+   {
+    "edid": "DA13",
+    "comment": "Daedric Quests: The Only Cure"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA13.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "crime": 2,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da14.psc",
+  "quests": [
+   {
+    "edid": "DA14",
+    "comment": "Daedric Quests: A Night To Remember"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA14.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da14start.psc",
+  "quests": [
+   {
+    "edid": "DA14start",
+    "comment": "Daedric Quests: A Night To Remember"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA14start.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "daedric": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da15.psc",
+  "quests": [
+   {
+    "edid": "DA15",
+    "comment": "Daedric Quests: The Mind of Madness"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DA15.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_da16.psc",
+  "quests": [
+   {
+    "edid": "DA16",
+    "comment": "Daedric Quests: Waking Nightmare"
+   }
+  ],
+  "props": [
+   "ErandurREF",
+   "SR_MCM_Factions_LocalQuest_Pale",
+   "pDA16SkullDestroyed"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(DA16.IsStageDone(200))",
+     "(pDA16SkullDestroyed.GetValue() == 0)",
+     "(ErandurDead == true)"
+    ],
+    "note": "You murdered Erandur for the skull",
+    "deltas": {
+     "fame": 1,
+     "daedric": 5,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA16.IsStageDone(200))",
+     "(pDA16SkullDestroyed.GetValue() == 0)",
+     "(ErandurDead == false)"
+    ],
+    "note": "Erandur is alive and the skull is yours",
+    "deltas": {
+     "fame": 1,
+     "daedric": 2,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA16.IsStageDone(200))",
+     "(pDA16SkullDestroyed.GetValue() == 1)",
+     "(ErandurDead == true)"
+    ],
+    "note": "You murdered Erandur but didn't get the skull",
+    "deltas": {
+     "fame": 1,
+     "daedric": 3,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DA16.IsStageDone(200))",
+     "(pDA16SkullDestroyed.GetValue() == 1)",
+     "(ErandurDead == false)"
+    ],
+    "note": "You allowed Erandur to complete his ritual",
+    "deltas": {
+     "fame": 1,
+     "aedric": 5,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_db01misc.psc",
+  "quests": [
+   {
+    "edid": "DB01Misc",
+    "comment": "Delayed Burial"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DB01Misc.IsStageDone(40))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [
+     "DiscountedDarkBrotherhoodQuests"
+    ],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DB01Misc.IsStageDone(50))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [
+     "DiscountedDarkBrotherhoodQuests"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_db02.psc",
+  "quests": [
+   {
+    "edid": "DB02",
+    "comment": "The Dark Brotherhood: With Friends Like These..."
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DB02.IsStageDone(200))"
+    ],
+    "note": "Killing on command",
+    "deltas": {
+     "ambition": 1,
+     "crime": 1
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DB02.IsStageDone(220))"
+    ],
+    "note": "Killing Astrid",
+    "deltas": {
+     "law": 5,
+     "dependability": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_db05.psc",
+  "quests": [
+   {
+    "edid": "DB05",
+    "comment": "The Dark Brotherhood: Bound Until Death"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DB05.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_db06.psc",
+  "quests": [
+   {
+    "edid": "DB06",
+    "comment": "The Dark Brotherhood: Breaching Security"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DB06.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_db08.psc",
+  "quests": [
+   {
+    "edid": "DB08",
+    "comment": "The Dark Brotherhood: Recipe for Disaster"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DB08.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_db09.psc",
+  "quests": [
+   {
+    "edid": "DB09",
+    "comment": "The Dark Brotherhood: To Kill an Empire"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DB09.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2,
+     "crime": 3,
+     "ambition": 2
+    },
+    "flags": [
+     "CrimeMurderArrests"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_db10.psc",
+  "quests": [
+   {
+    "edid": "DB10",
+    "comment": "The Dark Brotherhood: Death Incarnate"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DB10.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_db11.psc",
+  "quests": [
+   {
+    "edid": "DB11",
+    "comment": "The Dark Brotherhood: Hail Sithis!"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DB11.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2,
+     "crime": 3,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dbdestroy.psc",
+  "quests": [
+   {
+    "edid": "DBDestroy",
+    "comment": "Destroy the Dark Brotherhood!"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DBDestroy.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 5,
+     "law": 5,
+     "dependability": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_derkeethusrescuequest.psc",
+  "quests": [
+   {
+    "edid": "DarkwaterCrossingDerkeethusRescueQuest",
+    "comment": "Extracting an Argonian"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DarkwaterCrossingDerkeethusRescueQuest.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1ld.psc",
+  "quests": [
+   {
+    "edid": "DLC1LD",
+    "comment": "Lost to the Ages"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1LD.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rh01.psc",
+  "quests": [
+   {
+    "edid": "DLC1RH01",
+    "comment": "Hide and Seek"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RH01.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2,
+     "law": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rh02.psc",
+  "quests": [
+   {
+    "edid": "DLC1RH02",
+    "comment": "Cleansing Light"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RH02.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2,
+     "law": 2,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rh03.psc",
+  "quests": [
+   {
+    "edid": "DLC1RH03",
+    "comment": "Preemptive Strike"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RH03.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "law": 2,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rh04.psc",
+  "quests": [
+   {
+    "edid": "DLC1RH04",
+    "comment": "Hunting the Monster"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RH04.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rh05.psc",
+  "quests": [
+   {
+    "edid": "DLC1RH05",
+    "comment": "Ancient Technology"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RH05.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rh06.psc",
+  "quests": [
+   {
+    "edid": "DLC1RH06",
+    "comment": "Rescue"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RH06.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "law": 2,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rh07.psc",
+  "quests": [
+   {
+    "edid": "DLC1RH07",
+    "comment": "A Jarl's Justice"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RH07.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "law": 2,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rh08.psc",
+  "quests": [
+   {
+    "edid": "DLC1RH08",
+    "comment": "Lost Relic"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RH08.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv01.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV01",
+    "comment": "The Hunt"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV01.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "crime": 2,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv02.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV02",
+    "comment": "Culling the Beast"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV02.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv03.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV03",
+    "comment": "Deceiving the Herd"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV03.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "crime": 2,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv04.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV04",
+    "comment": "Protecting the Bloodline"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV04.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv05.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV05",
+    "comment": "Ancient Power"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV05.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv06.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV06",
+    "comment": "The Gift"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV06.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 5,
+     "crime": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv07.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV07",
+    "comment": "New Allegiances"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV07.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "crime": 2,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv08.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV08",
+    "comment": "Rings of Blood Magic"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV08.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv09.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV09",
+    "comment": "Amulets of Night Power"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV09.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1rv10.psc",
+  "quests": [
+   {
+    "edid": "DLC1RV10",
+    "comment": "Destroying the Dawnguard"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1RV10.IsStageDone(255))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 5,
+     "daedric": 5,
+     "crime": 2,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1vq02.psc",
+  "quests": [
+   {
+    "edid": "DLC1VQ02",
+    "comment": "Bloodline"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1VQ02.IsStageDone(180))"
+    ],
+    "note": "Vampires",
+    "deltas": {
+     "daedric": 5,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DLC1VQ02.IsStageDone(190))"
+    ],
+    "note": "Refuse",
+    "deltas": {
+     "aedric": 5,
+     "dependability": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1vq03hunter.psc",
+  "quests": [
+   {
+    "edid": "DLC1VQ03Hunter",
+    "comment": "Prophet"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1VQ03Hunter.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "law": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1vq03vampire.psc",
+  "quests": [
+   {
+    "edid": "DLC1VQ03Vampire",
+    "comment": "Prophet"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1VQ03Vampire.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "crime": 1,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1vq05.psc",
+  "quests": [
+   {
+    "edid": "DLC1VQ05",
+    "comment": "Beyond Death"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1VQ05.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1vq06.psc",
+  "quests": [
+   {
+    "edid": "DLC1VQ06",
+    "comment": "Unseen Visions"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1VQ06.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1vq07.psc",
+  "quests": [
+   {
+    "edid": "DLC1VQ07",
+    "comment": "Touching the Sky"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC1VQ07.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc1vq08.psc",
+  "quests": [
+   {
+    "edid": "DLC1VQ08",
+    "comment": "Kindred Judgment"
+   }
+  ],
+  "props": [
+   "DLC1PlayingVampireLine"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(DLC1VQ08.IsStageDone(200))",
+     "(DLC1PlayingVampireLine == true)"
+    ],
+    "note": "Usurping Harkon",
+    "deltas": {
+     "fame": 5,
+     "daedric": 5,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(DLC1VQ08.IsStageDone(200))",
+     "(DLC1PlayingVampireLine == false)"
+    ],
+    "note": "Destroying the vampires",
+    "deltas": {
+     "fame": 5,
+     "aedric": 5,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2blackbook03.psc",
+  "quests": [
+   {
+    "edid": "DLC2BlackBook03Quest",
+    "comment": "Black Book: Untold Legends"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2BlackBook03Quest.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2blackbook04.psc",
+  "quests": [
+   {
+    "edid": "DLC2BlackBook04Quest",
+    "comment": "Black Book: The Winds of Change"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2BlackBook04Quest.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2blackbook05.psc",
+  "quests": [
+   {
+    "edid": "DLC2BlackBook05Quest",
+    "comment": "Black Book: The Sallow Regent"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2BlackBook05Quest.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2blackbook06.psc",
+  "quests": [
+   {
+    "edid": "DLC2BlackBook06Quest",
+    "comment": "Black Book: Filament & Filigree"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2BlackBook06Quest.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2blackbook07.psc",
+  "quests": [
+   {
+    "edid": "DLC2BlackBook07Quest",
+    "comment": "Black Book: The Hidden Twilight"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2BlackBook07Quest.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 2,
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2dunhaknir.psc",
+  "quests": [
+   {
+    "edid": "DLC2dunHaknirTreasureQST",
+    "comment": "Deathbrand"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2dunHaknirTreasureQST.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2dunkarstaag.psc",
+  "quests": [
+   {
+    "edid": "DLC2dunKarstaagQST",
+    "comment": "Summoning Karstaag"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2dunKarstaagQST.IsStageDone(250))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2dunkolbjorn.psc",
+  "quests": [
+   {
+    "edid": "DLC2dunKolbjornQST",
+    "comment": "Unearthed"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2dunKolbjornQST.IsStageDone(75))"
+    ],
+    "note": "Excavation started",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2mh01.psc",
+  "quests": [
+   {
+    "edid": "DLC2MH01",
+    "comment": "Retaking Thirsk"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2MH01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "law": 5,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2mh02.psc",
+  "quests": [
+   {
+    "edid": "DLC2MH02",
+    "comment": "The Chief of Thirsk Hall"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2MH02.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "crime": 5,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2mq03.psc",
+  "quests": [
+   {
+    "edid": "DLC2MQ03",
+    "comment": "The Fate of the Skaal"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2MQ03.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 5,
+     "dependability": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2mq03b.psc",
+  "quests": [
+   {
+    "edid": "DLC2MQ03B",
+    "comment": "Cleansing the Stones"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2MQ03B.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 5,
+     "dependability": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2mq05.psc",
+  "quests": [
+   {
+    "edid": "DLC2MQ05",
+    "comment": "The Gardener of Men"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2MQ05.IsStageDone(1000))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 3,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2mq06.psc",
+  "quests": [
+   {
+    "edid": "DLC2MQ06",
+    "comment": "At the Summit of Apocrypha"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2MQ06.IsStageDone(550))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 5,
+     "daedric": 2,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2rr01.psc",
+  "quests": [
+   {
+    "edid": "DLC2RR01",
+    "comment": "March of the Dead"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2RR01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "aedric": 2,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2rr02.psc",
+  "quests": [
+   {
+    "edid": "DLC2RR02",
+    "comment": "Served Cold"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2RR02.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "law": 5,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2rrfavor03.psc",
+  "quests": [
+   {
+    "edid": "DLC2RRFavor03",
+    "comment": "Clean Sweep"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2RRFavor03.IsStageDone(30))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2sv01.psc",
+  "quests": [
+   {
+    "edid": "DLC2SV01",
+    "comment": "Lost Legacy"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2SV01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2sv02.psc",
+  "quests": [
+   {
+    "edid": "DLC2SV02",
+    "comment": "A New Source of Stalhrim"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2SV02.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [
+     "ThalmorQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2tt1b.psc",
+  "quests": [
+   {
+    "edid": "DLC2TT1b",
+    "comment": "A New Debt"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2TT1b.IsStageDone(310))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2tt2.psc",
+  "quests": [
+   {
+    "edid": "DLC2TT2",
+    "comment": "Old Friends"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2TT2.IsStageDone(600))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2ttr1.psc",
+  "quests": [
+   {
+    "edid": "DLC2TTR1",
+    "comment": "Lost Knowledge"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2TTR1.IsStageDone(300))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 3,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dlc2wb01.psc",
+  "quests": [
+   {
+    "edid": "DLC2WB01",
+    "comment": "Filial Bonds"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(DLC2WB01.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunansilvund.psc",
+  "quests": [
+   {
+    "edid": "dunAnsilvundQST",
+    "comment": "Ansilvund Excavation"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(dunAnsilvundQST.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dundarklight.psc",
+  "quests": [
+   {
+    "edid": "dunDarklightQST",
+    "comment": "Repentance"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(dunDarklightQST.IsStageDone(40))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "law": 2,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunforelhost.psc",
+  "quests": [
+   {
+    "edid": "dunForelhostQuests",
+    "comment": "Siege on the Dragon Cult"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "((dunForelhostQuests.IsStageDone(100))||(dunForelhostQuests.IsStageDone(110)))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [
+     "ThalmorQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunhighgateruins.psc",
+  "quests": [
+   {
+    "edid": "dunHighGateRuinsQST",
+    "comment": "A Scroll For Anska"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(dunHighGateRuinsQST.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunhillgrundstomb.psc",
+  "quests": [
+   {
+    "edid": "dunHillgrundsTombQST",
+    "comment": "Ancestral Worship"
+   }
+  ],
+  "props": [
+   "GolldirREF"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(dunHillgrundsTombQST.IsStageDone(100))",
+     "(GolldirDead == false)"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 3,
+     "law": 3,
+     "dependability": 3
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(dunHillgrundsTombQST.IsStageDone(100))",
+     "NOT((GolldirDead == false))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "law": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunhunterqst.psc",
+  "quests": [
+   {
+    "edid": "dunHunterQST",
+    "comment": "Divine Quests: Kyne's Sacred Trials"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(dunHunterQST.IsStageDone(80))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunmidden01.psc",
+  "quests": [
+   {
+    "edid": "dunMidden01QST",
+    "comment": "Forgotten Names"
+   }
+  ],
+  "props": [
+   "MiddenVelehk"
+  ],
+  "branches": [
+   {
+    "when": [
+     "((dunMidden01QST.IsStageDone(100))&&(VelehkDead == true))"
+    ],
+    "note": "Killed Velehk",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(dunMidden01QST.IsStageDone(80))"
+    ],
+    "note": "Release the Dremora",
+    "deltas": {
+     "daedric": 1,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunmossmother.psc",
+  "quests": [
+   {
+    "edid": "dunMossMotherQST",
+    "comment": "Moss Mother Cavern"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(dunMossMotherQST.IsStageDone(50))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunnilheim.psc",
+  "quests": [
+   {
+    "edid": "dunNilheimQST",
+    "comment": "Telrav's Request"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(dunNilheimQST.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunrebelscairn.psc",
+  "quests": [
+   {
+    "edid": "dunRebelsCairnQST",
+    "comment": "Rebel's Cairn (Red Eagle)"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "dunRebelsCairnQST.IsStageDone(22)"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_duntrevaswatch.psc",
+  "quests": [
+   {
+    "edid": "dunTrevasWatchQST",
+    "comment": "Infiltration"
+   }
+  ],
+  "props": [
+   "StalleoREF"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(dunTrevasWatchQST.IsStageDone(100))",
+     "(StalleoDead == false)"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 5,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(dunTrevasWatchQST.IsStageDone(100))",
+     "(StalleoDead == true)"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunvalthume.psc",
+  "quests": [
+   {
+    "edid": "dunValthumeQST",
+    "comment": "Evil in Waiting"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(dunValthumeQST.IsStageDone(60))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_dunvolunruud.psc",
+  "quests": [
+   {
+    "edid": "dunVolunruudQST",
+    "comment": "Silenced Tongues"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(dunVolunruudQST.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor018.psc",
+  "quests": [
+   {
+    "edid": "Favor018",
+    "comment": "Steal the Double-Distilled Skooma for Stands-In-Shallows"
+   }
+  ],
+  "props": [
+   "DengeirChecked",
+   "DengeirREF",
+   "MalurChecked",
+   "MalurSelothREF",
+   "StandsChecked",
+   "StandsInShallowsREF"
+  ],
+  "branches": []
+ },
+ {
+  "script": "sr_rqc_scr_favor019.psc",
+  "quests": [
+   {
+    "edid": "Favor019",
+    "comment": "That Was Always There"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(Favor019.IsStageDone(17))"
+    ],
+    "note": "Rat him out",
+    "deltas": {
+     "law": 1
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(Favor019.IsStageDone(20))"
+    ],
+    "note": "Return the ring",
+    "deltas": {
+     "crime": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor104.psc",
+  "quests": [
+   {
+    "edid": "Favor104",
+    "comment": "Do a favor by slaying a bandit leader"
+   }
+  ],
+  "props": [
+   "Actor1Checked",
+   "Actor2Checked",
+   "Actor3Checked",
+   "Actor4Checked",
+   "AhtarREF",
+   "AnnekkeREF",
+   "BrunwulfREF",
+   "DLC2SVFanariREF"
+  ],
+  "branches": []
+ },
+ {
+  "script": "sr_rqc_scr_favor109.psc",
+  "quests": [
+   {
+    "edid": "Favor109",
+    "comment": "Do menial work for Sybille Stentor by assaulting a vampire lair."
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(Favor109.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 2,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor110.psc",
+  "quests": [
+   {
+    "edid": "Favor110",
+    "comment": "Bring one Amulet of Arkay to Torbjorn"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(Favor110.IsStageDone(10))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor151.psc",
+  "quests": [
+   {
+    "edid": "Favor151",
+    "comment": "Kill the Forsworn Leader"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(Favor151.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 2
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor153.psc",
+  "quests": [
+   {
+    "edid": "Favor153",
+    "comment": "Kill the Giant"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(Favor153.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor154.psc",
+  "quests": [
+   {
+    "edid": "Favor154",
+    "comment": "Slay a bandit leader for Siddgeir, the Jarl of Falkreath."
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(Favor154.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor158.psc",
+  "quests": [
+   {
+    "edid": "Favor158",
+    "comment": "Recover Helm of Winterhold."
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(Favor158.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor204.psc",
+  "quests": [
+   {
+    "edid": "Favor204",
+    "comment": "SR_RQC_SCR Property SR_RQC_QST Auto"
+   }
+  ],
+  "props": [
+   "Actor1Checked",
+   "Actor2Checked",
+   "AmrenREF",
+   "ShahveeREF"
+  ],
+  "branches": []
+ },
+ {
+  "script": "sr_rqc_scr_favor205.psc",
+  "quests": [
+   {
+    "edid": "Favor205",
+    "comment": "Recover Queen Freydis's Sword."
+   }
+  ],
+  "props": [
+   "Actor1Checked",
+   "Actor2Checked",
+   "Actor3Checked",
+   "Actor4Checked",
+   "FridaREF",
+   "OengulREF",
+   "RoggiREF",
+   "RunilREF"
+  ],
+  "branches": []
+ },
+ {
+  "script": "sr_rqc_scr_favor250.psc",
+  "quests": [
+   {
+    "edid": "Favor250",
+    "comment": "Thane of the Reach"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Reach"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(Favor250.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {
+     "SR_MCM_Factions_Thane_Reach": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor252.psc",
+  "quests": [
+   {
+    "edid": "Favor252",
+    "comment": "Thane of Haafingar"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Haafingar"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(Favor252.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_Thane_Haafingar": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor253.psc",
+  "quests": [
+   {
+    "edid": "Favor253",
+    "comment": "Thane of Whiterun"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Whiterun"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(Favor253.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_Thane_Whiterun": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor254.psc",
+  "quests": [
+   {
+    "edid": "Favor254",
+    "comment": "Thane of Eastmarch: Gain the title of Thane of Eastmarch."
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Eastmarch"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(Favor254.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_Thane_Eastmarch": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor255.psc",
+  "quests": [
+   {
+    "edid": "Favor255",
+    "comment": "Gain the title of Thane of Hjaalmarch."
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Hjaalmarch"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(Favor255.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_Thane_Hjaalmarch": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor256.psc",
+  "quests": [
+   {
+    "edid": "Favor256",
+    "comment": "Thane of the Pale"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Pale"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(Favor256.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_Thane_Pale": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor257.psc",
+  "quests": [
+   {
+    "edid": "Favor257",
+    "comment": "Thane of Winterhold"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Winterhold"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(Favor257.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_Thane_Winterhold": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favor258.psc",
+  "quests": [
+   {
+    "edid": "Favor258",
+    "comment": "Gain the title Thane by assisting the people of Falkreath Hold."
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Falkreath"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(Favor258.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_Thane_Falkreath": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_favororcsintro.psc",
+  "quests": [
+   {
+    "edid": "FavorOrcsIntro",
+    "comment": "The Forgemaster's Fingers"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FavorOrcsIntro.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformcaravansa.psc",
+  "quests": [
+   {
+    "edid": "FreeformCaravansA",
+    "comment": "Amulet of the Moon"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformCaravansA.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformdbridge1.psc",
+  "quests": [
+   {
+    "edid": "FreeformDragonBridge01",
+    "comment": "Dragon's Breath Mead"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformDragonBridge01.IsStageDone(15))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(FreeformDragonBridge01.IsStageDone(300))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformfalk03.psc",
+  "quests": [
+   {
+    "edid": "FreeformFalkreathQuest03B",
+    "comment": "Dark Ancestor"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformFalkreathQuest03B.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 3,
+     "law": 2,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformheartwm.psc",
+  "quests": [
+   {
+    "edid": "FreeformHeartwoodMill",
+    "comment": "Flight or Fight"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformHeartwoodMill.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformivarstead01.psc",
+  "quests": [
+   {
+    "edid": "FreeformIvarstead01",
+    "comment": "Lifting the Shroud"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformIvarstead01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 2,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformivarstead03.psc",
+  "quests": [
+   {
+    "edid": "FreeformIvarstead03",
+    "comment": "Grin and Bear It"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformIvarstead03.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformivarstead04.psc",
+  "quests": [
+   {
+    "edid": "FreeformIvarstead04",
+    "comment": "Climb the Steps"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformIvarstead04.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformkarthwasten.psc",
+  "quests": [
+   {
+    "edid": "FreeformKarthwastenA",
+    "comment": "Sanuarach Mine"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "FreeformKarthwastenA.IsStageDone(100)"
+    ],
+    "note": "Help Ainethach",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "FreeformKarthwastenA.IsStageDone(200)"
+    ],
+    "note": "Help Silver-Blood",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformkolskeggr.psc",
+  "quests": [
+   {
+    "edid": "FreeformKolskeggrA",
+    "comment": "Clear the Forsworn from Kolskeggr Mine."
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformKolskeggrA.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 2,
+     "dependability": 1
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformmarke.psc",
+  "quests": [
+   {
+    "edid": "FreeformMarkarthE",
+    "comment": "Lisbet's Missing Shipment"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformMarkarthE.IsStageDone(15))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 1,
+     "dependability": 1
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformmarkm.psc",
+  "quests": [
+   {
+    "edid": "FreeformMarkarthM",
+    "comment": "Search and Seizure"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformMarkarthM.IsStageDone(15))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 1,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformmarko.psc",
+  "quests": [
+   {
+    "edid": "FreeformMarkarthO",
+    "comment": "Nimhe, the Poisoned One"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformMarkarthO.IsStageDone(15))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformmerryff.psc",
+  "quests": [
+   {
+    "edid": "FreeformMerryfairFarm",
+    "comment": "Bow to the Master"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformMerryfairFarm.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformoldhroldanb.psc",
+  "quests": [
+   {
+    "edid": "FreeformOldHroldanB",
+    "comment": "The Ghost of Old Hroldan"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformOldHroldanB.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformriften01.psc",
+  "quests": [
+   {
+    "edid": "FreeformRiften01",
+    "comment": "Supply and Demand"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_LocalQuest_Rift"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(FreeformRiften01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 2,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Rift": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformriften02.psc",
+  "quests": [
+   {
+    "edid": "FreeformRiften02",
+    "comment": "The Lover's Requital"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformRiften02.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 5,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformriften03.psc",
+  "quests": [
+   {
+    "edid": "FreeformRiften03",
+    "comment": "Under the Table"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformRiften03.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 1,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformriften05.psc",
+  "quests": [
+   {
+    "edid": "FreeformRiften05",
+    "comment": "Spread the Love"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformRiften05.IsStageDone(30))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformriften09.psc",
+  "quests": [
+   {
+    "edid": "FreeformRiften09",
+    "comment": "Grimsever's Return"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformRiften09.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 2,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformriften11.psc",
+  "quests": [
+   {
+    "edid": "FreeformRiften11",
+    "comment": "Caught Red Handed"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformRiften11.IsStageDone(60))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformriften13.psc",
+  "quests": [
+   {
+    "edid": "FreeformRiften13",
+    "comment": "Pilgrimage"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformRiften13.IsStageDone(30))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformriften20.psc",
+  "quests": [
+   {
+    "edid": "FreeformRiften20",
+    "comment": "The Raid"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformRiften20.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "law": 3,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformriftenthane.psc",
+  "quests": [
+   {
+    "edid": "FreeformRiftenThane",
+    "comment": "Thane of the Rift"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Rift"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(FreeformRiftenThane.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_Thane_Rift": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformshipsdawnstar.psc",
+  "quests": [
+   {
+    "edid": "FreeformShipsDawnstar",
+    "comment": "Salty Sea-Dogs"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformShipsDawnstar.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformshipswind.psc",
+  "quests": [
+   {
+    "edid": "FreeformShipsWindhelm",
+    "comment": "Take care of a runaway crew member."
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformShipsWindhelm.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformshorsstone01.psc",
+  "quests": [
+   {
+    "edid": "FreeformShorsStone01",
+    "comment": "Mine or Yours"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformShorsStone01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformsoli07.psc",
+  "quests": [
+   {
+    "edid": "SolitudeFreeform07",
+    "comment": "Elisif's Tribute"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(SolitudeFreeform07.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformsoljund.psc",
+  "quests": [
+   {
+    "edid": "FreeformSoljundsSinkholeA",
+    "comment": "Soljund's Sinkhole"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformSoljundsSinkholeA.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformwhiterun02.psc",
+  "quests": [
+   {
+    "edid": "FreeformWhiterunQuest02",
+    "comment": "Argonian Ale Extraction"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformWhiterunQuest02.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformwhiterun04.psc",
+  "quests": [
+   {
+    "edid": "FreeformWhiterunQuest04",
+    "comment": "Recover Andurs' Amulet of Arkay"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformWhiterunQuest04.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 2,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_freeformwinterholdc.psc",
+  "quests": [
+   {
+    "edid": "FreeformWinterholdC",
+    "comment": "Drowned Sorrows"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(FreeformWinterholdC.IsStageDone(40))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_frostflowabyss.psc",
+  "quests": [
+   {
+    "edid": "dunFrostflowAbyssQST",
+    "comment": "Frostflow Abyss"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(dunFrostflowAbyssQST.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mg05.psc",
+  "quests": [
+   {
+    "edid": "MG05",
+    "comment": "College of Winterhold - Containment"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MG05.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mg08.psc",
+  "quests": [
+   {
+    "edid": "MG08",
+    "comment": "College of Winterhold - The Eye of Magnus"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_LocalQuest_Winterhold"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(MG08.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 3,
+     "ambition": 3
+    },
+    "flags": [
+     "ThalmorQuestEnemy"
+    ],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Winterhold": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mgr01.psc",
+  "quests": [
+   {
+    "edid": "MGRitual01",
+    "comment": "College of Winterhold - Master Skill Quests: Destruction"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MGRitual01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mgr02.psc",
+  "quests": [
+   {
+    "edid": "MGRitual02",
+    "comment": "College of Winterhold - Master Skill Quests: Illusion"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MGRitual02.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mgr03.psc",
+  "quests": [
+   {
+    "edid": "MGRitual03",
+    "comment": "College of Winterhold - Master Skill Quests: Conjuration"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MGRitual03.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mgr05.psc",
+  "quests": [
+   {
+    "edid": "MGRitual05",
+    "comment": "College of Winterhold - Master Skill Quests: Alteration"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MGRitual05.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mq103.psc",
+  "quests": [
+   {
+    "edid": "MQ103",
+    "comment": "Bleak Falls Barrow"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MQ103.IsStageDone(190))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mq104.psc",
+  "quests": [
+   {
+    "edid": "MQ104",
+    "comment": "Dragon Rising"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_Thane_Whiterun",
+   "SR_PluginEnabled_SkyrimUnbound"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(MQ104.IsStageDone(160))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 3,
+     "aedric": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(MQ104.IsStageDone(160))",
+     "(SR_PluginEnabled_SkyrimUnbound.GetValue() == 0)"
+    ],
+    "note": "",
+    "deltas": {},
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_Thane_Whiterun": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mq106.psc",
+  "quests": [
+   {
+    "edid": "MQ106",
+    "comment": "A Blade in the Dark"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MQ106.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2,
+     "aedric": 1,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mq201.psc",
+  "quests": [
+   {
+    "edid": "MQ201",
+    "comment": "Diplomatic Immunity"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MQ201.IsStageDone(250))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "ambition": 1
+    },
+    "flags": [
+     "ThalmorQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mq201ma.psc",
+  "quests": [
+   {
+    "edid": "MQ201Malborn",
+    "comment": "Find the Thalmor Assassin"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MQ201Malborn.IsStageDone(150))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mq206.psc",
+  "quests": [
+   {
+    "edid": "MQ206",
+    "comment": "Alduin's Bane"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MQ206.IsStageDone(220))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mq301.psc",
+  "quests": [
+   {
+    "edid": "MQ301",
+    "comment": "The Fallen"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MQ301.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 5,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mq305.psc",
+  "quests": [
+   {
+    "edid": "MQ305",
+    "comment": "Dragonslayer"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MQ305.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 10,
+     "dependability": 5,
+     "aedric": 3,
+     "law": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_mqpa.psc",
+  "quests": [
+   {
+    "edid": "MQPaarthurnax",
+    "comment": "Kill Paarthurnax (optional)"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MQPaarthurnax.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 5,
+     "law": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms01.psc",
+  "quests": [
+   {
+    "edid": "MS01",
+    "comment": "The Forsworn Conspiracy"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS01.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms02.psc",
+  "quests": [
+   {
+    "edid": "MS02",
+    "comment": "No One Escapes Cidhna Mine"
+   }
+  ],
+  "props": [
+   "GameDaysPassed",
+   "SR_MCM_Factions_LocalQuest_Reach",
+   "SR_MS02CompletedBool",
+   "SR_MS02CompletedTimeStamp",
+   "SR_MS02ForswornKilllCount"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(MS02.IsStageDone(100))"
+    ],
+    "note": "Escaping with Madanach",
+    "deltas": {
+     "fame": 1,
+     "crime": 5,
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(MS02.IsStageDone(250))"
+    ],
+    "note": "Supporting the SilverBloods",
+    "deltas": {
+     "fame": 1,
+     "law": 4,
+     "dependability": 3
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms03.psc",
+  "quests": [
+   {
+    "edid": "MS03",
+    "comment": "Promises to Keep"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS03.IsStageDone(275))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 2,
+     "ambition": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms04.psc",
+  "quests": [
+   {
+    "edid": "MS04",
+    "comment": "Unfathomable Depths"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS04.IsStageDone(1000))"
+    ],
+    "note": "",
+    "deltas": {
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms05.psc",
+  "quests": [
+   {
+    "edid": "MS05",
+    "comment": "Tending the Flames"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS05.IsStageDone(300))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms06.psc",
+  "quests": [
+   {
+    "edid": "MS06",
+    "comment": "The Wolf Queen Awakened"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_LocalQuest_Haafingar"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(MS06.IsStageDone(250))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 2,
+     "aedric": 3,
+     "law": 2,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Haafingar": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms06start.psc",
+  "quests": [
+   {
+    "edid": "MS06Start",
+    "comment": "The Man Who Cried Wolf"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS06Start.IsStageDone(250))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 3,
+     "law": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms07.psc",
+  "quests": [
+   {
+    "edid": "MS07",
+    "comment": "Lights Out!"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS07.IsStageDone(250))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 3,
+     "ambition": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms08.psc",
+  "quests": [
+   {
+    "edid": "MS08",
+    "comment": "In My Time Of Need"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS08.IsStageDone(200))"
+    ],
+    "note": "Saadia",
+    "deltas": {
+     "law": 2,
+     "dependability": 5
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(MS08.IsStageDone(201))"
+    ],
+    "note": "Kematu",
+    "deltas": {
+     "crime": 2,
+     "ambition": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms09.psc",
+  "quests": [
+   {
+    "edid": "MS09",
+    "comment": "Missing In Action"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS09.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "dependability": 5
+    },
+    "flags": [
+     "ThalmorQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms11.psc",
+  "quests": [
+   {
+    "edid": "MS11",
+    "comment": "Blood on the Ice"
+   },
+   {
+    "edid": "MS11b",
+    "comment": "Blood on the Ice - Part 2"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_LocalQuest_Eastmarch"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(MS11b.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "law": 5
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Eastmarch": 1
+    }
+   },
+   {
+    "when": [
+     "(MS11.IsStageDone(250))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "law": 5
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Eastmarch": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms12.psc",
+  "quests": [
+   {
+    "edid": "MS12",
+    "comment": "The White Phial"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS12.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms13.psc",
+  "quests": [
+   {
+    "edid": "MS13",
+    "comment": "The Golden Claw"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(MS13.IsStageDone(100))"
+    ],
+    "note": "",
+    "deltas": {
+     "law": 2,
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_ms14.psc",
+  "quests": [
+   {
+    "edid": "MS14LaidToRest",
+    "comment": "Laid to Rest"
+   },
+   {
+    "edid": "PlayerVampireQuest",
+    "comment": "GlobalVariable property SR_MCM_Factions_LocalQuest_Hjaalmarch auto"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_LocalQuest_Hjaalmarch"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(MS14LaidToRest.IsStageDone(200))",
+     "(VampireState >= 1)"
+    ],
+    "note": "Taking out the competition",
+    "deltas": {
+     "fame": 1
+    },
+    "flags": [],
+    "globals": {}
+   },
+   {
+    "when": [
+     "(MS14LaidToRest.IsStageDone(200))",
+     "(VampireState == 0)"
+    ],
+    "note": "Vampire hunter",
+    "deltas": {
+     "fame": 1,
+     "aedric": 5,
+     "law": 1,
+     "dependability": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_nn01.psc",
+  "quests": [
+   {
+    "edid": "NN01",
+    "comment": "A Return To Your Roots"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(NN01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_t01.psc",
+  "quests": [
+   {
+    "edid": "T01",
+    "comment": "Divine Quests: The Heart of Dibella"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(T01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "aedric": 5,
+     "dependability": 1
+    },
+    "flags": [
+     "ForswornQuestEnemy"
+    ],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_t01favor.psc",
+  "quests": [
+   {
+    "edid": "T01DegaineFavor",
+    "comment": "Steal the statue in the Temple of Dibella."
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(T01DegaineFavor.IsStageDone(20))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_t02.psc",
+  "quests": [
+   {
+    "edid": "t02",
+    "comment": "Divine Quests: The Book of Love"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(t02.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 5
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_t03.psc",
+  "quests": [
+   {
+    "edid": "T03",
+    "comment": "Divine Quests: The Blessings of Nature"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_LocalQuest_Whiterun"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(T03.IsStageDone(100))"
+    ],
+    "note": "Repair with sap",
+    "deltas": {
+     "fame": 1,
+     "daedric": 1,
+     "aedric": 1,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Whiterun": 1
+    }
+   },
+   {
+    "when": [
+     "(T03.IsStageDone(105))"
+    ],
+    "note": "Bring sapling instead",
+    "deltas": {
+     "fame": 1,
+     "aedric": 5,
+     "dependability": 1
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_LocalQuest_Whiterun": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_tg08a.psc",
+  "quests": [
+   {
+    "edid": "TG08A",
+    "comment": "Thieves Guild: Trinity Restored"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(TG08A.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "daedric": 3,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_tg08b.psc",
+  "quests": [
+   {
+    "edid": "TG08B",
+    "comment": "Thieves Guild: Blindsighted"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(TG08B.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "dependability": 2
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_tg09.psc",
+  "quests": [
+   {
+    "edid": "TG09",
+    "comment": "Thieves Guild: Darkness Returns"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(TG09.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "aedric": 1,
+     "dependability": 3
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_tgleadership.psc",
+  "quests": [
+   {
+    "edid": "TGLeadership",
+    "comment": "Thieves Guild: Under New Management"
+   }
+  ],
+  "props": [],
+  "branches": [
+   {
+    "when": [
+     "(TGLeadership.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "crime": 2,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {}
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_tgtq01.psc",
+  "quests": [
+   {
+    "edid": "TGTQ01",
+    "comment": "Thieves Guild: Silver Lining"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_TG_InfluenceMarkarth"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(TGTQ01.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "crime": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_TG_InfluenceMarkarth": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_tgtq02.psc",
+  "quests": [
+   {
+    "edid": "TGTQ02",
+    "comment": "Thieves Guild: The Dainty Sload"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_TG_InfluenceSolitude"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(TGTQ02.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "crime": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_TG_InfluenceSolitude": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_tgtq03.psc",
+  "quests": [
+   {
+    "edid": "TGTQ03",
+    "comment": "Thieves Guild: Imitation Amnesty"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_TG_InfluenceWhiterun"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(TGTQ03.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "crime": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_TG_InfluenceWhiterun": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_tgtq04.psc",
+  "quests": [
+   {
+    "edid": "TGTQ04",
+    "comment": "Thieves Guild: Summerset Shadows"
+   }
+  ],
+  "props": [
+   "SR_MCM_Factions_TG_InfluenceWindhelm"
+  ],
+  "branches": [
+   {
+    "when": [
+     "(TGTQ04.IsStageDone(200))"
+    ],
+    "note": "",
+    "deltas": {
+     "fame": 1,
+     "crime": 1,
+     "ambition": 1
+    },
+    "flags": [],
+    "globals": {
+     "SR_MCM_Factions_TG_InfluenceWindhelm": 1
+    }
+   }
+  ]
+ },
+ {
+  "script": "sr_rqc_scr_vc01.psc",
+  "quests": [
+   {
+    "edid": "VC01",
+    "comment": "Rising at Dawn: A Cure for Vampirism"
+   },
+   {
+    "edid": "PlayerVampireQuest",
+    "comment": "Event OnInit()"
+   }
+  ],
+  "props": [],
+  "branches": []
+ },
+ {
+  "script": "sr_rqc_scr_wcure.psc",
+  "quests": [
+   {
+    "edid": "C00",
+    "comment": "Companions housekeeping quest"
+   }
+  ],
+  "props": [],
+  "branches": []
+ }
+]

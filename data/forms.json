@@ -1,0 +1,700 @@
+{
+ "version": 1,
+ "forms": {
+  "ActorTypeAnimal": {
+   "plugin": "Skyrim.esm",
+   "id": "013798",
+   "type": "KYWD"
+  },
+  "ActorTypeCreature": {
+   "plugin": "Skyrim.esm",
+   "id": "013795",
+   "type": "KYWD"
+  },
+  "ActorTypeDaedra": {
+   "plugin": "Skyrim.esm",
+   "id": "013797",
+   "type": "KYWD"
+  },
+  "ActorTypeNPC": {
+   "plugin": "Skyrim.esm",
+   "id": "013794",
+   "type": "KYWD"
+  },
+  "ActorTypeUndead": {
+   "plugin": "Skyrim.esm",
+   "id": "013796",
+   "type": "KYWD"
+  },
+  "AlduinRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0E7713",
+   "type": "RACE"
+  },
+  "AtronachFlameRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131F5",
+   "type": "RACE"
+  },
+  "AtronachFrostRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131F6",
+   "type": "RACE"
+  },
+  "AtronachStormRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131F7",
+   "type": "RACE"
+  },
+  "BanditFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "01BCC0",
+   "type": "FACT"
+  },
+  "C00": {
+   "plugin": "Skyrim.esm",
+   "id": "04B2D9",
+   "type": "QUST"
+  },
+  "C05": {
+   "plugin": "Skyrim.esm",
+   "id": "06E805",
+   "type": "QUST"
+  },
+  "CWImperialFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "02BF9A",
+   "type": "FACT"
+  },
+  "CWSiegeObj": {
+   "plugin": "Skyrim.esm",
+   "id": "096E71",
+   "type": "QUST"
+  },
+  "CWSonsFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "02BF9B",
+   "type": "FACT"
+  },
+  "ChaurusRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131EB",
+   "type": "RACE"
+  },
+  "ChaurusReaperRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0A5601",
+   "type": "RACE"
+  },
+  "ChickenRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0A919D",
+   "type": "RACE"
+  },
+  "CollegeofWinterholdFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "01F259",
+   "type": "FACT"
+  },
+  "CompanionsFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "048362",
+   "type": "FACT"
+  },
+  "CrimeFactionEastmarch": {
+   "plugin": "Skyrim.esm",
+   "id": "0267E3",
+   "type": "FACT"
+  },
+  "CrimeFactionFalkreath": {
+   "plugin": "Skyrim.esm",
+   "id": "028170",
+   "type": "FACT"
+  },
+  "CrimeFactionHaafingar": {
+   "plugin": "Skyrim.esm",
+   "id": "029DB0",
+   "type": "FACT"
+  },
+  "CrimeFactionHjaalmarch": {
+   "plugin": "Skyrim.esm",
+   "id": "02816D",
+   "type": "FACT"
+  },
+  "CrimeFactionPale": {
+   "plugin": "Skyrim.esm",
+   "id": "02816E",
+   "type": "FACT"
+  },
+  "CrimeFactionReach": {
+   "plugin": "Skyrim.esm",
+   "id": "02816C",
+   "type": "FACT"
+  },
+  "CrimeFactionRift": {
+   "plugin": "Skyrim.esm",
+   "id": "02816B",
+   "type": "FACT"
+  },
+  "CrimeFactionWhiterun": {
+   "plugin": "Skyrim.esm",
+   "id": "0267EA",
+   "type": "FACT"
+  },
+  "CrimeFactionWinterhold": {
+   "plugin": "Skyrim.esm",
+   "id": "02816F",
+   "type": "FACT"
+  },
+  "CurrentFollowerFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "05C84E",
+   "type": "FACT"
+  },
+  "DA11AbFortifyHealRate": {
+   "plugin": "Skyrim.esm",
+   "id": "10F812",
+   "type": "MGEF"
+  },
+  "DB01": {
+   "plugin": "Skyrim.esm",
+   "id": "01EA50",
+   "type": "QUST"
+  },
+  "DB03": {
+   "plugin": "Skyrim.esm",
+   "id": "01EA52",
+   "type": "QUST"
+  },
+  "DBSideContract05": {
+   "plugin": "Skyrim.esm",
+   "id": "01EA61",
+   "type": "QUST"
+  },
+  "DLC1BlackSkeletonRace": {
+   "plugin": "Dawnguard.esm",
+   "id": "019FD3",
+   "type": "RACE"
+  },
+  "DLC1ChaurusHunterRace": {
+   "plugin": "Dawnguard.esm",
+   "id": "0051FB",
+   "type": "RACE"
+  },
+  "DLC1DawnguardFaction": {
+   "plugin": "Dawnguard.esm",
+   "id": "014217",
+   "type": "FACT"
+  },
+  "DLC1HunterBaseIntro": {
+   "plugin": "Dawnguard.esm",
+   "id": "004E24",
+   "type": "QUST"
+  },
+  "DLC1HunterFaction": {
+   "plugin": "Dawnguard.esm",
+   "id": "003375",
+   "type": "FACT"
+  },
+  "DLC1TrollFrostRaceArmored": {
+   "plugin": "Dawnguard.esm",
+   "id": "0117F4",
+   "type": "RACE"
+  },
+  "DLC1UndeadDragonRace": {
+   "plugin": "Dawnguard.esm",
+   "id": "0117DE",
+   "type": "RACE"
+  },
+  "DLC1VQ01MiscObjective": {
+   "plugin": "Dawnguard.esm",
+   "id": "00D06C",
+   "type": "QUST"
+  },
+  "DLC1VQElder": {
+   "plugin": "Dawnguard.esm",
+   "id": "005DA9",
+   "type": "QUST"
+  },
+  "DLC1VampireFaction": {
+   "plugin": "Dawnguard.esm",
+   "id": "003376",
+   "type": "FACT"
+  },
+  "DLC2AcolyteDragonPriestRace": {
+   "plugin": "Dragonborn.esm",
+   "id": "03911A",
+   "type": "RACE"
+  },
+  "DLC2AshHopperRace": {
+   "plugin": "Dragonborn.esm",
+   "id": "01B658",
+   "type": "RACE"
+  },
+  "DLC2CrimeRavenRockFaction": {
+   "plugin": "Dragonborn.esm",
+   "id": "018279",
+   "type": "FACT"
+  },
+  "DLC2DremoraRace": {
+   "plugin": "Dragonborn.esm",
+   "id": "035538",
+   "type": "RACE"
+  },
+  "DLC2ExpSpiderBaseRace": {
+   "plugin": "Dragonborn.esm",
+   "id": "014449",
+   "type": "RACE"
+  },
+  "DLC2LurkerRace": {
+   "plugin": "Dragonborn.esm",
+   "id": "014495",
+   "type": "RACE"
+  },
+  "DLC2SeekerRace": {
+   "plugin": "Dragonborn.esm",
+   "id": "01DCB9",
+   "type": "RACE"
+  },
+  "DLC2SolstheimLocation": {
+   "plugin": "Dragonborn.esm",
+   "id": "016E2A",
+   "type": "LCTN"
+  },
+  "DLC2WerebearBeastRace": {
+   "plugin": "Dragonborn.esm",
+   "id": "01E17B",
+   "type": "RACE"
+  },
+  "DarkBrotherhoodFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "01BDB3",
+   "type": "FACT"
+  },
+  "DarkElfRace": {
+   "plugin": "Skyrim.esm",
+   "id": "013742",
+   "type": "RACE"
+  },
+  "DragonPriestRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131EF",
+   "type": "RACE"
+  },
+  "DragonRace": {
+   "plugin": "Skyrim.esm",
+   "id": "012E82",
+   "type": "RACE"
+  },
+  "DraugrFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "02430D",
+   "type": "FACT"
+  },
+  "DremoraRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131F0",
+   "type": "RACE"
+  },
+  "EastmarchHoldLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "01676A",
+   "type": "LCTN"
+  },
+  "FalkreathHoldLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "01676F",
+   "type": "LCTN"
+  },
+  "FalmerRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131F4",
+   "type": "RACE"
+  },
+  "FavorJobsBeggarsFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "060028",
+   "type": "FACT"
+  },
+  "FoodCabbage": {
+   "plugin": "Skyrim.esm",
+   "id": "064B3F",
+   "type": "ALCH"
+  },
+  "FoodCarrot": {
+   "plugin": "Skyrim.esm",
+   "id": "064B40",
+   "type": "ALCH"
+  },
+  "FoodLeek": {
+   "plugin": "Skyrim.esm",
+   "id": "0669A5",
+   "type": "ALCH"
+  },
+  "FoodPotato": {
+   "plugin": "Skyrim.esm",
+   "id": "064B41",
+   "type": "ALCH"
+  },
+  "ForswornFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "043599",
+   "type": "FACT"
+  },
+  "FoxRace": {
+   "plugin": "Skyrim.esm",
+   "id": "109C7C",
+   "type": "RACE"
+  },
+  "FrostbiteSpiderRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131F8",
+   "type": "RACE"
+  },
+  "FrostbiteSpiderRaceGiant": {
+   "plugin": "Skyrim.esm",
+   "id": "04E507",
+   "type": "RACE"
+  },
+  "FrostbiteSpiderRaceLarge": {
+   "plugin": "Skyrim.esm",
+   "id": "053477",
+   "type": "RACE"
+  },
+  "GameDaysPassed": {
+   "plugin": "Skyrim.esm",
+   "id": "000039",
+   "type": "GLOB"
+  },
+  "GiantRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131F9",
+   "type": "RACE"
+  },
+  "HaafingarHoldLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "016770",
+   "type": "LCTN"
+  },
+  "HagravenRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0131FB",
+   "type": "RACE"
+  },
+  "HjaalmarchHoldLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "01676E",
+   "type": "LCTN"
+  },
+  "JobApothecaryFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "05091C",
+   "type": "FACT"
+  },
+  "JobBardFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "053514",
+   "type": "FACT"
+  },
+  "JobBlacksmithFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "05091D",
+   "type": "FACT"
+  },
+  "JobCarriageFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "0DDDA8",
+   "type": "FACT"
+  },
+  "JobCourtWizardFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "05091E",
+   "type": "FACT"
+  },
+  "JobFarmerFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "051591",
+   "type": "FACT"
+  },
+  "JobFenceFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "0806AA",
+   "type": "FACT"
+  },
+  "JobFletcherFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "051592",
+   "type": "FACT"
+  },
+  "JobHousecarlFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "05091F",
+   "type": "FACT"
+  },
+  "JobInnServer": {
+   "plugin": "Skyrim.esm",
+   "id": "0DEE93",
+   "type": "FACT"
+  },
+  "JobInnkeeperFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "05091B",
+   "type": "FACT"
+  },
+  "JobJarlFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "050920",
+   "type": "FACT"
+  },
+  "JobMerchantFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "051596",
+   "type": "FACT"
+  },
+  "JobMinerFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "051597",
+   "type": "FACT"
+  },
+  "JobPriestFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "05159A",
+   "type": "FACT"
+  },
+  "JobStewardFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "050922",
+   "type": "FACT"
+  },
+  "LocTypeCity": {
+   "plugin": "Skyrim.esm",
+   "id": "013168",
+   "type": "KYWD"
+  },
+  "LocTypeHold": {
+   "plugin": "Skyrim.esm",
+   "id": "016771",
+   "type": "KYWD"
+  },
+  "LocTypeInn": {
+   "plugin": "Skyrim.esm",
+   "id": "01CB87",
+   "type": "KYWD"
+  },
+  "LocTypeTown": {
+   "plugin": "Skyrim.esm",
+   "id": "013166",
+   "type": "KYWD"
+  },
+  "MG02": {
+   "plugin": "Skyrim.esm",
+   "id": "01F252",
+   "type": "QUST"
+  },
+  "MS09NorthwatchFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "0C0637",
+   "type": "FACT"
+  },
+  "MarkarthLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "018A59",
+   "type": "LCTN"
+  },
+  "MarkarthThalmorFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "0C78E5",
+   "type": "FACT"
+  },
+  "NecromancerFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "034B74",
+   "type": "FACT"
+  },
+  "PaleHoldLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "01676D",
+   "type": "LCTN"
+  },
+  "PlayerFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "000DB1",
+   "type": "FACT"
+  },
+  "ReachHoldLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "016769",
+   "type": "LCTN"
+  },
+  "RiftHoldLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "01676C",
+   "type": "LCTN"
+  },
+  "RiftenLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "018A58",
+   "type": "LCTN"
+  },
+  "RigidSkeletonRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0B9FD7",
+   "type": "RACE"
+  },
+  "SabreCatRace": {
+   "plugin": "Skyrim.esm",
+   "id": "013200",
+   "type": "RACE"
+  },
+  "SabreCatSnowyRace": {
+   "plugin": "Skyrim.esm",
+   "id": "013202",
+   "type": "RACE"
+  },
+  "SilverHandFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "0AA0A4",
+   "type": "FACT"
+  },
+  "SkeletonFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "02D1DF",
+   "type": "FACT"
+  },
+  "SkeletonNecroPriestRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0EBE18",
+   "type": "RACE"
+  },
+  "SkeletonNecroRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0EB872",
+   "type": "RACE"
+  },
+  "SkeletonRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0B7998",
+   "type": "RACE"
+  },
+  "SolitudeLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "018A5A",
+   "type": "LCTN"
+  },
+  "SprigganEarthMotherRace": {
+   "plugin": "Dawnguard.esm",
+   "id": "013B77",
+   "type": "RACE"
+  },
+  "SprigganMatronRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0F3903",
+   "type": "RACE"
+  },
+  "SprigganRace": {
+   "plugin": "Skyrim.esm",
+   "id": "013204",
+   "type": "RACE"
+  },
+  "TG00": {
+   "plugin": "Skyrim.esm",
+   "id": "021556",
+   "type": "QUST"
+  },
+  "TG02": {
+   "plugin": "Skyrim.esm",
+   "id": "02154E",
+   "type": "QUST"
+  },
+  "TG03": {
+   "plugin": "Skyrim.esm",
+   "id": "02154F",
+   "type": "QUST"
+  },
+  "TG05": {
+   "plugin": "Skyrim.esm",
+   "id": "021551",
+   "type": "QUST"
+  },
+  "TG07": {
+   "plugin": "Skyrim.esm",
+   "id": "021553",
+   "type": "QUST"
+  },
+  "ThalmorFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "039F26",
+   "type": "FACT"
+  },
+  "ThievesGuildFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "029DA9",
+   "type": "FACT"
+  },
+  "TrollFrostRace": {
+   "plugin": "Skyrim.esm",
+   "id": "013206",
+   "type": "RACE"
+  },
+  "TrollRace": {
+   "plugin": "Skyrim.esm",
+   "id": "013205",
+   "type": "RACE"
+  },
+  "UndeadDragonRace": {
+   "plugin": "Skyrim.esm",
+   "id": "1052A3",
+   "type": "RACE"
+  },
+  "VampireFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "027242",
+   "type": "FACT"
+  },
+  "VigilantOfStendarrFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "0B3292",
+   "type": "FACT"
+  },
+  "WEThalmorFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "0B80F7",
+   "type": "FACT"
+  },
+  "WarlockFaction": {
+   "plugin": "Skyrim.esm",
+   "id": "026724",
+   "type": "FACT"
+  },
+  "WerewolfBeastRace": {
+   "plugin": "Skyrim.esm",
+   "id": "0CDD84",
+   "type": "RACE"
+  },
+  "WhiterunHoldLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "016772",
+   "type": "LCTN"
+  },
+  "WhiterunLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "018A56",
+   "type": "LCTN"
+  },
+  "WindhelmLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "018A57",
+   "type": "LCTN"
+  },
+  "WinterholdHoldLocation": {
+   "plugin": "Skyrim.esm",
+   "id": "01676B",
+   "type": "LCTN"
+  },
+  "WolfRace": {
+   "plugin": "Skyrim.esm",
+   "id": "01320A",
+   "type": "RACE"
+  }
+ }
+}

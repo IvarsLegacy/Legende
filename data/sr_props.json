@@ -1,0 +1,2234 @@
+{
+ "sr_rqc_scr_bardsdrum": {
+  "BardsCollegeDrum": {
+   "id": "0D944F",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_bardsflute": {
+  "BardsCollegeFlute": {
+   "id": "0D9431",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_bardslute": {
+  "BardsCollegeLute": {
+   "id": "0D93FA",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_blades1": {
+  "FreeformSkyhavenTempleA": {
+   "id": "0E38C9",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_blades2": {
+  "FreeformSkyHavenTempleB": {
+   "id": "0E3E67",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_blades3": {
+  "FreeformSkyHavenTempleD": {
+   "id": "0E6DF1",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_c03": {
+  "C03": {
+   "id": "01CEF4",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_LocalQuest_Whiterun": {
+   "id": "83A957",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_c04": {
+  "C04": {
+   "id": "01CEF5",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_c06": {
+  "C06": {
+   "id": "01CEF6",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_cr09": {
+  "CR09": {
+   "id": "025252",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_cr12": {
+  "CR12": {
+   "id": "0E3145",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_cr13": {
+  "CR13": {
+   "id": "0E3163",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_cw02": {
+  "CW02A": {
+   "id": "02D75C",
+   "plugin": "Skyrim.esm"
+  },
+  "CW02B": {
+   "id": "02610B",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_LocalQuest_Eastmarch": {
+   "id": "83A950",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_MCM_Factions_LocalQuest_Haafingar": {
+   "id": "83A952",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_cwobj": {
+  "CWObj": {
+   "id": "029940",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_LocalQuest_Eastmarch": {
+   "id": "83A950",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_MCM_Factions_LocalQuest_Haafingar": {
+   "id": "83A952",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da01": {
+  "DA01": {
+   "id": "028AD6",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da02": {
+  "DA02": {
+   "id": "04D8D6",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da03": {
+  "DA03": {
+   "id": "01BFC4",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da04": {
+  "DA04": {
+   "id": "02D512",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da05": {
+  "DA05": {
+   "id": "02A49A",
+   "plugin": "Skyrim.esm"
+  },
+  "DA05SindingREF": {
+   "id": "02ABBD",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da06": {
+  "DA06": {
+   "id": "03B681",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da07": {
+  "DA07": {
+   "id": "0240B8",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SilusREF": {
+   "id": "0240CE",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_da08": {
+  "DA08": {
+   "id": "04A37B",
+   "plugin": "Skyrim.esm"
+  },
+  "FarengarSecretFireREF": {
+   "id": "01A67E",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da09": {
+  "DA09": {
+   "id": "04E4E1",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da10": {
+  "DA10": {
+   "id": "022F08",
+   "plugin": "Skyrim.esm"
+  },
+  "LogrolfREF": {
+   "id": "0198F3",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "TyranusREF": {
+   "id": "0A733C",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_da11": {
+  "BrotherVerulusREF": {
+   "id": "01BB8F",
+   "plugin": "Skyrim.esm"
+  },
+  "DA11": {
+   "id": "02C358",
+   "plugin": "Skyrim.esm"
+  },
+  "EolaREF": {
+   "id": "01BB8E",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da13": {
+  "DA13": {
+   "id": "08998D",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da14": {
+  "DA14": {
+   "id": "01BB9B",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da14start": {
+  "DA14Start": {
+   "id": "03FA17",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da15": {
+  "DA15": {
+   "id": "02AC68",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_da16": {
+  "DA16": {
+   "id": "0242AF",
+   "plugin": "Skyrim.esm"
+  },
+  "ErandurRef": {
+   "id": "024280",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_LocalQuest_Pale": {
+   "id": "83A954",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "pDA16SkullDestroyed": {
+   "id": "1052ED",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_db01misc": {
+  "DB01Misc": {
+   "id": "01EA4F",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_db02": {
+  "DB02": {
+   "id": "01EA51",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_db05": {
+  "DB05": {
+   "id": "01EA54",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_db06": {
+  "DB06": {
+   "id": "01EA55",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_db08": {
+  "DB08": {
+   "id": "01EA57",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_db09": {
+  "DB09": {
+   "id": "01EA58",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_db10": {
+  "DB10": {
+   "id": "03CEDA",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_db11": {
+  "DB11": {
+   "id": "01EA59",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dbdestroy": {
+  "DBDestroy": {
+   "id": "0934FB",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_derkeethusrescuequest": {
+  "DarkwaterCrossingDerkeethusRescueQuest": {
+   "id": "076B4A",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1ld": {
+  "DLC1LD": {
+   "id": "005817",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rh01": {
+  "DLC1RH01": {
+   "id": "005E4A",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rh02": {
+  "DLC1RH02": {
+   "id": "005E53",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rh03": {
+  "DLC1RH03": {
+   "id": "005E58",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rh04": {
+  "DLC1RH04": {
+   "id": "006952",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rh05": {
+  "DLC1RH05": {
+   "id": "006BAC",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rh06": {
+  "DLC1RH06": {
+   "id": "007201",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rh07": {
+  "DLC1RH07": {
+   "id": "007EC5",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rh08": {
+  "DLC1RH08": {
+   "id": "015017",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv01": {
+  "DLC1RV01": {
+   "id": "004C1B",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv02": {
+  "DLC1RV02": {
+   "id": "0050B9",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv03": {
+  "DLC1RV03": {
+   "id": "0050BD",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv04": {
+  "DLC1RV04": {
+   "id": "0056FD",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv05": {
+  "DLC1RV05": {
+   "id": "005702",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv06": {
+  "DLC1RV06": {
+   "id": "0058CA",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv07": {
+  "DLC1RV07": {
+   "id": "00A29C",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv08": {
+  "DLC1RV08": {
+   "id": "00CE06",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv09": {
+  "DLC1RV09": {
+   "id": "00CE0B",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1rv10": {
+  "DLC1RV10": {
+   "id": "019938",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1vq02": {
+  "DLC1VQ02": {
+   "id": "002F65",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1vq03hunter": {
+  "DLC1VQ03Hunter": {
+   "id": "0098CB",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1vq03vampire": {
+  "DLC1VQ03Vampire": {
+   "id": "004C3D",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1vq05": {
+  "DLC1VQ05": {
+   "id": "002850",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1vq06": {
+  "DLC1VQ06": {
+   "id": "002852",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1vq07": {
+  "DLC1VQ07": {
+   "id": "002853",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc1vq08": {
+  "DLC1PlayingVampireLine": {
+   "id": "00587A",
+   "plugin": "Dawnguard.esm"
+  },
+  "DLC1VQ08": {
+   "id": "007C25",
+   "plugin": "Dawnguard.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2blackbook03": {
+  "DLC2BlackBook03Quest": {
+   "id": "03216C",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2blackbook04": {
+  "DLC2BlackBook04Quest": {
+   "id": "03216E",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2blackbook05": {
+  "DLC2BlackBook05Quest": {
+   "id": "03216D",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2blackbook06": {
+  "DLC2BlackBook06Quest": {
+   "id": "03216F",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2blackbook07": {
+  "DLC2BlackBook07Quest": {
+   "id": "032170",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2dunhaknir": {
+  "DLC2dunHaknirTreasureQST": {
+   "id": "024002",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2dunkarstaag": {
+  "DLC2dunKarstaagQST": {
+   "id": "0247F8",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2dunkolbjorn": {
+  "DLC2dunKolbjornQST": {
+   "id": "01810B",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2mh01": {
+  "DLC2MH01": {
+   "id": "01A50B",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2mh02": {
+  "DLC2MH02": {
+   "id": "01A50C",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2mq03": {
+  "DLC2MQ03": {
+   "id": "017F90",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2mq03b": {
+  "DLC2MQ03B": {
+   "id": "035440",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2mq05": {
+  "DLC2MQ05": {
+   "id": "0179DE",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2mq06": {
+  "DLC2MQ06": {
+   "id": "0179D7",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2rr01": {
+  "DLC2RR01": {
+   "id": "018B13",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2rr02": {
+  "DLC2RR02": {
+   "id": "018B14",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2rrfavor03": {
+  "DLC2RRFavor03": {
+   "id": "024DFC",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2sv01": {
+  "DLC2SV01": {
+   "id": "019B4A",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2sv02": {
+  "DLC2SV02": {
+   "id": "01CAF1",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2tt1b": {
+  "DLC2TT1b": {
+   "id": "01844E",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2tt2": {
+  "DLC2TT2": {
+   "id": "0195A1",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2ttr1": {
+  "DLC2TTR1": {
+   "id": "01B65F",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dlc2wb01": {
+  "DLC2WB01": {
+   "id": "0209AE",
+   "plugin": "Dragonborn.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_dunansilvund": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunAnsilvundQST": {
+   "id": "03D721",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dundarklight": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunDarklightQST": {
+   "id": "03FA89",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunforelhost": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunForelhostQuests": {
+   "id": "035354",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunhighgateruins": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunHighGateRuinsQST": {
+   "id": "0443F4",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunhillgrundstomb": {
+  "GolldirRef": {
+   "id": "0A7360",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunHillgrundsTombQST": {
+   "id": "03E897",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunhunterqst": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunHunterQST": {
+   "id": "018601",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunmidden01": {
+  "MiddenVelehk": {
+   "id": "0B8D3D",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunMidden01QST": {
+   "id": "055977",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunmossmother": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunMossMotherQST": {
+   "id": "0376EE",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunnilheim": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunNilheimQST": {
+   "id": "01BAEC",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunrebelscairn": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunRebelsCairnQST": {
+   "id": "0C1ACC",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_duntrevaswatch": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "StalleoRef": {
+   "id": "04B4AA",
+   "plugin": "Skyrim.esm"
+  },
+  "dunTrevasWatchQST": {
+   "id": "04B2A1",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunvalthume": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunValthumeQST": {
+   "id": "03ED82",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_dunvolunruud": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunVolunruudQST": {
+   "id": "08ADFA",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_favor018": {
+  "DengeirREF": {
+   "id": "01981B",
+   "plugin": "Skyrim.esm"
+  },
+  "Favor018": {
+   "id": "03F46A",
+   "plugin": "Skyrim.esm"
+  },
+  "MalurSelothRef": {
+   "id": "01C192",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "StandsInShallowsREF": {
+   "id": "01B142",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_favor019": {
+  "Favor019": {
+   "id": "03F4EC",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor104": {
+  "AhtarREF": {
+   "id": "0198B0",
+   "plugin": "Skyrim.esm"
+  },
+  "AnnekkeREF": {
+   "id": "01B092",
+   "plugin": "Skyrim.esm"
+  },
+  "BrunwulfREF": {
+   "id": "01B117",
+   "plugin": "Skyrim.esm"
+  },
+  "DLC2SVFanariRef": {
+   "id": "018FCF",
+   "plugin": "Dragonborn.esm"
+  },
+  "Favor104": {
+   "id": "06FD35",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor109": {
+  "Favor109": {
+   "id": "0940E0",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor110": {
+  "Favor110": {
+   "id": "0CA439",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor151": {
+  "Favor151": {
+   "id": "06C824",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor153": {
+  "Favor153": {
+   "id": "090E36",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor154": {
+  "Favor154": {
+   "id": "07172A",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor158": {
+  "Favor158": {
+   "id": "0940D0",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor204": {
+  "AmrenREF": {
+   "id": "01A66A",
+   "plugin": "Skyrim.esm"
+  },
+  "Favor204": {
+   "id": "07105B",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "ShahveeREF": {
+   "id": "01B141",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_favor205": {
+  "Favor205": {
+   "id": "06FE37",
+   "plugin": "Skyrim.esm"
+  },
+  "FridaREF": {
+   "id": "01A6B5",
+   "plugin": "Skyrim.esm"
+  },
+  "OengulREF": {
+   "id": "01B135",
+   "plugin": "Skyrim.esm"
+  },
+  "RoggiREF": {
+   "id": "01B084",
+   "plugin": "Skyrim.esm"
+  },
+  "RunilREF": {
+   "id": "019820",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor250": {
+  "Favor250": {
+   "id": "0A2C86",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Reach": {
+   "id": "70A9AB",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor252": {
+  "Favor252": {
+   "id": "0A2C9B",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Haafingar": {
+   "id": "70A9A8",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor253": {
+  "Favor253": {
+   "id": "0A2C9E",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Whiterun": {
+   "id": "70A9AD",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor254": {
+  "Favor254": {
+   "id": "0A2CA6",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Eastmarch": {
+   "id": "70A9A7",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor255": {
+  "Favor255": {
+   "id": "0A34CE",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Hjaalmarch": {
+   "id": "70A9A9",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor256": {
+  "Favor256": {
+   "id": "0A34D4",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Pale": {
+   "id": "70A9AA",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor257": {
+  "Favor257": {
+   "id": "0A34D7",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Winterhold": {
+   "id": "70A9AE",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favor258": {
+  "Favor258": {
+   "id": "0A34DE",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Falkreath": {
+   "id": "70A9AF",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_favororcsintro": {
+  "FavorOrcsIntro": {
+   "id": "076335",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformcaravansa": {
+  "FreeformCaravansA": {
+   "id": "0D9393",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformdbridge1": {
+  "FreeformDragonBridge01": {
+   "id": "0555DD",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformfalk03": {
+  "FreeformFalkreathQuest03B": {
+   "id": "0D6986",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformheartwm": {
+  "FreeformHeartwoodMill": {
+   "id": "0E3EA5",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformivarstead01": {
+  "FreeformIvarstead01": {
+   "id": "0D9B63",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformivarstead03": {
+  "FreeformIvarstead03": {
+   "id": "0D9B65",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformivarstead04": {
+  "FreeformIvarstead04": {
+   "id": "0D9B66",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformkarthwasten": {
+  "FreeformKarthwastenA": {
+   "id": "0622E8",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformkolskeggr": {
+  "FreeformKolskeggrA": {
+   "id": "01FD72",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformmarke": {
+  "FreeformMarkarthE": {
+   "id": "0753A1",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformmarkm": {
+  "FreeformMarkarthM": {
+   "id": "064798",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformmarko": {
+  "FreeformMarkarthO": {
+   "id": "053804",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformmerryff": {
+  "FreeformMerryfairFarm": {
+   "id": "0E3E9B",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformoldhroldanb": {
+  "FreeformOldHroldanB": {
+   "id": "06819A",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformriften01": {
+  "FreeformRiften01": {
+   "id": "053305",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_LocalQuest_Rift": {
+   "id": "83A956",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformriften02": {
+  "FreeformRiften02": {
+   "id": "053306",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformriften03": {
+  "FreeformRiften03": {
+   "id": "053307",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformriften05": {
+  "FreeformRiften05": {
+   "id": "053309",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformriften09": {
+  "FreeformRiften09": {
+   "id": "05331C",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformriften11": {
+  "FreeformRiften11": {
+   "id": "041F91",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformriften13": {
+  "FreeformRiften13": {
+   "id": "043E1A",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformriften20": {
+  "FreeformRiften20": {
+   "id": "085D40",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformriftenthane": {
+  "FreeformRiftenThane": {
+   "id": "065BDF",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Rift": {
+   "id": "70A9AC",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformshipsdawnstar": {
+  "FreeformShipsDawnstar": {
+   "id": "094152",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformshipswind": {
+  "FreeformShipsWindhelm": {
+   "id": "094158",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformshorsstone01": {
+  "FreeformShorsStone01": {
+   "id": "0E49E7",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformsoli07": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SolitudeFreeform07": {
+   "id": "0E77BA",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_freeformsoljund": {
+  "FreeformSoljundsSinkholeA": {
+   "id": "06136B",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformwhiterun02": {
+  "FreeformWhiterunQuest02": {
+   "id": "09380B",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformwhiterun04": {
+  "FreeformWhiterunQuest04": {
+   "id": "094E3C",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_freeformwinterholdc": {
+  "FreeformWinterholdC": {
+   "id": "064EA8",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_frostflowabyss": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "dunFrostflowAbyssQST": {
+   "id": "048121",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_mg05": {
+  "MG05": {
+   "id": "01F255",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mg08": {
+  "MG08": {
+   "id": "01F258",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_LocalQuest_Winterhold": {
+   "id": "83A95B",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mgr01": {
+  "MGRitual01": {
+   "id": "0A4E82",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mgr02": {
+  "MGRitual02": {
+   "id": "0B3233",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mgr03": {
+  "MGRitual03": {
+   "id": "099F27",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mgr05": {
+  "MGRitual05": {
+   "id": "0D0755",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mq103": {
+  "MQ103": {
+   "id": "0D0800",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mq104": {
+  "MQ104": {
+   "id": "02610C",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_Thane_Whiterun": {
+   "id": "70A9AD",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_PluginEnabled_SkyrimUnbound": {
+   "id": "72E0C7",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mq106": {
+  "MQ106": {
+   "id": "032926",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mq201": {
+  "MQ201": {
+   "id": "035D5F",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mq201ma": {
+  "MQ201Malborn": {
+   "id": "04CECE",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mq206": {
+  "MQ206": {
+   "id": "036193",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mq301": {
+  "MQ301": {
+   "id": "044C56",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mq305": {
+  "MQ305": {
+   "id": "046EF2",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_mqpa": {
+  "MQPaarthurnax": {
+   "id": "03FA16",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms01": {
+  "MS01": {
+   "id": "018B4B",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms02": {
+  "GameDaysPassed": {
+   "id": "000039",
+   "plugin": "Skyrim.esm"
+  },
+  "MS02": {
+   "id": "040A5E",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_Factions_Response_Forsworn": {
+   "id": "65E509",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_MCM_Factions_LocalQuest_Reach": {
+   "id": "83A955",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_MS02CompletedBool": {
+   "id": "6FB660",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_MS02CompletedTimeStamp": {
+   "id": "70A9B1",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_MS02ForswornKilllCount": {
+   "id": "70A9B2",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms03": {
+  "MS03": {
+   "id": "01DA3C",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms04": {
+  "MS04": {
+   "id": "0209CA",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms05": {
+  "MS05": {
+   "id": "053511",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms06": {
+  "MS06": {
+   "id": "026C4D",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_LocalQuest_Haafingar": {
+   "id": "83A952",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms06start": {
+  "MS06Start": {
+   "id": "093807",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms07": {
+  "MS07": {
+   "id": "023A64",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms08": {
+  "MS08": {
+   "id": "01CF25",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms09": {
+  "MS09": {
+   "id": "01CF26",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms11": {
+  "MS11": {
+   "id": "01F7A3",
+   "plugin": "Skyrim.esm"
+  },
+  "MS11b": {
+   "id": "020556",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_LocalQuest_Eastmarch": {
+   "id": "83A950",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms12": {
+  "MS12": {
+   "id": "02C258",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms13": {
+  "MS13": {
+   "id": "039645",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_ms14": {
+  "MS14LaidToRest": {
+   "id": "025F3E",
+   "plugin": "Skyrim.esm"
+  },
+  "PlayerVampireQuest": {
+   "id": "0EAFD5",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_MCM_Factions_LocalQuest_Hjaalmarch": {
+   "id": "83A953",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_nn01": {
+  "NN01": {
+   "id": "0C9BA0",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ },
+ "sr_rqc_scr_t01": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "T01": {
+   "id": "023B6C",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_t01favor": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "T01DegaineFavor": {
+   "id": "0D45F4",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_t02": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "t02": {
+   "id": "0211D5",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_t03": {
+  "SR_MCM_Factions_LocalQuest_Whiterun": {
+   "id": "83A957",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "T03": {
+   "id": "01C48E",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_tg08a": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "TG08A": {
+   "id": "057F99",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_tg08b": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "TG08B": {
+   "id": "021554",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_tg09": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "TG09": {
+   "id": "021555",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_tgleadership": {
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "TGLeadership": {
+   "id": "0D7D69",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_tgtq01": {
+  "SR_MCM_Factions_TG_InfluenceMarkarth": {
+   "id": "83A94A",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "TGTQ01": {
+   "id": "0799DF",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_tgtq02": {
+  "SR_MCM_Factions_TG_InfluenceSolitude": {
+   "id": "83A94C",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "TGTQ02": {
+   "id": "0799E0",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_tgtq03": {
+  "SR_MCM_Factions_TG_InfluenceWhiterun": {
+   "id": "83A94E",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "TGTQ03": {
+   "id": "0799E1",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_tgtq04": {
+  "SR_MCM_Factions_TG_InfluenceWindhelm": {
+   "id": "83A94D",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "TGTQ04": {
+   "id": "0799E2",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_vc01": {
+  "PlayerVampireQuest": {
+   "id": "0EAFD5",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  },
+  "VC01": {
+   "id": "05C625",
+   "plugin": "Skyrim.esm"
+  }
+ },
+ "sr_rqc_scr_wcure": {
+  "C00": {
+   "id": "04B2D9",
+   "plugin": "Skyrim.esm"
+  },
+  "SR_RQC_QST": {
+   "id": "0171C6",
+   "plugin": "SkyrimReputation_SSE.esp"
+  }
+ }
+}

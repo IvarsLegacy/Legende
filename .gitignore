@@ -1,0 +1,26 @@
+# Legende source repository (GPL-3.0-or-later). Whitelist: only our own source goes in.
+/*
+!/.gitignore
+!/LICENSE.txt
+!/README.md
+!/Package.ps1
+!/Test.ps1
+!/core/
+!/native/
+!/source/
+!/data/
+!/tools/
+!/view/
+!/esp/
+/esp/*
+!/esp/EspBuilder/
+!/esp/WeltBuilder/
+bin/
+obj/
+build/
+*.log
+__pycache__/
+# never: third-party mods (vendor/: SR, SR Improved, Inebriation ...), voice files, saves, screenshots, private Heartbound files
+*lyssia*
+*Lyssia*
+tools/test/

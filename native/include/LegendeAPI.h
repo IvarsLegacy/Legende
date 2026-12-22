@@ -1,0 +1,25 @@
+#pragma once
+// Legende - interface for other SKSE plugins (Heartbound/Herzensband).
+// Header-only, no link dependency: send an SKSE message to "LegendeCore". If Legende is not installed nothing happens.
+//
+//   LegendeAPI::GiveDrink msg{ giverFormID, receiverFormID, drinkBaseFormID };   // drink 0 = "a drink" without an item
+//   SKSE::GetMessagingInterface()->Dispatch(LegendeAPI::kGiveDrink, &msg, sizeof(msg), LegendeAPI::kPluginName);
+//
+// Heartbound owns the whole alcohol system (levels, effects, animations). Legende only records the deed "drink_given"
+// when the giver is the player (reputation, nickname "Spendierhose"); it changes nothing on any actor.
+// Papyrus alternative: LGD_Core.GiveDrink(Actor giver, Actor receiver, Form drink) (same meaning; returns Heartbound's level of the receiver)
+//                      LGD_Core.GetDrunkLevel(Actor) -> Int 0..3 read from Heartbound,  LGD_Core.IsAlcohol(Form) -> Bool
+#include <cstdint>
+
+namespace LegendeAPI
+{
+	inline constexpr const char*   kPluginName = "LegendeCore";
+	inline constexpr std::uint32_t kGiveDrink = 0x4C474444;  // 'LGDD'
+
+	struct GiveDrink
+	{
+		std::uint32_t giver = 0;     // FormID of the actor who gives (player = 0x14)
+		std::uint32_t receiver = 0;  // FormID of the actor who drinks
+		std::uint32_t drink = 0;     // base FormID of the drink (ALCH), 0 = unspecified drink
+	};
+}

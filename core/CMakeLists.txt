@@ -1,0 +1,15 @@
+cmake_minimum_required(VERSION 3.21)
+project(LegendeCore LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY MultiThreaded)
+set(DIAG "$ENV{SKYRIM_DIAG}" CACHE PATH "")
+set(VCPKG_INC "${DIAG}/DynamicWind-Audit/Native-Build/vcpkg_installed/x64-windows-static/include")
+
+add_library(LegendeCore STATIC src/Data.cpp src/Core.cpp src/Save.cpp)
+target_include_directories(LegendeCore PUBLIC include "${VCPKG_INC}")
+target_compile_options(LegendeCore PRIVATE /EHsc /utf-8 /W4 /permissive- /wd4100)
+
+add_executable(LegendeTests tests/Tests.cpp)
+target_link_libraries(LegendeTests PRIVATE LegendeCore)
+target_compile_options(LegendeTests PRIVATE /EHsc /utf-8 /W4 /permissive- /wd4100)

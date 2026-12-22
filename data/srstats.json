@@ -1,0 +1,50 @@
+{
+ "version": 1,
+ "_doc": "Skyrim Reputation Improved 1.3.3 (sr_rqc_scr.psc SetTotal<Axis>Score + <Stat>Score) - the terms that come from engine statistics and skill levels. Recomputed from the current values (never accumulated) and added to the quest/deed axes (Core::TotalAxes). value = sum(weight * stat) / div (truncate = SR 'as Int'), if > 0: min(value, cap) * mult / nom * sign. 'game:<name>' = Game.QueryStat name (Core::GameStat, minus what was gathered under the Gray Cowl); 'skill:<AV>' = base skill level (read by the DLL). Max/Nom/Mult are SR's script property defaults (Improved, identical to SR 2.4). axisMult = SRT<Axis>Mult (Improved MCM, default 1). keptUnderCowl = stats SRTStatTracker deliberately does not subtract. Not here: SR's own counters that Legende covers with deeds.json kill rules / acts (dragons, dragon priests, bandits, wizards, witches, forsworn, spotted crimes, charity, necromancy seen) and the racial scores.",
+ "axisMult": {"fame": 1.0, "aedric": 1.0, "daedric": 1.0, "law": 1.0, "crime": 1.0, "dependability": 1.0, "ambition": 1.0},
+ "keptUnderCowl": ["Locations Discovered", "Stores Invested In", "Houses Owned", "Books Read"],
+ "thalmor": {"_doc": "SR_Factions_Dragonborn_Scr2 (Improved): thalmor_killed * SRTThalmorKillMult + ThalmorQuestEnemy * SRTThalmorQuestMult > ThalmorEnemyThreshold -> these factions SetPlayerEnemy", "killMult": 0.1, "questMult": 1.0, "threshold": 5, "factions": ["MarkarthThalmorFaction", "WEThalmorFaction", "MS09NorthwatchFaction"]},
+ "rules": [
+  {"id": "QuestsCompleted",   "axis": "fame",          "stat": "game:Quests Completed",       "cap": 200,  "nom": 20},
+  {"id": "Locations",         "axis": "fame",          "stat": "game:Locations Discovered",   "cap": 300,  "nom": 60},
+  {"id": "Dungeons",          "axis": "fame",          "stat": "game:Dungeons Cleared",       "cap": 150,  "nom": 30},
+  {"id": "PeopleKills",       "axis": "fame",          "stat": "game:People Killed",          "cap": 1000, "nom": 100},
+  {"id": "StoreInvestments",  "axis": "fame",          "stat": "game:Stores Invested In",     "cap": 30,   "nom": 6},
+  {"id": "HousesOwned",       "axis": "fame",          "stat": "game:Houses Owned",           "cap": 10,   "nom": 2},
+
+  {"id": "RestorationSkill",  "axis": "aedric",        "stat": "skill:Restoration",           "nom": 20},
+  {"id": "UndeadKilled",      "axis": "aedric",        "stat": "game:Undead Killed",          "cap": 1000, "nom": 100},
+  {"id": "DaedraKilled",      "axis": "aedric",        "stat": "game:Daedra Killed",          "cap": 200,  "nom": 20},
+
+  {"id": "ConjurationSkill",  "axis": "daedric",       "stat": "skill:Conjuration",           "nom": 20},
+  {"id": "CannibalFeed",      "axis": "daedric",       "stat": "game:CannibalFeeds",          "cap": 500,  "nom": 10},
+
+  {"id": "Murders",           "axis": "crime",         "stat": "game:Murders",                "cap": 100,  "nom": 10},
+  {"id": "PocketsPicked",     "axis": "crime",         "stat": "game:Pockets Picked",         "cap": 100,  "nom": 20},
+  {"id": "HorsesStolen",      "axis": "crime",         "stat": "game:Horses Stolen",          "cap": 50,   "nom": 10},
+  {"id": "ItemsStolen",       "axis": "crime",         "stat": "game:Items Stolen",           "cap": 1000, "nom": 200},
+  {"id": "Trespasses",        "axis": "crime",         "stat": "game:Trespasses",             "cap": 100,  "nom": 20},
+  {"id": "JailEscapes",       "axis": "crime",         "stat": "game:Jail Escapes",           "cap": 25,   "nom": 5},
+  {"id": "ThievesGuild",      "axis": "crime",         "stat": "game:Thieves' Guild Quests Completed",      "cap": 100, "nom": 10},
+  {"id": "DarkBrotherhood",   "axis": "crime",         "stat": "game:The Dark Brotherhood Quests Completed", "cap": 50, "nom": 5},
+  {"id": "DaysJailed",        "axis": "crime",         "stat": "game:Days Jailed",            "cap": 150,  "nom": 5,    "sign": -1},
+  {"id": "FinesPaid",         "axis": "crime",         "stat": "game:Fines Paid",             "cap": 30000, "nom": 2000, "sign": -1},
+
+  {"id": "CompanionsLaw",     "axis": "law",           "stat": "game:The Companions Quests Completed", "cap": 100, "nom": 3},
+
+  {"id": "CompanionsDep",     "axis": "dependability", "stat": "game:The Companions Quests Completed", "cap": 100, "nom": 6},
+  {"id": "CivilWar",          "axis": "dependability", "stat": "game:Civil War Quests Completed", "cap": 10, "mult": 2, "nom": 1},
+  {"id": "MiscQuests",        "axis": "dependability", "stat": "game:Misc Objectives Completed", "cap": 200, "nom": 10},
+  {"id": "WarriorSkill",      "axis": "dependability", "terms": {"skill:LightArmor": 1, "skill:HeavyArmor": 1, "skill:Block": 1, "skill:Marksman": 0.5, "skill:OneHanded": 0.5, "skill:TwoHanded": 1}, "div": 5, "truncate": true, "nom": 5},
+  {"id": "BrawlsWon",         "axis": "dependability", "stat": "game:Brawls Won",             "cap": 25,   "nom": 5},
+  {"id": "Persuasions",       "axis": "dependability", "stat": "game:Persuasions",            "cap": 50,   "nom": 10},
+
+  {"id": "CollegeWinterhold", "axis": "ambition",      "stat": "game:College of Winterhold Quests Completed", "cap": 20, "nom": 2},
+  {"id": "Bribes",            "axis": "ambition",      "stat": "game:Bribes",                 "cap": 50,   "nom": 10},
+  {"id": "Intimidations",     "axis": "ambition",      "stat": "game:Intimidations",          "cap": 50,   "nom": 10},
+  {"id": "BlackSoulTraps",    "axis": "ambition",      "stat": "game:BlackSoulTraps",         "cap": 100,  "nom": 5},
+  {"id": "SoulsTrapped",      "axis": "ambition",      "stat": "game:Souls Trapped",          "cap": 500,  "nom": 50},
+  {"id": "BooksRead",         "axis": "ambition",      "stat": "game:Books Read",             "cap": 250,  "nom": 50},
+  {"id": "ArcaneMastery",     "axis": "ambition",      "terms": {"skill:Illusion": 1, "skill:Destruction": 1, "skill:Alteration": 1, "skill:Conjuration": 1, "skill:Restoration": 0.5, "skill:Enchanting": 0.5}, "div": 5, "truncate": true, "nom": 5}
+ ]
+}

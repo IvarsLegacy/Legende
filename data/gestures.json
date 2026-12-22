@@ -1,0 +1,832 @@
+{
+ "version": 1,
+ "_doc": "Gestures NPCs play while they react to the player (LegendeCore.dll, Gestures.cpp). Every 'ev' is an animation event of a Skyrim.esm IDLE record (checked against docs/idles_vanilla.tsv), so Open Animation Replacer / Dynamic Animation Replacer mods that replace those idles (EVG Conditional Idles, Gulan0 idles, ...) automatically show their own versions. start = played once when the reaction begins; repeat = picked at random every 'every' seconds while the player is within 'near' units; stop = played when the reaction ends (exit of a looping pose). who: any | male | female | guard | priest | noble | child | adult | bold | timid. needsFile: only when that file exists in Data (optional animation mods). expr = face (BSFaceGenAnimationData expression override): anger, fear, happy, sad, surprise, puzzled, disgust; exprStrength 0..1. lookAt = head tracks the player (LGD_React SetLookAt). approach = the NPC first walks up to you (Approach package), the start gesture plays once it is within 400 units. A reaction is a short scene, not one gesture (User 21.12.): it lasts at least 'hold' seconds and up to 'max' seconds while the player stays within 'near' (ends 6 s after the player left). Gestures follow each other: the next one plays 'len' seconds after the last (length of its animation) plus a random pause of up to 'pause' seconds; loop gestures (kneel, pray, cower) are held until the end. 'repeat' (or 'start' when empty) is what keeps playing. 'every' is no longer used for reactions. In 'passing' only: times + gap = a short greeting played that many times, gap seconds apart. holdFor (loop poses): hold that many seconds, then get up (the 'stop' gesture) and go on with 'repeat'; 0 = hold until the reaction ends.",
+ "behaviors": {
+  "Admire": {
+   "expr": "happy",
+   "exprStrength": 0.7,
+   "lookAt": true,
+   "every": 9,
+   "near": 1200,
+   "start": [
+    {
+     "ev": "IdleApplaud2",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleApplaud3",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleApplaud4",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleApplaud5",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleCivilWarCheer",
+     "who": "bold",
+     "len": 4
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleApplaud2",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleApplaud3",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleApplaud4",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleApplaud5",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleWave",
+     "len": 3
+    },
+    {
+     "ev": "IdleCivilWarCheer",
+     "who": "bold",
+     "len": 4
+    }
+   ],
+   "hold": 30,
+   "max": 90,
+   "pause": 0.8
+  },
+  "FanFollow": {
+   "expr": "happy",
+   "exprStrength": 0.8,
+   "lookAt": true,
+   "every": 12,
+   "near": 700,
+   "start": [
+    {
+     "ev": "IdleCivilWarCheer",
+     "len": 4
+    },
+    {
+     "ev": "IdleWave",
+     "len": 3
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleWave",
+     "len": 3
+    },
+    {
+     "ev": "IdleGetAttention",
+     "len": 3
+    },
+    {
+     "ev": "IdleApplaud2",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleComeThisWay",
+     "len": 3
+    }
+   ],
+   "hold": 40,
+   "max": 120,
+   "pause": 2
+  },
+  "ChildFollow": {
+   "expr": "happy",
+   "exprStrength": 1.0,
+   "lookAt": true,
+   "every": 8,
+   "near": 700,
+   "start": [
+    {
+     "ev": "IdleWave",
+     "len": 3
+    },
+    {
+     "ev": "IdleCivilWarCheer",
+     "len": 4
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleWave",
+     "len": 3
+    },
+    {
+     "ev": "IdleGetAttention",
+     "len": 3
+    },
+    {
+     "ev": "IdleLaugh",
+     "len": 3.5
+    }
+   ],
+   "hold": 40,
+   "max": 120,
+   "pause": 1.5
+  },
+  "Curious": {
+   "expr": "surprise",
+   "exprStrength": 0.5,
+   "lookAt": true,
+   "every": 14,
+   "near": 900,
+   "start": [
+    {
+     "ev": "IdleLookFar",
+     "len": 6
+    },
+    {
+     "ev": "IdleExamine",
+     "len": 6
+    },
+    {
+     "ev": "IdleStudy",
+     "len": 6
+    },
+    {
+     "ev": "IdlePointClose",
+     "len": 3
+    },
+    {
+     "ev": "_Ap-SoloStandingThinking_0",
+     "needsFile": "meshes/actors/character/animations/openani_solo/FNIS_openani_solo_List.txt",
+     "loop": true
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleLookFar",
+     "len": 6
+    },
+    {
+     "ev": "IdleExamine",
+     "len": 6
+    },
+    {
+     "ev": "IdleWave",
+     "who": "bold",
+     "len": 3
+    }
+   ],
+   "hold": 25,
+   "max": 60,
+   "pause": 2.5
+  },
+  "Whisper": {
+   "expr": "puzzled",
+   "exprStrength": 0.6,
+   "lookAt": true,
+   "every": 15,
+   "near": 1000,
+   "start": [
+    {
+     "ev": "IdlePointClose",
+     "len": 3
+    },
+    {
+     "ev": "IdleNervous",
+     "len": 4
+    },
+    {
+     "ev": "OffsetArmsCrossedStart",
+     "loop": true,
+     "offset": true
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdlePointClose",
+     "len": 3
+    },
+    {
+     "ev": "idle_A_shoulders",
+     "len": 2.5
+    },
+    {
+     "ev": "IdleNervous",
+     "len": 4
+    }
+   ],
+   "hold": 25,
+   "max": 60,
+   "pause": 3
+  },
+  "Mock": {
+   "expr": "happy",
+   "exprStrength": 0.6,
+   "lookAt": true,
+   "every": 10,
+   "near": 1000,
+   "start": [
+    {
+     "ev": "IdleLaugh",
+     "len": 3.5
+    },
+    {
+     "ev": "IdleApplaudSarcastic",
+     "len": 4
+    },
+    {
+     "ev": "IdlePointClose",
+     "len": 3
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleLaugh",
+     "len": 3.5
+    },
+    {
+     "ev": "IdleApplaudSarcastic",
+     "len": 4
+    },
+    {
+     "ev": "idle_A_shoulders",
+     "len": 2.5
+    }
+   ],
+   "hold": 30,
+   "max": 75,
+   "pause": 1.5
+  },
+  "Contempt": {
+   "expr": "disgust",
+   "exprStrength": 0.8,
+   "lookAt": true,
+   "every": 12,
+   "near": 900,
+   "start": [
+    {
+     "ev": "OffsetArmsCrossedStart",
+     "loop": true,
+     "offset": true,
+     "holdFor": 10
+    },
+    {
+     "ev": "IdleHDLeftAngry",
+     "len": 3
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "idle_A_sigh_var2Trans",
+     "len": 3
+    },
+    {
+     "ev": "IdleHDLeftAngry",
+     "len": 3
+    }
+   ],
+   "hold": 25,
+   "max": 60,
+   "pause": 3
+  },
+  "ThrowRotten": {
+   "expr": "anger",
+   "exprStrength": 0.9,
+   "lookAt": true,
+   "every": 7,
+   "near": 900,
+   "start": [
+    {
+     "ev": "IdleHDLeftAngry",
+     "len": 3
+    },
+    {
+     "ev": "DialogueAngry",
+     "len": 3
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleHDLeftAngry",
+     "len": 3
+    },
+    {
+     "ev": "IdlePointClose",
+     "len": 3
+    }
+   ],
+   "hold": 20,
+   "max": 45,
+   "pause": 1
+  },
+  "Fear": {
+   "expr": "fear",
+   "exprStrength": 1.0,
+   "lookAt": true,
+   "every": 0,
+   "near": 1500,
+   "start": [
+    {
+     "ev": "IdleCowerEnter",
+     "loop": true
+    }
+   ],
+   "hold": 20,
+   "max": 45,
+   "pause": 2,
+   "stop": [
+    {
+     "ev": "IdleChairExitStart"
+    }
+   ]
+  },
+  "StepAside": {
+   "expr": "fear",
+   "exprStrength": 0.7,
+   "lookAt": true,
+   "every": 10,
+   "near": 700,
+   "start": [
+    {
+     "ev": "IdleCowerEnter",
+     "loop": true,
+     "holdFor": 10
+    },
+    {
+     "ev": "IdleNervous",
+     "len": 4
+    },
+    {
+     "ev": "IdleWipeBrow",
+     "len": 4
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleWipeBrow",
+     "len": 4
+    },
+    {
+     "ev": "IdleNervous",
+     "len": 4
+    }
+   ],
+   "stop": [
+    {
+     "ev": "IdleChairExitStart"
+    }
+   ],
+   "hold": 25,
+   "max": 60,
+   "pause": 2
+  },
+  "Suspicion": {
+   "expr": "puzzled",
+   "exprStrength": 0.7,
+   "lookAt": true,
+   "every": 18,
+   "near": 1200,
+   "start": [
+    {
+     "ev": "OffsetArmsCrossedStart",
+     "loop": true,
+     "offset": true
+    },
+    {
+     "ev": "IdleHandsBehindBack",
+     "len": 5
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleLookFar",
+     "len": 6
+    },
+    {
+     "ev": "IdleExamine",
+     "len": 6
+    }
+   ],
+   "hold": 40,
+   "max": 120,
+   "pause": 4
+  },
+  "Hostile": {
+   "expr": "anger",
+   "exprStrength": 1.0,
+   "lookAt": true,
+   "every": 0,
+   "near": 1500,
+   "start": [],
+   "hold": 10,
+   "max": 60,
+   "pause": 2
+  },
+  "Mob": {
+   "expr": "anger",
+   "exprStrength": 1.0,
+   "lookAt": true,
+   "every": 0,
+   "near": 1500,
+   "start": [
+    {
+     "ev": "IdleHDLeftAngry",
+     "len": 3
+    }
+   ],
+   "hold": 10,
+   "max": 60,
+   "pause": 2
+  },
+  "Worry": {
+   "expr": "sad",
+   "exprStrength": 0.8,
+   "lookAt": true,
+   "every": 12,
+   "near": 800,
+   "start": [
+    {
+     "ev": "IdleNervous",
+     "len": 4
+    },
+    {
+     "ev": "IdleWipeBrow",
+     "len": 4
+    },
+    {
+     "ev": "IdleComeThisWay",
+     "len": 3
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleWipeBrow",
+     "len": 4
+    },
+    {
+     "ev": "idle_A_sigh_var2Trans",
+     "len": 3
+    }
+   ],
+   "hold": 25,
+   "max": 60,
+   "pause": 2.5
+  },
+  "Bow": {
+   "approach": true,
+   "expr": "happy",
+   "exprStrength": 0.4,
+   "lookAt": true,
+   "every": 0,
+   "near": 900,
+   "start": [
+    {
+     "ev": "IdleSilentBow",
+     "len": 6.5
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleSilentBow",
+     "len": 6.5
+    },
+    {
+     "ev": "IdleApplaud2",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleApplaud4",
+     "len": 4.5
+    }
+   ],
+   "hold": 25,
+   "max": 60,
+   "pause": 2
+  },
+  "Kneel": {
+   "approach": true,
+   "expr": "happy",
+   "exprStrength": 0.6,
+   "lookAt": true,
+   "every": 0,
+   "near": 700,
+   "start": [
+    {
+     "ev": "IdleBlessingKneelEnter",
+     "loop": true,
+     "holdFor": 12
+    },
+    {
+     "ev": "IdleKneelingEnter",
+     "loop": true,
+     "holdFor": 12
+    }
+   ],
+   "stop": [
+    {
+     "ev": "IdleChairExitStart"
+    }
+   ],
+   "hold": 25,
+   "max": 60,
+   "pause": 2,
+   "repeat": [
+    {
+     "ev": "IdleSilentBow",
+     "len": 6.5
+    },
+    {
+     "ev": "IdleApplaud2",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleApplaud4",
+     "len": 4.5
+    }
+   ]
+  },
+  "Wave": {
+   "expr": "happy",
+   "exprStrength": 0.6,
+   "lookAt": true,
+   "every": 0,
+   "near": 1500,
+   "start": [
+    {
+     "ev": "IdleWave",
+     "len": 3
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleWave",
+     "len": 3
+    },
+    {
+     "ev": "IdleApplaud3",
+     "len": 4.5
+    },
+    {
+     "ev": "IdleGetAttention",
+     "len": 3
+    },
+    {
+     "ev": "IdleWave",
+     "len": 3
+    }
+   ],
+   "hold": 20,
+   "max": 60,
+   "pause": 1.5
+  },
+  "Salute": {
+   "expr": "",
+   "exprStrength": 0,
+   "lookAt": true,
+   "every": 0,
+   "near": 1200,
+   "start": [
+    {
+     "ev": "IdleSalute",
+     "who": "guard",
+     "len": 3
+    },
+    {
+     "ev": "IdleSnapToAttention",
+     "who": "guard",
+     "len": 3
+    },
+    {
+     "ev": "IdleSilentBow",
+     "len": 6.5
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleSalute",
+     "who": "guard",
+     "len": 3
+    },
+    {
+     "ev": "IdleSnapToAttention",
+     "who": "guard",
+     "len": 3
+    },
+    {
+     "ev": "IdleSilentBow",
+     "who": "adult",
+     "len": 6.5
+    }
+   ],
+   "hold": 20,
+   "max": 45,
+   "pause": 2
+  },
+  "Pray": {
+   "expr": "fear",
+   "exprStrength": 0.6,
+   "lookAt": true,
+   "every": 0,
+   "near": 1200,
+   "start": [
+    {
+     "ev": "IdlePrayCrouchedEnter",
+     "loop": true
+    },
+    {
+     "ev": "IdleBlessingKneelEnter",
+     "loop": true,
+     "who": "priest"
+    }
+   ],
+   "stop": [
+    {
+     "ev": "IdleChairExitStart"
+    }
+   ],
+   "hold": 25,
+   "max": 60,
+   "pause": 2
+  },
+  "Beg": {
+   "approach": true,
+   "expr": "sad",
+   "exprStrength": 0.7,
+   "lookAt": true,
+   "every": 10,
+   "near": 600,
+   "start": [
+    {
+     "ev": "IdleGetAttention",
+     "len": 3
+    },
+    {
+     "ev": "IdleComeThisWay",
+     "len": 3
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleGive",
+     "len": 3
+    },
+    {
+     "ev": "IdleGetAttention",
+     "len": 3
+    },
+    {
+     "ev": "idle_A_sigh_var2Trans",
+     "len": 3
+    }
+   ],
+   "hold": 30,
+   "max": 90,
+   "pause": 2
+  },
+  "Bless": {
+   "approach": true,
+   "expr": "happy",
+   "exprStrength": 0.5,
+   "lookAt": true,
+   "every": 0,
+   "near": 900,
+   "start": [
+    {
+     "ev": "IdleCO2Ceremony2Blessing",
+     "who": "priest",
+     "len": 6
+    },
+    {
+     "ev": "IdlePray",
+     "len": 5
+    }
+   ],
+   "repeat": [
+    {
+     "ev": "IdleCO2Ceremony2Blessing",
+     "who": "priest",
+     "len": 6
+    },
+    {
+     "ev": "IdlePray",
+     "len": 5
+    },
+    {
+     "ev": "IdleSilentBow",
+     "len": 6.5
+    }
+   ],
+   "hold": 20,
+   "max": 45,
+   "pause": 2
+  }
+ },
+ "seated": {
+  "_doc": "Guests on a chair or bench (the standing gestures cannot play there). key = kind of reaction: positive (admire, wave, bow ...), negative (mock, contempt, suspicion ...), fear (fear, cower, pray, worry). Vanilla chair idles from Skyrim.esm.",
+  "positive": [
+   {
+    "ev": "LooseDialogueResponsePositive"
+   },
+   {
+    "ev": "IdleChairVar1"
+   }
+  ],
+  "negative": [
+   {
+    "ev": "idleChairArmsCrossedVar1"
+   },
+   {
+    "ev": "idleChairArmsCrossedVar2"
+   }
+  ],
+  "fear": [
+   {
+    "ev": "idleChairLookDown"
+   }
+  ]
+ },
+ "passing": {
+  "_doc": "Small one-off gestures of NPCs who do not start a full reaction but notice you as you pass (within 'near', at most one every 'every' seconds per NPC, 'chance' per check). key = judgement level.",
+  "near": 450,
+  "every": 120,
+  "chance": 0.35,
+  "Admired": [
+   {
+    "ev": "IdleWave",
+    "times": 3
+   },
+   {
+    "ev": "IdleSilentBow",
+    "times": 2,
+    "gap": 2.8,
+    "len": 6.5
+   },
+   {
+    "ev": "IdleSalute",
+    "times": 2,
+    "who": "guard"
+   }
+  ],
+  "Worshipped": [
+   {
+    "ev": "IdleSilentBow",
+    "times": 2,
+    "gap": 2.8,
+    "len": 6.5
+   },
+   {
+    "ev": "IdleWave",
+    "times": 3
+   },
+   {
+    "ev": "IdleSalute",
+    "times": 2,
+    "who": "guard"
+   },
+   {
+    "ev": "IdlePray",
+    "who": "priest"
+   }
+  ],
+  "Liked": [
+   {
+    "ev": "IdleWave",
+    "times": 3
+   }
+  ],
+  "Disliked": [
+   {
+    "ev": "idle_A_shoulders"
+   },
+   {
+    "ev": "idle_A_sigh_var2Trans"
+   }
+  ],
+  "Hated": [
+   {
+    "ev": "IdleHDLeftAngry"
+   },
+   {
+    "ev": "idle_A_sigh_var2Trans"
+   },
+   {
+    "ev": "OffsetArmsCrossedStart",
+    "offset": true
+   }
+  ],
+  "Feared": [
+   {
+    "ev": "IdleNervous"
+   },
+   {
+    "ev": "IdleWipeBrow"
+   },
+   {
+    "ev": "IdlePray",
+    "who": "priest"
+   }
+  ]
+ }
+}

@@ -1,0 +1,203 @@
+// Legende - SKSE plugin side (game adapter around the engine-independent core in ../core)
+#pragma once
+#include <RE/Skyrim.h>
+#include <SKSE/SKSE.h>
+#include <spdlog/spdlog.h>
+
+#include "Legende/Legende.h"
+
+#include <mutex>
+#include <set>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+
+namespace LGD
+{
+	constexpr int kVersion = 1;
+	constexpr const char* kEsp = "Legende.esp";
+	// a plugin that is active in this game (full or light). LookupModByName also finds plugins that are only in Data, switched off.
+	inline bool PluginLoaded(RE::TESDataHandler* dh, std::string_view name)
+	{
+		return dh && (dh->LookupLoadedModByName(name) || dh->LookupLoadedLightModByName(name));
+	}
+
+	std::recursive_mutex& Lock();
+	Legende::Core&        Engine();
+	double                Now();  // GameDaysPassed
+
+	// forms.json lookups (editor id -> form), resolved after kDataLoaded
+	RE::TESForm* Form(const std::string& editorId);
+	template <class T> T* FormAs(const std::string& e) { auto f = Form(e); return f ? f->As<T>() : nullptr; }
+
+	// game adapter
+	Legende::Hold     HoldOf(const RE::BGSLocation* loc);
+	Legende::Hold     HoldOfRef(const RE::TESObjectREFR* r);
+	Legende::Listener ListenerOf(RE::Actor* a);
+	Legende::Appearance PlayerAppearance();
+	Legende::PersonalRelation PersonalOf(RE::Actor* a);  // from Heartbound via SetPersonal (exported), else vanilla rank
+	std::vector<std::uint32_t> Witnesses(RE::TESObjectREFR* around, float radius = 2500.0f);
+	Legende::GameQuery GameQuery();
+
+	// quest stage memory (events seen this playthrough, saved with the core)
+	void NoteStage(RE::FormID quest, std::uint16_t stage);
+	bool StageSeen(RE::FormID quest, std::uint16_t stage);
+
+	// modules
+	void LoadSettings();
+	void LoadData();
+	void RegisterEvents();
+	void StartTicker();
+	void SweepQuests(bool retro);
+	void UpdateNearbyNPCs(const std::vector<RE::FormID>* only = nullptr);  // nullptr: everyone near the player
+	bool ReactionsRunning();
+	void TickReactions();
+	bool LoadedRecently(RE::FormID id);  // Events.cpp: 3D loaded less than 5 s ago (no reactions yet)
+	void EndAllReactions();  // loading screen / wait menu opens: reactions end, aliases cleared
+	void DebugStartReaction(RE::Actor* a, Legende::Behavior b);  // test: the same start as a real reaction (alias, package, gestures)
+	void WakeTicker();  // Events.cpp: the short timer runs again (a reaction was started from outside the update)
+	void InvalidateListener(RE::FormID id);
+	void RequestUpdate(unsigned what);
+	void SettleAfterLoad();  // Events.cpp: 5 s without any Legende work after a save is loaded / a new game
+	void DebugMissive(RE::TESQuest* q, bool done);  // test entry: a Missives job finished / failed
+	void RequestActor(RE::FormID id);  // judge this one actor on the next frame  // Events.cpp: queue work for the next frame (bits below)
+	namespace Upd { enum : unsigned { kNearby = 1, kEffects = 2, kSuspicion = 4, kHerald = 8, kForsworn = 16, kHouse = 32, kStats = 64, kLook = 128, kCrime = 256, kQuests = 512, kAll = 1023 }; }
+	void MirrorGreetingGlobals(RE::PlayerCharacter* pc);  // LegendeStimmen.esp state globals
+	extern bool g_ignoreDeaths;  // Legende.ini [Debug] IgnoreDeaths: skip every death (crash hunting)
+	void Notify(const std::string& text);
+	void SendEvent(const char* name, float num, RE::TESForm* sender);  // SKSE mod event to Papyrus
+	bool RegisterPapyrus(RE::BSScript::IVirtualMachine* vm);
+
+	// gestures, faces and small passing reactions (Gestures.cpp, data/gestures.json)
+	namespace Gestures
+	{
+		void        Load(const std::string& dataFolder);
+		void        Start(RE::Actor* a, Legende::Behavior b, const Legende::Listener& l, float distToPlayer);
+		void        Stop(RE::Actor* a);
+		void        NoteLoadCell();  // first update after loading: gestures stay off until the player leaves this cell
+		void        Repeat(RE::Actor* a, const Legende::Listener& l, float distToPlayer);
+		bool        Finished(RE::Actor* a);  // the reaction scene is over (hold / max / player gone)
+		void        Passing(RE::Actor* a, Legende::Level level, const Legende::Listener& l, float distToPlayer);
+		const char* LevelKey(Legende::Level l);
+		void        Forget(RE::FormID id);
+		void        Clear();
+	}
+	bool IsThaneOf(Legende::Hold h);
+	void SaveModuleSetting(const std::string& key, bool on);  // [Modules] in Legende.ini
+
+	// vampire / werewolf suspicion, Skyrim Reputation rules (Suspicion.cpp)
+	struct SuspicionT { int vampire = 0, werewolf = 0, werewolfStage = 0; };
+	const SuspicionT& Verdacht();
+	// dark stories in a hold: Legende's dark deeds plus the vampire / werewolf whispers (from suspicion 3 / 9), strongest first
+	std::vector<Legende::DarkRumour> AllDarkRumours(Legende::Hold h, double now);
+	void              SetBeastStats(int necks, int mauls, int wwTransforms);
+	void              NoteTransformationSeen();
+	bool              PlayerInBeastForm();
+	void              UpdateSuspicion();
+	void              ResetSuspicionRuntime();
+
+	namespace UI
+	{
+		void        RegisterPages();
+		const char* HoldLabel(Legende::Hold h);
+		const char* LevelLabel(Legende::Level l);
+		std::string DeedLabel(const Legende::Core& c, const Legende::Deed& d);
+		std::string TitleName(const std::string& name);  // "Lord / Lady" -> the half for the player's sex
+	}
+	// Prisma book of the legend (Prisma.cpp, view/Legende/menu.html)
+	namespace Book
+	{
+		void Init();                                   // after data loaded (Prisma UI may be missing)
+		void GivePower();                              // on load / new game
+		void Open(const std::string& tab = "overview");
+		void OpenEstate(const std::string& propertyId); // sign activated
+		bool IsOpen();
+		void Debug(const std::string& cmd);           // tests: open:<tab> estate:<id> cmd:<lgSend> pad:<act> close dump
+	}
+	// drunkenness (Drunk.cpp)
+	namespace Drunk { void Init(); void OnLoad(); void Tick(); void OnEffectApplied(RE::FormID mgef); int PlayerLevel(); int Level(RE::Actor* a); bool IsAlcohol(RE::FormID drink);
+		int GiveDrink(RE::Actor* giver, RE::Actor* receiver, RE::FormID drink); }
+	// property (Estates.cpp): Real Estate rebuilt natively
+	struct RefSpec { std::string plugin; RE::FormID id = 0; };
+	struct Property
+	{
+		std::string id, name, nameDe, type, city;
+		Legende::Hold hold = Legende::Hold::None;
+		int price = 0, sellPrice = 0, incomeWeek = 0, upkeepWeek = 0;  // upkeep: miners' wages (Real Estate charges them every period)
+		RE::FormID sign = 0;
+		RefSpec marker, reDeed, reRent;
+		std::vector<RefSpec> mineEnemies;
+	};
+	namespace Estates
+	{
+		void Load(const std::string& dataFolder);
+		void Tick();
+		void OnLoad();
+		bool RealEstateLoaded();
+		const std::vector<Property>& All();
+		const Property* BySign(RE::TESObjectREFR* ref);
+		int  Level(const Property& p);              // 0 not owned, else rent level + 1
+		int  IncomeWeek(const Property& p);
+		int  IncomeWeek(const Property& p, int level);
+		int  GoldWaiting();
+		int  UpkeepWeek();                          // wages of all owned mines per 7 days
+		void RecountOwned();                        // after ModLinks counted a house bought in another mod
+		void DebugRemigrate();                      // test entry: take Real Estate's safe over again
+		std::string Buy(const std::string& id, int rentLevel);
+		std::string Sell(const std::string& id);
+		std::string SetRent(const std::string& id, int rentLevel);
+		int  Collect();
+	}
+	void ApplyEffects();
+	namespace Letters { void Load(const std::string& dataFolder); void Tick(); void Init(); }
+	// Skyrim Reputation's Forsworn allegiance (Forsworn.cpp)
+	namespace Forsworn { void Tick(); void OnLoad(); bool Active(); void SetTempEnemy(const char* why); void LetterReceived();
+		void OnPlayerAttacked(RE::Actor* victim, bool killed); }
+	// other mods' quests / items that count for Legende (ModLinks.cpp, data/modlinks.json)
+	namespace ModLinks { void Load(const std::string& dataFolder); void Tick(); std::vector<std::string> Plugins(); }
+	// links to other mods (Integrations.cpp): each works only with its mod loaded AND switched on (Legende.ini [Integrations])
+	namespace Integr
+	{
+		struct Def { std::string id, name, plugin, what; };
+		void Init();                                   // after LoadData
+		const std::vector<Def>& All();
+		bool Present(const Def& d);                    // its mod is loaded
+		bool Enabled(const std::string& id);           // the player's switch
+		bool On(const std::string& id);                // loaded and switched on
+		bool PluginOn(const std::string& plugin);      // vanilla / Legende always; other mods: loaded and switched on
+		void Set(const std::string& id, bool on);
+	}
+	// optional OStim / SexLab: love scenes with the player (Intimacy.cpp)
+	namespace Intimacy { void Init(); }
+	namespace Herald { void Load(const std::string& dataFolder); void Tick(); bool Near(); int Buy(int index); }
+
+	// ETHOS takeover (Ethos.cpp, Menu.cpp). Legende.esp keeps ETHOS's records at ETHOS id + 0x40.
+	namespace Ethos
+	{
+		constexpr RE::FormID kGStatistics = 0x841, kGSystem = 0x842, kGGoodColor = 0x843, kGEvilColor = 0x844, kGOverlay = 0x845,
+		                     kGRewards = 0x846, kFOutcast = 0x848;
+		struct GameStatsT { std::int32_t itemsStolen = 0, horsesStolen = 0, pocketsPicked = 0, murders = 0; bool known = false; };
+
+		void        Init();         // kDataLoaded: rules, textures, theft monitor, menu page
+		void        OnGameStart();  // after loading / new game
+		void        Tick(std::uint64_t tick);
+		void        SyncSettings(); // MCM globals -> core settings (call with Lock held)
+		float       IniRulePoints(RE::Actor* victim);
+		void        AfterKill(bool guard, float moralDelta);  // gold rewards
+		void        ApplyLook();
+		void        SetMoral(float v);  // debug: set the shown moral value
+		GameStatsT& GameStats();        // Game.QueryStat values from Papyrus
+		std::string OverlayTexture(const std::string& region, bool good);
+		bool        IsOverlayTexture(const std::string& tex);
+		void        RegisterMenu();     // SKSE Menu Framework page (optional)
+	}
+
+	// serialization
+	void OnSave(SKSE::SerializationInterface* s);
+	void OnLoad(SKSE::SerializationInterface* s);
+	void OnRevert(SKSE::SerializationInterface* s);
+
+	// Heartbound bridge: personal relations pushed by Heartbound (or anything else) through the exported C API
+	struct Personal { float aff = 0, trust = 0, hours = 0; int stage = 0; };
+	std::unordered_map<RE::FormID, Personal>& PersonalCache();
+}

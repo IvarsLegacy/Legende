@@ -1,0 +1,9678 @@
+{
+ "version": 1,
+ "quests": [
+  {
+   "edid": "BardsCollegeDrum",
+   "name": "Rjorn's Drum",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D944F",
+    "edid": "BardsCollegeDrum"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_bardsdrum.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "bards"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D944F",
+        "edid": "BardsCollegeDrum"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "BardsCollegeFlute",
+   "name": "Pantea's Flute",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D9431",
+    "edid": "BardsCollegeFlute"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_bardsflute.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "bards"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D9431",
+        "edid": "BardsCollegeFlute"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "BardsCollegeLute",
+   "name": "Finn's Lute",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D93FA",
+    "edid": "BardsCollegeLute"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_bardslute.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "bards"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D93FA",
+        "edid": "BardsCollegeLute"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformSkyhavenTempleA",
+   "name": "Rebuilding the Blades",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0E38C9",
+    "edid": "FreeformSkyhavenTempleA"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_blades1.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 20,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "blades",
+     "thalmor"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 40,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0E38C9",
+        "edid": "FreeformSkyhavenTempleA"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformSkyHavenTempleB",
+   "name": "Dragon Hunting",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0E3E67",
+    "edid": "FreeformSkyHavenTempleB"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_blades2.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 20,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "dragon"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0E3E67",
+        "edid": "FreeformSkyHavenTempleB"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformSkyHavenTempleD",
+   "name": "Dragon Research",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0E6DF1",
+    "edid": "FreeformSkyHavenTempleD"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_blades3.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "dragon"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 10,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0E6DF1",
+        "edid": "FreeformSkyHavenTempleD"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "C03",
+   "name": "The Companions: The Silver Hand",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01CEF4",
+    "edid": "C03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_c03.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 45,
+    "reach": 2,
+    "visibility": "public",
+    "topics": [
+     "companions",
+     "silver_hand"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01CEF4",
+        "edid": "C03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 5,
+      "daedric": 1,
+      "law": 5,
+      "dependability": 5
+     },
+     "flags": [
+      "CrimeWerewolfSeen"
+     ],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Whiterun"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "C04",
+   "name": "The Companions: Blood's Honor",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01CEF5",
+    "edid": "C04"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_c04.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "companions",
+     "werewolf"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01CEF5",
+        "edid": "C04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "C06",
+   "name": "The Companions: Glory of the Dead",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01CEF6",
+    "edid": "C06"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_c06.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 60,
+    "reach": 2,
+    "visibility": "public",
+    "topics": [
+     "companions"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01CEF6",
+        "edid": "C06"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 5,
+      "aedric": 1,
+      "law": 5,
+      "dependability": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 70,
+    "infamy": 0,
+    "hold": "WR",
+    "holdDelta": 22
+   }
+  },
+  {
+   "edid": "CR09",
+   "name": "The Companions: Striking the Heart",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "025252",
+    "edid": "CR09"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_cr09.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "companions",
+     "werewolf"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "025252",
+        "edid": "CR09"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "CR12",
+   "name": "The Companions: Totems of Hircine",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0E3145",
+    "edid": "CR12"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_cr12.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "companions",
+     "werewolf",
+     "daedra"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0E3145",
+        "edid": "CR12"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "CR13",
+   "name": "The Companions: Purity",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0E3163",
+    "edid": "CR13"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_cr13.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "companions",
+     "werewolf_cured"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0E3163",
+        "edid": "CR13"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "CW02A",
+   "name": "The Jagged Crown (Imperial)",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "02D75C",
+    "edid": "CW02A"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_cw02.psc",
+   "news": {
+    "origin": "EM",
+    "brisanz": 40,
+    "reach": 2,
+    "visibility": "rumor",
+    "topics": [
+     "civilwar",
+     "imperial",
+     "crown"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02D75C",
+        "edid": "CW02A"
+       }
+      }
+     ],
+     "note": "The Jagged Crown (Imperial)",
+     "axes": {
+      "fame": 1,
+      "dependability": 1
+     },
+     "flags": [
+      "ThalmorQuestEnemy:-1"
+     ],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Haafingar"
+     ]
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02610B",
+        "edid": "CW02B"
+       }
+      }
+     ],
+     "note": "The Jagged Crown (Stormcloaks)",
+     "axes": {
+      "fame": 1,
+      "dependability": 1
+     },
+     "flags": [
+      "ThalmorQuestEnemy:3"
+     ],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Eastmarch"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "CWObj",
+   "name": "Civil War: Reunification/Liberation of Skyrim",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "029940",
+    "edid": "CWObj"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_cwobj.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 95,
+    "reach": 4,
+    "visibility": "public",
+    "topics": [
+     "civilwar",
+     "war_end"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "029940",
+        "edid": "CWObj"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 10
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Eastmarch",
+      "SR_MCM_Factions_LocalQuest_Haafingar"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "DA01",
+   "name": "Daedric Quests: The Black Star",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "028AD6",
+    "edid": "DA01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da01.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 30,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "daedra",
+     "azura",
+     "nelacar"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "028AD6",
+        "edid": "DA01"
+       }
+      }
+     ],
+     "note": "White star",
+     "axes": {
+      "aedric": 1,
+      "dependability": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 110,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "028AD6",
+        "edid": "DA01"
+       }
+      }
+     ],
+     "note": "Black star",
+     "axes": {
+      "daedric": 1,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 25,
+    "infamy": 0,
+    "hold": "WI",
+    "holdDelta": 10
+   }
+  },
+  {
+   "edid": "DA02",
+   "name": "Daedric Quests: Boethiah's Calling",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "04D8D6",
+    "edid": "DA02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da02.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 20,
+    "reach": 1,
+    "visibility": "secret",
+    "topics": [
+     "daedra",
+     "boethiah",
+     "murder",
+     "betrayal"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 40,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "04D8D6",
+        "edid": "DA02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 5,
+      "crime": 2,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 26,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA03",
+   "name": "Daedric Quests: A Daedra's Best Friend",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01BFC4",
+    "edid": "DA03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da03.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "daedra",
+     "clavicus"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 155,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01BFC4",
+        "edid": "DA03"
+       }
+      }
+     ],
+     "note": "Rueful Axe",
+     "axes": {
+      "daedric": 2,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01BFC4",
+        "edid": "DA03"
+       }
+      }
+     ],
+     "note": "Mask of Clavicus Vile",
+     "axes": {
+      "daedric": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 16,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA04",
+   "name": "Daedric Quests: Discerning the Transmundane",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "02D512",
+    "edid": "DA04"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da04.psc",
+   "news": {
+    "origin": "PA",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "daedra",
+     "septimus"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02D512",
+        "edid": "DA04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 22,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA05",
+   "name": "Daedric Quests: Ill Met By Moonlight",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "02A49A",
+    "edid": "DA05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da05.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 45,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "daedra",
+     "hircine",
+     "werewolf"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02A49A",
+        "edid": "DA05"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "02ABBD",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02A49A",
+        "edid": "DA05"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "02ABBD",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 105,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02A49A",
+        "edid": "DA05"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "02ABBD",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 105,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02A49A",
+        "edid": "DA05"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "02ABBD",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 22,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA06",
+   "name": "Daedric Quests: The Cursed Tribe",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03B681",
+    "edid": "DA06"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da06.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "daedra",
+     "orc",
+     "malacath"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03B681",
+        "edid": "DA06"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "daedric": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 10,
+    "infamy": 14,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA07",
+   "name": "Daedric Quests: Pieces of the Past",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0240B8",
+    "edid": "DA07"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da07.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 35,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "daedra",
+     "mehrunes",
+     "murder"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0240B8",
+        "edid": "DA07"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "0240CE",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 5,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0240B8",
+        "edid": "DA07"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "0240CE",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 150,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0240B8",
+        "edid": "DA07"
+       }
+      }
+     ],
+     "note": "Refuse the Razor",
+     "axes": {
+      "aedric": 5,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 26,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA08",
+   "name": "Daedric Quests: The Whispering Door",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "04A37B",
+    "edid": "DA08"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da08.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "daedra",
+     "jarl_family",
+     "dragonsreach"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 60,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "04A37B",
+        "edid": "DA08"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "01A67E",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 5,
+      "crime": 2,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 60,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "04A37B",
+        "edid": "DA08"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "01A67E",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 4,
+      "crime": 1,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 24,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA09",
+   "name": "Daedric Quests: The Break of Dawn",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "04E4E1",
+    "edid": "DA09"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da09.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "daedra",
+     "meridia",
+     "undead_cleansed"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 500,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "04E4E1",
+        "edid": "DA09"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2,
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 35,
+    "infamy": 0,
+    "hold": "HA",
+    "holdDelta": 12
+   }
+  },
+  {
+   "edid": "DA10",
+   "name": "Daedric Quests: The House of Horrors",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "022F08",
+    "edid": "DA10"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da10.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 55,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "daedra",
+     "molag",
+     "priest_murder",
+     "forsworn"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "022F08",
+        "edid": "DA10"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "0198F3",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "0A733C",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 7,
+      "ambition": 6
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "022F08",
+        "edid": "DA10"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "0198F3",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "0A733C",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 2
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "022F08",
+        "edid": "DA10"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "0198F3",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "0A733C",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 2
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 30,
+    "hold": "RE",
+    "holdDelta": -10
+   }
+  },
+  {
+   "edid": "DA11",
+   "name": "Daedric Quests: Ill The Taste of Death",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "02C358",
+    "edid": "DA11"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da11.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 70,
+    "reach": 2,
+    "visibility": "rumor",
+    "topics": [
+     "daedra",
+     "namira",
+     "cannibalism"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02C358",
+        "edid": "DA11"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "01BB8F",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "01BB8E",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 5,
+      "crime": 3,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02C358",
+        "edid": "DA11"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "01BB8F",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "01BB8E",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 3,
+      "crime": 1,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02C358",
+        "edid": "DA11"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "01BB8F",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "01BB8E",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02C358",
+        "edid": "DA11"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "01BB8F",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "01BB8E",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "law": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 250,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02C358",
+        "edid": "DA11"
+       }
+      }
+     ],
+     "note": "I killed Eola",
+     "axes": {
+      "aedric": 5,
+      "law": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 500,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02C358",
+        "edid": "DA11"
+       }
+      }
+     ],
+     "note": "I killed Verulus outside of the shrine",
+     "axes": {
+      "crime": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 32,
+    "hold": "RE",
+    "holdDelta": -12
+   }
+  },
+  {
+   "edid": "DA13",
+   "name": "Daedric Quests: The Only Cure",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "08998D",
+    "edid": "DA13"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da13.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "daedra",
+     "peryite",
+     "afflicted"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "08998D",
+        "edid": "DA13"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "crime": 2,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 20,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA14",
+   "name": "Daedric Quests: A Night To Remember",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01BB9B",
+    "edid": "DA14"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da14.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 35,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "daedra",
+     "sanguine",
+     "drunken_wedding"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01BB9B",
+        "edid": "DA14"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 8,
+    "infamy": 14,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA14start",
+   "name": "Daedric Quests: A Night To Remember",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03FA17",
+    "edid": "DA14Start"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da14start.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "drinking"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03FA17",
+        "edid": "DA14Start"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "daedric": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DA15",
+   "name": "Daedric Quests: The Mind of Madness",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "02AC68",
+    "edid": "DA15"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da15.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 30,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "daedra",
+     "sheogorath",
+     "pelagius"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02AC68",
+        "edid": "DA15"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 18,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DA16",
+   "name": "Daedric Quests: Waking Nightmare",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0242AF",
+    "edid": "DA16"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_da16.psc",
+   "news": {
+    "origin": "PA",
+    "brisanz": 50,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "daedra",
+     "vaermina",
+     "nightmares_end"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0242AF",
+        "edid": "DA16"
+       }
+      },
+      {
+       "global": "pDA16SkullDestroyed",
+       "op": "==",
+       "value": 0,
+       "form": {
+        "id": "1052ED",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "024280",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "You murdered Erandur for the skull",
+     "axes": {
+      "fame": 1,
+      "daedric": 5,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0242AF",
+        "edid": "DA16"
+       }
+      },
+      {
+       "global": "pDA16SkullDestroyed",
+       "op": "==",
+       "value": 0,
+       "form": {
+        "id": "1052ED",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "024280",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "Erandur is alive and the skull is yours",
+     "axes": {
+      "fame": 1,
+      "daedric": 2,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0242AF",
+        "edid": "DA16"
+       }
+      },
+      {
+       "global": "pDA16SkullDestroyed",
+       "op": "==",
+       "value": 1,
+       "form": {
+        "id": "1052ED",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "024280",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "You murdered Erandur but didn't get the skull",
+     "axes": {
+      "fame": 1,
+      "daedric": 3,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0242AF",
+        "edid": "DA16"
+       }
+      },
+      {
+       "global": "pDA16SkullDestroyed",
+       "op": "==",
+       "value": 1,
+       "form": {
+        "id": "1052ED",
+        "plugin": "Skyrim.esm"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "024280",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "You allowed Erandur to complete his ritual",
+     "axes": {
+      "fame": 1,
+      "aedric": 5,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 25,
+    "infamy": 0,
+    "hold": "PA",
+    "holdDelta": 20
+   }
+  },
+  {
+   "edid": "DB01Misc",
+   "name": "Delayed Burial",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01EA4F",
+    "edid": "DB01Misc"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_db01misc.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "murder",
+     "dark_brotherhood"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 40,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA4F",
+        "edid": "DB01Misc"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [
+      "DiscountedDarkBrotherhoodQuests"
+     ],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 50,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA4F",
+        "edid": "DB01Misc"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [
+      "DiscountedDarkBrotherhoodQuests"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DB02",
+   "name": "The Dark Brotherhood: With Friends Like These...",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01EA51",
+    "edid": "DB02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_db02.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 25,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "murder",
+     "dark_brotherhood"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA51",
+        "edid": "DB02"
+       }
+      }
+     ],
+     "note": "Killing on command",
+     "axes": {
+      "ambition": 1,
+      "crime": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 220,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA51",
+        "edid": "DB02"
+       }
+      }
+     ],
+     "note": "Killing Astrid",
+     "axes": {
+      "law": 5,
+      "dependability": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DB05",
+   "name": "The Dark Brotherhood: Bound Until Death",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01EA54",
+    "edid": "DB05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_db05.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 35,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "murder",
+     "dark_brotherhood",
+     "noble"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA54",
+        "edid": "DB05"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DB06",
+   "name": "The Dark Brotherhood: Breaching Security",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01EA55",
+    "edid": "DB06"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_db06.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "dark_brotherhood"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA55",
+        "edid": "DB06"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DB08",
+   "name": "The Dark Brotherhood: Recipe for Disaster",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01EA57",
+    "edid": "DB08"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_db08.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 60,
+    "reach": 3,
+    "visibility": "public",
+    "topics": [
+     "murder",
+     "emperor_impostor"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA57",
+        "edid": "DB08"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DB09",
+   "name": "The Dark Brotherhood: To Kill an Empire",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01EA58",
+    "edid": "DB09"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_db09.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 75,
+    "reach": 3,
+    "visibility": "public",
+    "topics": [
+     "murder",
+     "framed",
+     "dark_brotherhood"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA58",
+        "edid": "DB09"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2,
+      "crime": 3,
+      "ambition": 2
+     },
+     "flags": [
+      "CrimeMurderArrests"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DB10",
+   "name": "The Dark Brotherhood: Death Incarnate",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03CEDA",
+    "edid": "DB10"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_db10.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 40,
+    "reach": 2,
+    "visibility": "rumor",
+    "topics": [
+     "dark_brotherhood",
+     "penitus_oculatus"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03CEDA",
+        "edid": "DB10"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 65,
+    "hold": null,
+    "holdDelta": 0
+   }
+  },
+  {
+   "edid": "DB11",
+   "name": "The Dark Brotherhood: Hail Sithis!",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01EA59",
+    "edid": "DB11"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_db11.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 100,
+    "reach": 4,
+    "visibility": "public",
+    "topics": [
+     "murder",
+     "emperor",
+     "dark_brotherhood"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA59",
+        "edid": "DB11"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2,
+      "crime": 3,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 0,
+    "infamy": 110,
+    "hold": "HA",
+    "holdDelta": -22
+   }
+  },
+  {
+   "edid": "DBDestroy",
+   "name": "Destroy the Dark Brotherhood!",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0934FB",
+    "edid": "DBDestroy"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dbdestroy.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 75,
+    "reach": 3,
+    "visibility": "public",
+    "topics": [
+     "dark_brotherhood_destroyed",
+     "justice"
+    ],
+    "halfLifeDays": 730
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0934FB",
+        "edid": "DBDestroy"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 5,
+      "law": 5,
+      "dependability": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DarkwaterCrossingDerkeethusRescueQuest",
+   "name": "Extracting an Argonian",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "076B4A",
+    "edid": "DarkwaterCrossingDerkeethusRescueQuest"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_derkeethusrescuequest.psc",
+   "news": {
+    "origin": "EM",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "rescue"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "076B4A",
+        "edid": "DarkwaterCrossingDerkeethusRescueQuest"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1LD",
+   "name": "Lost to the Ages",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "005817",
+    "edid": "DLC1LD"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1ld.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "dwemer"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "005817",
+        "edid": "DLC1LD"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RH01",
+   "name": "Hide and Seek",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "005E4A",
+    "edid": "DLC1RH01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rh01.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "vampire_hunt"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "005E4A",
+        "edid": "DLC1RH01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2,
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RH02",
+   "name": "Cleansing Light",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "005E53",
+    "edid": "DLC1RH02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rh02.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "vampire_hunt"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "005E53",
+        "edid": "DLC1RH02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2,
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RH03",
+   "name": "Preemptive Strike",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "005E58",
+    "edid": "DLC1RH03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rh03.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "vampire_hunt"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "005E58",
+        "edid": "DLC1RH03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RH04",
+   "name": "Hunting the Monster",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "006952",
+    "edid": "DLC1RH04"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rh04.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "vampire_hunt"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "006952",
+        "edid": "DLC1RH04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RH05",
+   "name": "Ancient Technology",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "006BAC",
+    "edid": "DLC1RH05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rh05.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "dawnguard"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "006BAC",
+        "edid": "DLC1RH05"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RH06",
+   "name": "Rescue",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "007201",
+    "edid": "DLC1RH06"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rh06.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 20,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "vampire_hunt",
+     "rescue"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "007201",
+        "edid": "DLC1RH06"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RH07",
+   "name": "A Jarl's Justice",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "007EC5",
+    "edid": "DLC1RH07"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rh07.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "vampire_hunt",
+     "jarl_family"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "007EC5",
+        "edid": "DLC1RH07"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RH08",
+   "name": "Lost Relic",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "015017",
+    "edid": "DLC1RH08"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rh08.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "dawnguard"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "015017",
+        "edid": "DLC1RH08"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV01",
+   "name": "The Hunt",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "004C1B",
+    "edid": "DLC1RV01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv01.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "vampire",
+     "murder"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "004C1B",
+        "edid": "DLC1RV01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "crime": 2,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV02",
+   "name": "Culling the Beast",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "0050B9",
+    "edid": "DLC1RV02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv02.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "vampire"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "0050B9",
+        "edid": "DLC1RV02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV03",
+   "name": "Deceiving the Herd",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "0050BD",
+    "edid": "DLC1RV03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv03.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "vampire",
+     "murder"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "0050BD",
+        "edid": "DLC1RV03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "crime": 2,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV04",
+   "name": "Protecting the Bloodline",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "0056FD",
+    "edid": "DLC1RV04"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv04.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "vampire"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "0056FD",
+        "edid": "DLC1RV04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV05",
+   "name": "Ancient Power",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "005702",
+    "edid": "DLC1RV05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv05.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "vampire"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "005702",
+        "edid": "DLC1RV05"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV06",
+   "name": "The Gift",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "0058CA",
+    "edid": "DLC1RV06"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv06.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "secret",
+    "topics": [
+     "vampire",
+     "turned"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "0058CA",
+        "edid": "DLC1RV06"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 5,
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV07",
+   "name": "New Allegiances",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "00A29C",
+    "edid": "DLC1RV07"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv07.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 20,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "vampire",
+     "thrall"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "00A29C",
+        "edid": "DLC1RV07"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "crime": 2,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV08",
+   "name": "Rings of Blood Magic",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "00CE06",
+    "edid": "DLC1RV08"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv08.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "vampire"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "00CE06",
+        "edid": "DLC1RV08"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV09",
+   "name": "Amulets of Night Power",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "00CE0B",
+    "edid": "DLC1RV09"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv09.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "vampire"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "00CE0B",
+        "edid": "DLC1RV09"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1RV10",
+   "name": "Destroying the Dawnguard",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "019938",
+    "edid": "DLC1RV10"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1rv10.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 70,
+    "reach": 2,
+    "visibility": "public",
+    "topics": [
+     "vampire",
+     "dawnguard_destroyed"
+    ],
+    "halfLifeDays": 730
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 255,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "019938",
+        "edid": "DLC1RV10"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 5,
+      "daedric": 5,
+      "crime": 2,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1VQ02",
+   "name": "Bloodline",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "002F65",
+    "edid": "DLC1VQ02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1vq02.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "vampire",
+     "serana"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 180,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "002F65",
+        "edid": "DLC1VQ02"
+       }
+      }
+     ],
+     "note": "Vampires",
+     "axes": {
+      "daedric": 5,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 190,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "002F65",
+        "edid": "DLC1VQ02"
+       }
+      }
+     ],
+     "note": "Refuse",
+     "axes": {
+      "aedric": 5,
+      "dependability": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1VQ03Hunter",
+   "name": "Prophet",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "0098CB",
+    "edid": "DLC1VQ03Hunter"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1vq03hunter.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "dawnguard",
+     "vampire_hunt"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "0098CB",
+        "edid": "DLC1VQ03Hunter"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "law": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1VQ03Vampire",
+   "name": "Prophet",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "004C3D",
+    "edid": "DLC1VQ03Vampire"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1vq03vampire.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "secret",
+    "topics": [
+     "vampire"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "004C3D",
+        "edid": "DLC1VQ03Vampire"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "crime": 1,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1VQ05",
+   "name": "Beyond Death",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "002850",
+    "edid": "DLC1VQ05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1vq05.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "soul_cairn"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "002850",
+        "edid": "DLC1VQ05"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1VQ06",
+   "name": "Unseen Visions",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "002852",
+    "edid": "DLC1VQ06"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1vq06.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "elder_scroll"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "002852",
+        "edid": "DLC1VQ06"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1VQ07",
+   "name": "Touching the Sky",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "002853",
+    "edid": "DLC1VQ07"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1vq07.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "falmer",
+     "elder_scroll"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "002853",
+        "edid": "DLC1VQ07"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC1VQ08",
+   "name": "Kindred Judgment",
+   "form": {
+    "plugin": "Dawnguard.esm",
+    "id": "007C25",
+    "edid": "DLC1VQ08"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc1vq08.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 90,
+    "reach": 3,
+    "visibility": "public",
+    "topics": [
+     "vampire",
+     "sun_saved"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "007C25",
+        "edid": "DLC1VQ08"
+       }
+      },
+      {
+       "var": "DLC1PlayingVampireLine",
+       "op": "==",
+       "value": "true"
+      }
+     ],
+     "note": "Usurping Harkon",
+     "axes": {
+      "fame": 5,
+      "daedric": 5,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dawnguard.esm",
+        "id": "007C25",
+        "edid": "DLC1VQ08"
+       }
+      },
+      {
+       "var": "DLC1PlayingVampireLine",
+       "op": "==",
+       "value": "false"
+      }
+     ],
+     "note": "Destroying the vampires",
+     "axes": {
+      "fame": 5,
+      "aedric": 5,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 90,
+    "infamy": 0,
+    "hold": null,
+    "holdDelta": 12
+   }
+  },
+  {
+   "edid": "DLC2BlackBook03Quest",
+   "name": "Black Book: Untold Legends",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "03216C",
+    "edid": "DLC2BlackBook03Quest"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2blackbook03.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "hermaeus"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "03216C",
+        "edid": "DLC2BlackBook03Quest"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2BlackBook04Quest",
+   "name": "Black Book: The Winds of Change",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "03216E",
+    "edid": "DLC2BlackBook04Quest"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2blackbook04.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "hermaeus"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "03216E",
+        "edid": "DLC2BlackBook04Quest"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2BlackBook05Quest",
+   "name": "Black Book: The Sallow Regent",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "03216D",
+    "edid": "DLC2BlackBook05Quest"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2blackbook05.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "hermaeus"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "03216D",
+        "edid": "DLC2BlackBook05Quest"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2BlackBook06Quest",
+   "name": "Black Book: Filament & Filigree",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "03216F",
+    "edid": "DLC2BlackBook06Quest"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2blackbook06.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "hermaeus"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "03216F",
+        "edid": "DLC2BlackBook06Quest"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2BlackBook07Quest",
+   "name": "Black Book: The Hidden Twilight",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "032170",
+    "edid": "DLC2BlackBook07Quest"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2blackbook07.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "hermaeus"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "032170",
+        "edid": "DLC2BlackBook07Quest"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2dunHaknirTreasureQST",
+   "name": "Deathbrand",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "024002",
+    "edid": "DLC2dunHaknirTreasureQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2dunhaknir.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "pirates"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "024002",
+        "edid": "DLC2dunHaknirTreasureQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2dunKarstaagQST",
+   "name": "Summoning Karstaag",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "0247F8",
+    "edid": "DLC2dunKarstaagQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2dunkarstaag.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 25,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "giant_ghost"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 250,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "0247F8",
+        "edid": "DLC2dunKarstaagQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2dunKolbjornQST",
+   "name": "Unearthed",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "01810B",
+    "edid": "DLC2dunKolbjornQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2dunkolbjorn.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "excavation"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 75,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "01810B",
+        "edid": "DLC2dunKolbjornQST"
+       }
+      }
+     ],
+     "note": "Excavation started",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2MH01",
+   "name": "Retaking Thirsk",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "01A50B",
+    "edid": "DLC2MH01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2mh01.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 25,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "thirsk",
+     "rieklings"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "01A50B",
+        "edid": "DLC2MH01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "law": 5,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2MH02",
+   "name": "The Chief of Thirsk Hall",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "01A50C",
+    "edid": "DLC2MH02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2mh02.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "thirsk",
+     "murder"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "01A50C",
+        "edid": "DLC2MH02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "crime": 5,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2MQ03",
+   "name": "The Fate of the Skaal",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "017F90",
+    "edid": "DLC2MQ03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2mq03.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 40,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "skaal",
+     "all_maker"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "017F90",
+        "edid": "DLC2MQ03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 5,
+      "dependability": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2MQ03B",
+   "name": "Cleansing the Stones",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "035440",
+    "edid": "DLC2MQ03B"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2mq03b.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 35,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "skaal",
+     "all_maker"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "035440",
+        "edid": "DLC2MQ03B"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 5,
+      "dependability": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2MQ05",
+   "name": "The Gardener of Men",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "0179DE",
+    "edid": "DLC2MQ05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2mq05.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "hermaeus"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 1000,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "0179DE",
+        "edid": "DLC2MQ05"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 3,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2MQ06",
+   "name": "At the Summit of Apocrypha",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "0179D7",
+    "edid": "DLC2MQ06"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2mq06.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 90,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "miraak",
+     "dragonborn",
+     "world_saved"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 550,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "0179D7",
+        "edid": "DLC2MQ06"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 5,
+      "daedric": 2,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 110,
+    "infamy": 0,
+    "hold": "SO",
+    "holdDelta": 32
+   }
+  },
+  {
+   "edid": "DLC2RR01",
+   "name": "March of the Dead",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "018B13",
+    "edid": "DLC2RR01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2rr01.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 35,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "ravenrock",
+     "undead_cleansed"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "018B13",
+        "edid": "DLC2RR01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "aedric": 2,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2RR02",
+   "name": "Served Cold",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "018B14",
+    "edid": "DLC2RR02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2rr02.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 45,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "ravenrock",
+     "assassins"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "018B14",
+        "edid": "DLC2RR02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "law": 5,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 45,
+    "infamy": 0,
+    "hold": "SO",
+    "holdDelta": 25
+   }
+  },
+  {
+   "edid": "DLC2RRFavor03",
+   "name": "Clean Sweep",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "024DFC",
+    "edid": "DLC2RRFavor03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2rrfavor03.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "ravenrock"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 30,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "024DFC",
+        "edid": "DLC2RRFavor03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2SV01",
+   "name": "Lost Legacy",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "019B4A",
+    "edid": "DLC2SV01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2sv01.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "skaal"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "019B4A",
+        "edid": "DLC2SV01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2SV02",
+   "name": "A New Source of Stalhrim",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "01CAF1",
+    "edid": "DLC2SV02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2sv02.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "skaal",
+     "stalhrim"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "01CAF1",
+        "edid": "DLC2SV02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [
+      "ThalmorQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2TT1b",
+   "name": "A New Debt",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "01844E",
+    "edid": "DLC2TT1b"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2tt1b.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "tel_mithryn"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 310,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "01844E",
+        "edid": "DLC2TT1b"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2TT2",
+   "name": "Old Friends",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "0195A1",
+    "edid": "DLC2TT2"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2tt2.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "tel_mithryn"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 600,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "0195A1",
+        "edid": "DLC2TT2"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2TTR1",
+   "name": "Lost Knowledge",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "01B65F",
+    "edid": "DLC2TTR1"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2ttr1.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "hermaeus"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 300,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "01B65F",
+        "edid": "DLC2TTR1"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 3,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DLC2WB01",
+   "name": "Filial Bonds",
+   "form": {
+    "plugin": "Dragonborn.esm",
+    "id": "0209AE",
+    "edid": "DLC2WB01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dlc2wb01.psc",
+   "news": {
+    "origin": "SO",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "family"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Dragonborn.esm",
+        "id": "0209AE",
+        "edid": "DLC2WB01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunAnsilvundQST",
+   "name": "Ansilvund Excavation",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03D721",
+    "edid": "dunAnsilvundQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunansilvund.psc",
+   "news": {
+    "origin": "EM",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "necromancer"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03D721",
+        "edid": "dunAnsilvundQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunDarklightQST",
+   "name": "Repentance",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03FA89",
+    "edid": "dunDarklightQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dundarklight.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "hagraven"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 40,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03FA89",
+        "edid": "dunDarklightQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "law": 2,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunForelhostQuests",
+   "name": "Siege on the Dragon Cult",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "035354",
+    "edid": "dunForelhostQuests"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunforelhost.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "dragon_cult",
+     "stormcloak"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "any": [
+        {
+         "stageDone": 100,
+         "quest": "dunForelhostQuests"
+        },
+        {
+         "stageDone": 110,
+         "quest": "dunForelhostQuests"
+        }
+       ]
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [
+      "ThalmorQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunHighGateRuinsQST",
+   "name": "A Scroll For Anska",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0443F4",
+    "edid": "dunHighGateRuinsQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunhighgateruins.psc",
+   "news": {
+    "origin": "PA",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "dragon_cult"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0443F4",
+        "edid": "dunHighGateRuinsQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunHillgrundsTombQST",
+   "name": "Ancestral Worship",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03E897",
+    "edid": "dunHillgrundsTombQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunhillgrundstomb.psc",
+   "news": {
+    "origin": "HJ",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "undead_cleansed"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03E897",
+        "edid": "dunHillgrundsTombQST"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "0A7360",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 3,
+      "law": 3,
+      "dependability": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03E897",
+        "edid": "dunHillgrundsTombQST"
+       }
+      },
+      {
+       "not": [
+        {
+         "dead": false,
+         "actor": {
+          "id": "0A7360",
+          "plugin": "Skyrim.esm"
+         }
+        }
+       ]
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunHunterQST",
+   "name": "Divine Quests: Kyne's Sacred Trials",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "018601",
+    "edid": "dunHunterQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunhunterqst.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "kyne",
+     "religion"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 80,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "018601",
+        "edid": "dunHunterQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunMidden01QST",
+   "name": "Forgotten Names",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "055977",
+    "edid": "dunMidden01QST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunmidden01.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "college"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "055977",
+        "edid": "dunMidden01QST"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "0B8D3D",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "Killed Velehk",
+     "axes": {
+      "aedric": 1,
+      "dependability": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 80,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "055977",
+        "edid": "dunMidden01QST"
+       }
+      }
+     ],
+     "note": "Release the Dremora",
+     "axes": {
+      "daedric": 1,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunMossMotherQST",
+   "name": "Moss Mother Cavern",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0376EE",
+    "edid": "dunMossMotherQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunmossmother.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "giant"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 50,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0376EE",
+        "edid": "dunMossMotherQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunNilheimQST",
+   "name": "Telrav's Request",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01BAEC",
+    "edid": "dunNilheimQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunnilheim.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "ambush"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01BAEC",
+        "edid": "dunNilheimQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunRebelsCairnQST",
+   "name": "Rebel's Cairn (Red Eagle)",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0C1ACC",
+    "edid": "dunRebelsCairnQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunrebelscairn.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "forsworn",
+     "red_eagle"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 22,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0C1ACC",
+        "edid": "dunRebelsCairnQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunTrevasWatchQST",
+   "name": "Infiltration",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "04B2A1",
+    "edid": "dunTrevasWatchQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_duntrevaswatch.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "bandits"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "04B2A1",
+        "edid": "dunTrevasWatchQST"
+       }
+      },
+      {
+       "dead": false,
+       "actor": {
+        "id": "04B4AA",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 5,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "04B2A1",
+        "edid": "dunTrevasWatchQST"
+       }
+      },
+      {
+       "dead": true,
+       "actor": {
+        "id": "04B4AA",
+        "plugin": "Skyrim.esm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunValthumeQST",
+   "name": "Evil in Waiting",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03ED82",
+    "edid": "dunValthumeQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunvalthume.psc",
+   "news": {
+    "origin": "HJ",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "dragon_priest"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 60,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03ED82",
+        "edid": "dunValthumeQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunVolunruudQST",
+   "name": "Silenced Tongues",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "08ADFA",
+    "edid": "dunVolunruudQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_dunvolunruud.psc",
+   "news": {
+    "origin": "PA",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "dragon_cult"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "08ADFA",
+        "edid": "dunVolunruudQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor018",
+   "name": "Steal the Double-Distilled Skooma for Stands-In-Shallows",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03F46A",
+    "edid": "Favor018"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor018.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "skooma"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "no SR delta; Legende default",
+     "axes": {
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor019",
+   "name": "That Was Always There",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03F4EC",
+    "edid": "Favor019"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor019.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 17,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03F4EC",
+        "edid": "Favor019"
+       }
+      }
+     ],
+     "note": "Rat him out",
+     "axes": {
+      "law": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03F4EC",
+        "edid": "Favor019"
+       }
+      }
+     ],
+     "note": "Return the ring",
+     "axes": {
+      "crime": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor104",
+   "name": "Do a favor by slaying a bandit leader",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "06FD35",
+    "edid": "Favor104"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor104.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "bandits"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "no SR delta; Legende default",
+     "axes": {
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor109",
+   "name": "Do menial work for Sybille Stentor by assaulting a vampire lair.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0940E0",
+    "edid": "Favor109"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor109.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0940E0",
+        "edid": "Favor109"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor110",
+   "name": "Bring one Amulet of Arkay to Torbjorn",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0CA439",
+    "edid": "Favor110"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor110.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor",
+     "religion"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 10,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0CA439",
+        "edid": "Favor110"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor151",
+   "name": "Kill the Forsworn Leader",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "06C824",
+    "edid": "Favor151"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor151.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "forsworn"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "06C824",
+        "edid": "Favor151"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 2
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor153",
+   "name": "Kill the Giant",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "090E36",
+    "edid": "Favor153"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor153.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "giant"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "090E36",
+        "edid": "Favor153"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor154",
+   "name": "Slay a bandit leader for Siddgeir, the Jarl of Falkreath.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "07172A",
+    "edid": "Favor154"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor154.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "bandits"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "07172A",
+        "edid": "Favor154"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor158",
+   "name": "Recover Helm of Winterhold.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0940D0",
+    "edid": "Favor158"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor158.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0940D0",
+        "edid": "Favor158"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor204",
+   "name": "SR_RQC_SCR Property SR_RQC_QST Auto",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "07105B",
+    "edid": "Favor204"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor204.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "no SR delta; Legende default",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor205",
+   "name": "Recover Queen Freydis's Sword.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "06FE37",
+    "edid": "Favor205"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor205.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "no SR delta; Legende default",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "Favor250",
+   "name": "Thane of the Reach",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0A2C86",
+    "edid": "Favor250"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor250.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thane"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0A2C86",
+        "edid": "Favor250"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Reach"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "Favor252",
+   "name": "Thane of Haafingar",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0A2C9B",
+    "edid": "Favor252"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor252.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thane"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0A2C9B",
+        "edid": "Favor252"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Haafingar"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "Favor253",
+   "name": "Thane of Whiterun",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0A2C9E",
+    "edid": "Favor253"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor253.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thane"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0A2C9E",
+        "edid": "Favor253"
+       }
+      }
+     ],
+     "note": "SR Improved: Whiterun-Thane-Ruhm zaehlt schon MQ104",
+     "axes": {},
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Whiterun"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "Favor254",
+   "name": "Thane of Eastmarch: Gain the title of Thane of Eastmarch.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0A2CA6",
+    "edid": "Favor254"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor254.psc",
+   "news": {
+    "origin": "EM",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thane"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0A2CA6",
+        "edid": "Favor254"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Eastmarch"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "Favor255",
+   "name": "Gain the title of Thane of Hjaalmarch.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0A34CE",
+    "edid": "Favor255"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor255.psc",
+   "news": {
+    "origin": "HJ",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thane"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0A34CE",
+        "edid": "Favor255"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Hjaalmarch"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "Favor256",
+   "name": "Thane of the Pale",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0A34D4",
+    "edid": "Favor256"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor256.psc",
+   "news": {
+    "origin": "PA",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thane"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0A34D4",
+        "edid": "Favor256"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Pale"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "Favor257",
+   "name": "Thane of Winterhold",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0A34D7",
+    "edid": "Favor257"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor257.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thane"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0A34D7",
+        "edid": "Favor257"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Winterhold"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "Favor258",
+   "name": "Gain the title Thane by assisting the people of Falkreath Hold.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0A34DE",
+    "edid": "Favor258"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favor258.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thane"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0A34DE",
+        "edid": "Favor258"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Falkreath"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "FavorOrcsIntro",
+   "name": "The Forgemaster's Fingers",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "076335",
+    "edid": "FavorOrcsIntro"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_favororcsintro.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "orc",
+     "malacath"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "076335",
+        "edid": "FavorOrcsIntro"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformCaravansA",
+   "name": "Amulet of the Moon",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D9393",
+    "edid": "FreeformCaravansA"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformcaravansa.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "khajiit"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D9393",
+        "edid": "FreeformCaravansA"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformDragonBridge01",
+   "name": "Dragon's Breath Mead",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0555DD",
+    "edid": "FreeformDragonBridge01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformdbridge1.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 15,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0555DD",
+        "edid": "FreeformDragonBridge01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 300,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0555DD",
+        "edid": "FreeformDragonBridge01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformFalkreathQuest03B",
+   "name": "Dark Ancestor",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D6986",
+    "edid": "FreeformFalkreathQuest03B"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformfalk03.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "undead_cleansed",
+     "family"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D6986",
+        "edid": "FreeformFalkreathQuest03B"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 3,
+      "law": 2,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformHeartwoodMill",
+   "name": "Flight or Fight",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0E3EA5",
+    "edid": "FreeformHeartwoodMill"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformheartwm.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0E3EA5",
+        "edid": "FreeformHeartwoodMill"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformIvarstead01",
+   "name": "Lifting the Shroud",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D9B63",
+    "edid": "FreeformIvarstead01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformivarstead01.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "ghost"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D9B63",
+        "edid": "FreeformIvarstead01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformIvarstead03",
+   "name": "Grin and Bear It",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D9B65",
+    "edid": "FreeformIvarstead03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformivarstead03.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D9B65",
+        "edid": "FreeformIvarstead03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformIvarstead04",
+   "name": "Climb the Steps",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D9B66",
+    "edid": "FreeformIvarstead04"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformivarstead04.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "greybeards"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D9B66",
+        "edid": "FreeformIvarstead04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformKarthwastenA",
+   "name": "Sanuarach Mine",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0622E8",
+    "edid": "FreeformKarthwastenA"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformkarthwasten.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "forsworn",
+     "silver_blood"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0622E8",
+        "edid": "FreeformKarthwastenA"
+       }
+      }
+     ],
+     "note": "Help Ainethach",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0622E8",
+        "edid": "FreeformKarthwastenA"
+       }
+      }
+     ],
+     "note": "Help Silver-Blood",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformKolskeggrA",
+   "name": "Clear the Forsworn from Kolskeggr Mine.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01FD72",
+    "edid": "FreeformKolskeggrA"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformkolskeggr.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 20,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "forsworn"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01FD72",
+        "edid": "FreeformKolskeggrA"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformMarkarthE",
+   "name": "Lisbet's Missing Shipment",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0753A1",
+    "edid": "FreeformMarkarthE"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformmarke.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "forsworn"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 15,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0753A1",
+        "edid": "FreeformMarkarthE"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformMarkarthM",
+   "name": "Search and Seizure",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "064798",
+    "edid": "FreeformMarkarthM"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformmarkm.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "corruption",
+     "framed"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 15,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "064798",
+        "edid": "FreeformMarkarthM"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 1,
+      "ambition": 2
+     },
+     "flags": [
+      "ThalmorQuestEnemy:-1"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformMarkarthO",
+   "name": "Nimhe, the Poisoned One",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "053804",
+    "edid": "FreeformMarkarthO"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformmarko.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 15,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "053804",
+        "edid": "FreeformMarkarthO"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformMerryfairFarm",
+   "name": "Bow to the Master",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0E3E9B",
+    "edid": "FreeformMerryfairFarm"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformmerryff.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0E3E9B",
+        "edid": "FreeformMerryfairFarm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformOldHroldanB",
+   "name": "The Ghost of Old Hroldan",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "06819A",
+    "edid": "FreeformOldHroldanB"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformoldhroldanb.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "ghost",
+     "tiber_septim"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "06819A",
+        "edid": "FreeformOldHroldanB"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformRiften01",
+   "name": "Supply and Demand",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "053305",
+    "edid": "FreeformRiften01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformriften01.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "trade",
+     "black_briar"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "053305",
+        "edid": "FreeformRiften01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 2,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Rift"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "FreeformRiften02",
+   "name": "The Lover's Requital",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "053306",
+    "edid": "FreeformRiften02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformriften02.psc + Skyrim Reputation Improved",
+   "news": {
+    "origin": "RI",
+    "brisanz": 25,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "murder",
+     "black_briar"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "053306",
+        "edid": "FreeformRiften02"
+       }
+      },
+      {
+       "global": "FFRiften02LynlyDead",
+       "form": {
+        "plugin": "Skyrim.esm",
+        "id": "03C50C"
+       },
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "note": "Lynly getoetet",
+     "axes": {
+      "crime": 5,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "053306",
+        "edid": "FreeformRiften02"
+       }
+      },
+      {
+       "global": "FFRiften02LynlyDead",
+       "form": {
+        "plugin": "Skyrim.esm",
+        "id": "03C50C"
+       },
+       "op": "==",
+       "value": 0
+      },
+      {
+       "global": "FFRiften02LynlyFriend",
+       "form": {
+        "plugin": "Skyrim.esm",
+        "id": "10FE9C"
+       },
+       "op": "==",
+       "value": 0
+      }
+     ],
+     "note": "Lynly verraten",
+     "axes": {
+      "crime": 3,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "053306",
+        "edid": "FreeformRiften02"
+       }
+      },
+      {
+       "global": "FFRiften02LynlyDead",
+       "form": {
+        "plugin": "Skyrim.esm",
+        "id": "03C50C"
+       },
+       "op": "==",
+       "value": 0
+      },
+      {
+       "global": "FFRiften02LynlyFriend",
+       "form": {
+        "plugin": "Skyrim.esm",
+        "id": "10FE9C"
+       },
+       "op": "==",
+       "value": 1
+      }
+     ],
+     "note": "Sibbi belogen",
+     "axes": {
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformRiften03",
+   "name": "Under the Table",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "053307",
+    "edid": "FreeformRiften03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformriften03.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "corruption"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "053307",
+        "edid": "FreeformRiften03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 1,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformRiften05",
+   "name": "Spread the Love",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "053309",
+    "edid": "FreeformRiften05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformriften05.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "mara",
+     "love"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 30,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "053309",
+        "edid": "FreeformRiften05"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformRiften09",
+   "name": "Grimsever's Return",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "05331C",
+    "edid": "FreeformRiften09"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformriften09.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "05331C",
+        "edid": "FreeformRiften09"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 2,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformRiften11",
+   "name": "Caught Red Handed",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "041F91",
+    "edid": "FreeformRiften11"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformriften11.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "theft"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 60,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "041F91",
+        "edid": "FreeformRiften11"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformRiften13",
+   "name": "Pilgrimage",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "043E1A",
+    "edid": "FreeformRiften13"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformriften13.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "mara",
+     "religion"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 30,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "043E1A",
+        "edid": "FreeformRiften13"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformRiften20",
+   "name": "The Raid",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "085D40",
+    "edid": "FreeformRiften20"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformriften20.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "skooma",
+     "justice"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "085D40",
+        "edid": "FreeformRiften20"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "law": 3,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformRiftenThane",
+   "name": "Thane of the Rift",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "065BDF",
+    "edid": "FreeformRiftenThane"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformriftenthane.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thane"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "065BDF",
+        "edid": "FreeformRiftenThane"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Rift"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "FreeformShipsDawnstar",
+   "name": "Salty Sea-Dogs",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "094152",
+    "edid": "FreeformShipsDawnstar"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformshipsdawnstar.psc",
+   "news": {
+    "origin": "PA",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "sailors"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "094152",
+        "edid": "FreeformShipsDawnstar"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformShipsWindhelm",
+   "name": "Take care of a runaway crew member.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "094158",
+    "edid": "FreeformShipsWindhelm"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformshipswind.psc",
+   "news": {
+    "origin": "EM",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "sailors"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "094158",
+        "edid": "FreeformShipsWindhelm"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformShorsStone01",
+   "name": "Mine or Yours",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0E49E7",
+    "edid": "FreeformShorsStone01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformshorsstone01.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "miners"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0E49E7",
+        "edid": "FreeformShorsStone01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "SolitudeFreeform07",
+   "name": "Elisif's Tribute",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0E77BA",
+    "edid": "SolitudeFreeform07"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformsoli07.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "religion",
+     "jarl_family"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0E77BA",
+        "edid": "SolitudeFreeform07"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformSoljundsSinkholeA",
+   "name": "Soljund's Sinkhole",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "06136B",
+    "edid": "FreeformSoljundsSinkholeA"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformsoljund.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "miners",
+     "draugr"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "06136B",
+        "edid": "FreeformSoljundsSinkholeA"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformWhiterunQuest02",
+   "name": "Argonian Ale Extraction",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "09380B",
+    "edid": "FreeformWhiterunQuest02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformwhiterun02.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "sabotage"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "09380B",
+        "edid": "FreeformWhiterunQuest02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformWhiterunQuest04",
+   "name": "Recover Andurs' Amulet of Arkay",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "094E3C",
+    "edid": "FreeformWhiterunQuest04"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformwhiterun04.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "religion",
+     "undead_cleansed"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "094E3C",
+        "edid": "FreeformWhiterunQuest04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "FreeformWinterholdC",
+   "name": "Drowned Sorrows",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "064EA8",
+    "edid": "FreeformWinterholdC"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_freeformwinterholdc.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 40,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "064EA8",
+        "edid": "FreeformWinterholdC"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "dunFrostflowAbyssQST",
+   "name": "Frostflow Abyss",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "048121",
+    "edid": "dunFrostflowAbyssQST"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_frostflowabyss.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "dwemer"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "048121",
+        "edid": "dunFrostflowAbyssQST"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MG05",
+   "name": "College of Winterhold - Containment",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01F255",
+    "edid": "MG05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mg05.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "college"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01F255",
+        "edid": "MG05"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MG08",
+   "name": "College of Winterhold - The Eye of Magnus",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01F258",
+    "edid": "MG08"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mg08.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 85,
+    "reach": 3,
+    "visibility": "public",
+    "topics": [
+     "college",
+     "magic_catastrophe_averted",
+     "thalmor"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01F258",
+        "edid": "MG08"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 3,
+      "ambition": 3
+     },
+     "flags": [
+      "ThalmorQuestEnemy:2"
+     ],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Winterhold"
+     ]
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 70,
+    "infamy": 0,
+    "hold": "WI",
+    "holdDelta": 25
+   }
+  },
+  {
+   "edid": "MGRitual01",
+   "name": "College of Winterhold - Master Skill Quests: Destruction",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0A4E82",
+    "edid": "MGRitual01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mgr01.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "college"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0A4E82",
+        "edid": "MGRitual01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MGRitual02",
+   "name": "College of Winterhold - Master Skill Quests: Illusion",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0B3233",
+    "edid": "MGRitual02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mgr02.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "college"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0B3233",
+        "edid": "MGRitual02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MGRitual03",
+   "name": "College of Winterhold - Master Skill Quests: Conjuration",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "099F27",
+    "edid": "MGRitual03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mgr03.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "college"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "099F27",
+        "edid": "MGRitual03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MGRitual05",
+   "name": "College of Winterhold - Master Skill Quests: Alteration",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D0755",
+    "edid": "MGRitual05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mgr05.psc",
+   "news": {
+    "origin": "WI",
+    "brisanz": 5,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "college"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D0755",
+        "edid": "MGRitual05"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ103",
+   "name": "Bleak Falls Barrow",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D0800",
+    "edid": "MQ103"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mq103.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "dragon_lore"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 190,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D0800",
+        "edid": "MQ103"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ104",
+   "name": "Dragon Rising",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "02610C",
+    "edid": "MQ104"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mq104.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 70,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "dragon",
+     "dragonborn"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 160,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02610C",
+        "edid": "MQ104"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 3,
+      "aedric": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 160,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02610C",
+        "edid": "MQ104"
+       }
+      },
+      {
+       "global": "SR_PluginEnabled_SkyrimUnbound",
+       "op": "==",
+       "value": 0,
+       "form": {
+        "id": "72E0C7",
+        "plugin": "SkyrimReputation_SSE.esp"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {},
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_Thane_Whiterun"
+     ]
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 25,
+    "infamy": 0,
+    "hold": "WR",
+    "holdDelta": 18
+   }
+  },
+  {
+   "edid": "MQ106",
+   "name": "A Blade in the Dark",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "032926",
+    "edid": "MQ106"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mq106.psc",
+   "news": {
+    "origin": "FK",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "dragon"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "032926",
+        "edid": "MQ106"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2,
+      "aedric": 1,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ201",
+   "name": "Diplomatic Immunity",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "035D5F",
+    "edid": "MQ201"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mq201.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 30,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "thalmor"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 250,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "035D5F",
+        "edid": "MQ201"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "ambition": 1
+     },
+     "flags": [
+      "ThalmorQuestEnemy:5"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ201Malborn",
+   "name": "Find the Thalmor Assassin",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "04CECE",
+    "edid": "MQ201Malborn"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mq201ma.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "thalmor"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 150,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "04CECE",
+        "edid": "MQ201Malborn"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ206",
+   "name": "Alduin's Bane",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "036193",
+    "edid": "MQ206"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mq206.psc",
+   "news": {
+    "origin": "PA",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "dragon_lore"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 220,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "036193",
+        "edid": "MQ206"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ301",
+   "name": "The Fallen",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "044C56",
+    "edid": "MQ301"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mq301.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 80,
+    "reach": 3,
+    "visibility": "public",
+    "topics": [
+     "dragon",
+     "dragonborn"
+    ],
+    "halfLifeDays": 730
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "044C56",
+        "edid": "MQ301"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 5,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ305",
+   "name": "Dragonslayer",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "046EF2",
+    "edid": "MQ305"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mq305.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 100,
+    "reach": 4,
+    "visibility": "public",
+    "topics": [
+     "dragon",
+     "dragonborn",
+     "world_saved"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "046EF2",
+        "edid": "MQ305"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 10,
+      "dependability": 5,
+      "aedric": 3,
+      "law": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 140,
+    "infamy": 0,
+    "hold": null,
+    "holdDelta": 25
+   }
+  },
+  {
+   "edid": "MQPaarthurnax",
+   "name": "Kill Paarthurnax (optional)",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03FA16",
+    "edid": "MQPaarthurnax"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_mqpa.psc",
+   "news": {
+    "origin": "EM",
+    "brisanz": 30,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "greybeards",
+     "dragon",
+     "betrayal"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "03FA16",
+        "edid": "MQPaarthurnax"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 5,
+      "law": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS01",
+   "name": "The Forsworn Conspiracy",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "018B4B",
+    "edid": "MS01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms01.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "forsworn",
+     "silver_blood",
+     "conspiracy"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "018B4B",
+        "edid": "MS01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS02",
+   "name": "No One Escapes Cidhna Mine",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "040A5E",
+    "edid": "MS02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms02.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 55,
+    "reach": 2,
+    "visibility": "public",
+    "topics": [
+     "forsworn",
+     "prison_break"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "040A5E",
+        "edid": "MS02"
+       }
+      }
+     ],
+     "note": "Escaping with Madanach",
+     "axes": {
+      "fame": 1,
+      "crime": 5,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 250,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "040A5E",
+        "edid": "MS02"
+       }
+      }
+     ],
+     "note": "Supporting the SilverBloods",
+     "axes": {
+      "fame": 1,
+      "law": 4,
+      "dependability": 3
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS03",
+   "name": "Promises to Keep",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01DA3C",
+    "edid": "MS03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms03.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "black_briar",
+     "arson"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 275,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01DA3C",
+        "edid": "MS03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 2,
+      "ambition": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS04",
+   "name": "Unfathomable Depths",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0209CA",
+    "edid": "MS04"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms04.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "dwemer"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 1000,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0209CA",
+        "edid": "MS04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS05",
+   "name": "Tending the Flames",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "053511",
+    "edid": "MS05"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms05.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 20,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "bards",
+     "festival"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 300,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "053511",
+        "edid": "MS05"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS06",
+   "name": "The Wolf Queen Awakened",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "026C4D",
+    "edid": "MS06"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms06.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 45,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "undead_cleansed",
+     "potema",
+     "jarl_family"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 250,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "026C4D",
+        "edid": "MS06"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2,
+      "aedric": 3,
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Haafingar"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "MS06Start",
+   "name": "The Man Who Cried Wolf",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "093807",
+    "edid": "MS06Start"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms06start.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "ghost"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 250,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "093807",
+        "edid": "MS06Start"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 3,
+      "law": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS07",
+   "name": "Lights Out!",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "023A64",
+    "edid": "MS07"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms07.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 30,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "shipwreck",
+     "murder"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 250,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "023A64",
+        "edid": "MS07"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 3,
+      "ambition": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS08",
+   "name": "In My Time Of Need",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01CF25",
+    "edid": "MS08"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms08.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "redguard"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01CF25",
+        "edid": "MS08"
+       }
+      }
+     ],
+     "note": "Saadia",
+     "axes": {
+      "law": 2,
+      "dependability": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 201,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01CF25",
+        "edid": "MS08"
+       }
+      }
+     ],
+     "note": "Kematu",
+     "axes": {
+      "crime": 2,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS09",
+   "name": "Missing In Action",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01CF26",
+    "edid": "MS09"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms09.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "thalmor",
+     "rescue"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01CF26",
+        "edid": "MS09"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "dependability": 5
+     },
+     "flags": [
+      "ThalmorQuestEnemy:2"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS11",
+   "name": "Blood on the Ice",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01F7A3",
+    "edid": "MS11"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms11.psc",
+   "news": {
+    "origin": "EM",
+    "brisanz": 50,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "murder",
+     "serial_killer_caught"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "020556",
+        "edid": "MS11b"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "law": 5
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Eastmarch"
+     ]
+    },
+    {
+     "when": [
+      {
+       "stageDone": 250,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01F7A3",
+        "edid": "MS11"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "law": 5
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Eastmarch"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "MS12",
+   "name": "The White Phial",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "02C258",
+    "edid": "MS12"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms12.psc",
+   "news": {
+    "origin": "EM",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "favor"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "02C258",
+        "edid": "MS12"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS13",
+   "name": "The Golden Claw",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "039645",
+    "edid": "MS13"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms13.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "draugr",
+     "bleak_falls"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "039645",
+        "edid": "MS13"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 2,
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MS14LaidToRest",
+   "name": "Laid to Rest",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "025F3E",
+    "edid": "MS14LaidToRest"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_ms14.psc",
+   "news": {
+    "origin": "HJ",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "vampire_hunt",
+     "morthal"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": "MS14LaidToRest"
+      },
+      {
+       "var": "VampireState",
+       "op": ">=",
+       "value": "1"
+      }
+     ],
+     "note": "Taking out the competition",
+     "axes": {
+      "fame": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": "MS14LaidToRest"
+      },
+      {
+       "var": "VampireState",
+       "op": "==",
+       "value": "0"
+      }
+     ],
+     "note": "Vampire hunter",
+     "axes": {
+      "fame": 1,
+      "aedric": 5,
+      "law": 1,
+      "dependability": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "NN01",
+   "name": "A Return To Your Roots",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0C9BA0",
+    "edid": "NN01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_nn01.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "rumor",
+    "topics": [
+     "ancestor"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0C9BA0",
+        "edid": "NN01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "T01",
+   "name": "Divine Quests: The Heart of Dibella",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "023B6C",
+    "edid": "T01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_t01.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "dibella",
+     "religion",
+     "forsworn"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "023B6C",
+        "edid": "T01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "aedric": 5,
+      "dependability": 1
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "T01DegaineFavor",
+   "name": "Steal the statue in the Temple of Dibella.",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D45F4",
+    "edid": "T01DegaineFavor"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_t01favor.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "theft",
+     "temple"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 20,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D45F4",
+        "edid": "T01DegaineFavor"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "t02",
+   "name": "Divine Quests: The Book of Love",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0211D5",
+    "edid": "t02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_t02.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "mara",
+     "religion",
+     "love"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0211D5",
+        "edid": "t02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "T03",
+   "name": "Divine Quests: The Blessings of Nature",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01C48E",
+    "edid": "T03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_t03.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 35,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "kynareth",
+     "gildergreen",
+     "religion"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01C48E",
+        "edid": "T03"
+       }
+      }
+     ],
+     "note": "Repair with sap",
+     "axes": {
+      "fame": 1,
+      "daedric": 1,
+      "aedric": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Whiterun"
+     ]
+    },
+    {
+     "when": [
+      {
+       "stageDone": 105,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01C48E",
+        "edid": "T03"
+       }
+      }
+     ],
+     "note": "Bring sapling instead",
+     "axes": {
+      "fame": 1,
+      "aedric": 5,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_LocalQuest_Whiterun"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "TG08A",
+   "name": "Thieves Guild: Trinity Restored",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "057F99",
+    "edid": "TG08A"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_tg08a.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "thieves_guild",
+     "nocturnal"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "057F99",
+        "edid": "TG08A"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 3,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "TG08B",
+   "name": "Thieves Guild: Blindsighted",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "021554",
+    "edid": "TG08B"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_tg08b.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "thieves_guild",
+     "betrayal"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "021554",
+        "edid": "TG08B"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "TG09",
+   "name": "Thieves Guild: Darkness Returns",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "021555",
+    "edid": "TG09"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_tg09.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 35,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "thieves_guild",
+     "nocturnal"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "021555",
+        "edid": "TG09"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1,
+      "dependability": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ],
+   "tamrielRenown": {
+    "fame": 15,
+    "infamy": 55,
+    "hold": "RI",
+    "holdDelta": -12
+   }
+  },
+  {
+   "edid": "TGLeadership",
+   "name": "Thieves Guild: Under New Management",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0D7D69",
+    "edid": "TGLeadership"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_tgleadership.psc",
+   "news": {
+    "origin": "RI",
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "thieves_guild",
+     "guildmaster"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0D7D69",
+        "edid": "TGLeadership"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 2,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "TGTQ01",
+   "name": "Thieves Guild: Silver Lining",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0799DF",
+    "edid": "TGTQ01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_tgtq01.psc",
+   "news": {
+    "origin": "RE",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "thieves_guild"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0799DF",
+        "edid": "TGTQ01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_TG_InfluenceMarkarth"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "TGTQ02",
+   "name": "Thieves Guild: The Dainty Sload",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0799E0",
+    "edid": "TGTQ02"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_tgtq02.psc",
+   "news": {
+    "origin": "HA",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "thieves_guild"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0799E0",
+        "edid": "TGTQ02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_TG_InfluenceSolitude"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "TGTQ03",
+   "name": "Thieves Guild: Imitation Amnesty",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0799E1",
+    "edid": "TGTQ03"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_tgtq03.psc",
+   "news": {
+    "origin": "WR",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "thieves_guild"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0799E1",
+        "edid": "TGTQ03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_TG_InfluenceWhiterun"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "TGTQ04",
+   "name": "Thieves Guild: Summerset Shadows",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0799E2",
+    "edid": "TGTQ04"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_tgtq04.psc",
+   "news": {
+    "origin": "EM",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "thieves_guild"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0799E2",
+        "edid": "TGTQ04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 1,
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": [
+      "SR_MCM_Factions_TG_InfluenceWindhelm"
+     ]
+    }
+   ]
+  },
+  {
+   "edid": "VC01",
+   "name": "Rising at Dawn: A Cure for Vampirism",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "05C625",
+    "edid": "VC01"
+   },
+   "source": "SkyrimReputation:sr_rqc_scr_vc01.psc",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "vampire_cured"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "no SR delta; Legende default",
+     "axes": {
+      "aedric": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ105",
+   "name": "MQ105",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0242BA",
+    "edid": "MQ105"
+   },
+   "source": "Legende",
+   "news": {
+    "origin": "ALL",
+    "brisanz": 85,
+    "reach": 3,
+    "visibility": "public",
+    "topics": [
+     "dragonborn",
+     "greybeards"
+    ],
+    "halfLifeDays": 3650
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 5,
+      "aedric": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ101",
+   "name": "MQ101",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "03372B",
+    "edid": "MQ101"
+   },
+   "source": "Legende",
+   "news": {
+    "origin": "FK",
+    "brisanz": 30,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "helgen",
+     "dragon"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 0
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MQ302",
+   "name": "MQ302",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "045923",
+    "edid": "MQ302"
+   },
+   "source": "Legende",
+   "news": {
+    "origin": "HA",
+    "brisanz": 70,
+    "reach": 3,
+    "visibility": "public",
+    "topics": [
+     "civilwar",
+     "peace_council"
+    ],
+    "halfLifeDays": 730
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 3,
+      "fame": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "C01",
+   "name": "C01",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "06E803",
+    "edid": "C01"
+   },
+   "source": "Legende",
+   "news": {
+    "origin": "WR",
+    "brisanz": 15,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "companions"
+    ],
+    "halfLifeDays": 90
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "MG01",
+   "name": "MG01",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01F251",
+    "edid": "MG01"
+   },
+   "source": "Legende",
+   "news": {
+    "origin": "WI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "college"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "",
+     "axes": {},
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "TG01",
+   "name": "TG01",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01F326",
+    "edid": "TG01"
+   },
+   "source": "Legende",
+   "news": {
+    "origin": "RI",
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "thieves_guild"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DB04",
+   "name": "DB04",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01EA53",
+    "edid": "DB04"
+   },
+   "source": "Legende",
+   "news": {
+    "origin": "WR",
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "secret",
+    "topics": [
+     "murder",
+     "dark_brotherhood"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "completed": true
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 1,
+      "ambition": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  }
+ ]
+}

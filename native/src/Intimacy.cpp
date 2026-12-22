@@ -1,0 +1,309 @@
+// Legende - optional OStim / SexLab compatibility: love scenes with the player count for the reputation.
+// Neither mod is a requirement: we only listen to the SKSE mod events they send anyway, so without them nothing happens.
+//
+// Sources (read 2026-12-17):
+//  * OStim Standalone / NG (skse/src/GameAPI/GameEvents.cpp): "ostim_thread_end" is sent from C++ through
+//    SKSE::GetModCallbackEventSource(), strArg = JSON {"actors":[{"formid":"14","mod":"Skyrim.esm"},..],"scene":..,
+//    "metadata":[..],"originator":..}, numArg = thread id. formid is lowercase hex without 0x, light plugins: low 12 bits.
+//  * SexLab (sslThreadModel.psc SetupThreadEvent): the thread quest calls SendModEvent("AnimationEnd", thread_id), i.e. an
+//    SKSE mod callback event whose sender is the thread quest (script sslThreadController extends sslThreadModel). The
+//    actors are the auto properties Positions (::Positions_var) and Victims (::Victims_var) of that script.
+//
+// What counts (only scenes with the player, partners must be grown-up people, ActorTypeNPC):
+//  stats  intim_scenes, intim_partners (distinct), intim_male / intim_female (distinct partners), intim_races (distinct
+//         race names), intim_affairs, affairs_known, intim_infidelity, intim_public, intim_spouse, faithful_spouse (0/1),
+//         intim_assault
+//  acts   affair_married (partner has a spouse, Skyrim's Spouse association 0x0142CA), affair_discovered (that, seen),
+//         infidelity (the player is married - RelationshipMarriageFIN running - and the partner is not in
+//         PlayerMarriedFaction 0x0C6472), public_indecency (seen, no affair), sexual_assault (SexLab: the player is not a
+//         victim but there are victims). The player as a victim never counts against the player.
+//  The betrayed spouse, if among the witnesses, gets LGD_SpouseBetrayed (LGD_Main: relationship rank to rival).
+//
+// Heartbound (optional, agreed with the Heartbound session 2026-12-17; Heartbound's native/src/Legende.cpp):
+//  * "HB_StageChanged": sender = NPC, numArg = new stage 0..6, strArg = old stage. 6 = marriage, falling from >= 4 below 4 =
+//    divorce_or_breakup. Not sent for the state of a freshly loaded save.
+//  * "HB_Infidelity": sender = betrayed partner (stage >= 4), strArg = hex FormID of the other person, numArg 1 = seen.
+//    Seen -> affair_discovered, unseen -> infidelity (secret). Sent for kisses, hugs and OStim; not for partners who share.
+//  * HB_Core.AddJealousy(Actor, float): Heartbound detects jealousy for OStim itself, so Legende calls it only for SexLab
+//    scenes, for witnesses who are Heartbound partners (stage >= 3, from Legende_SetPersonal). Vanilla spouses without a
+//    Heartbound relation still get LGD_SpouseBetrayed.
+//  Legende and Heartbound can report the same scene: each act counts at most once per 30 seconds.
+#include "Plugin.h"
+
+#include <nlohmann/json.hpp>
+
+#include <algorithm>
+#include <chrono>
+#include <format>
+
+namespace LGD::Intimacy
+{
+	using namespace Legende;
+	namespace
+	{
+		constexpr RE::FormID kSpouseAssoc = 0x0142CA, kPlayerMarriedFaction = 0x0C6472, kMarriageFIN = 0x021382;
+
+		bool IsPerson(RE::Actor* a)
+		{
+			auto base = a ? a->GetActorBase() : nullptr;
+			return base && !a->IsChild() && base->HasApplicableKeywordString("ActorTypeNPC");
+		}
+
+		struct SpouseInfo { bool married = false; RE::Actor* nearby = nullptr; };
+		SpouseInfo SpouseOf(RE::Actor* a)  // the partner's own spouse (Skyrim relationship records), not the player
+		{
+			auto base = a ? a->GetActorBase() : nullptr;
+			if (!base || !base->relationships) return {};
+			for (auto r : *base->relationships) {
+				if (!r || !r->assocType || r->assocType->GetFormID() != kSpouseAssoc) continue;
+				auto other = r->npc1 == base ? r->npc2 : r->npc1;
+				if (!other) continue;
+				// find the loaded reference of that NPC near the player (needed only for witness checks)
+				RE::Actor* found = nullptr;
+				if (auto pl = RE::ProcessLists::GetSingleton())
+					pl->ForEachHighActor([&](RE::Actor* x) {
+						if (x && x->GetActorBase() == other) { found = x; return RE::BSContainer::ForEachResult::kStop; }
+						return RE::BSContainer::ForEachResult::kContinue;
+					});
+				return { true, found };  // found = loaded spouse near the player, or none
+			}
+			return {};
+		}
+
+		bool PlayerMarried()
+		{
+			auto q = RE::TESForm::LookupByID<RE::TESQuest>(kMarriageFIN);
+			return q && q->IsRunning();
+		}
+
+		bool IsPlayersSpouse(RE::Actor* a)
+		{
+			auto f = RE::TESForm::LookupByID<RE::TESFaction>(kPlayerMarriedFaction);
+			return f && a && a->IsInFaction(f);
+		}
+
+		bool g_heartbound = false;
+
+		int HbStage(RE::FormID id)  // Lock() held; -1 = no Heartbound relation
+		{
+			auto& pc = PersonalCache();
+			auto it = pc.find(id);
+			return it == pc.end() ? -1 : it->second.stage;
+		}
+
+		bool Once(const std::string& act)  // Lock() held: the same act from Legende and Heartbound counts once
+		{
+			static std::unordered_map<std::string, std::chrono::steady_clock::time_point> last;
+			const auto now = std::chrono::steady_clock::now();
+			auto it = last.find(act);
+			if (it != last.end() && now - it->second < std::chrono::seconds(30)) return false;
+			last[act] = now;
+			return true;
+		}
+
+		void AddJealousy(RE::Actor* partner, float amount)  // HB_Core.AddJealousy, game thread
+		{
+			auto vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+			if (!vm || !partner) return;
+			RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> cb;
+			auto args = RE::MakeFunctionArguments(std::move(partner), std::move(amount));
+			vm->DispatchStaticCall(RE::BSFixedString("HB_Core"), RE::BSFixedString("AddJealousy"), args, cb);
+			delete args;  // the VM copies the arguments onto the new stack
+		}
+
+		void Mark(Core& c, const std::string& marker, const std::string& counter)
+		{
+			if (c.Stat(marker)) return;
+			c.state.stats[marker] = 1;
+			c.AddStat(counter, Now());
+		}
+
+		// game thread, Lock() not held
+		void Scene(std::vector<RE::Actor*> actors, std::vector<RE::Actor*> victims, const char* source)
+		{
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			if (!pc || std::find(actors.begin(), actors.end(), pc) == actors.end()) return;
+			if (std::find(victims.begin(), victims.end(), pc) != victims.end()) {
+				spdlog::info("intimacy ({}): player was the victim, not counted", source);
+				return;
+			}
+			std::vector<RE::Actor*> partners;
+			for (auto a : actors)
+				if (a && a != pc && IsPerson(a)) partners.push_back(a);
+			if (partners.empty()) return;
+
+			// witnesses: anyone who detects the player, without the people in the scene
+			auto wit = Witnesses(pc, 1500.0f);
+			std::erase_if(wit, [&](std::uint32_t id) {
+				return std::any_of(actors.begin(), actors.end(), [id](RE::Actor* a) { return a && a->GetFormID() == id; });
+			});
+
+			const Hold h = HoldOfRef(pc);
+			const bool married = PlayerMarried();
+			bool affair = false, cheated = false, withSpouse = false;
+			std::vector<RE::Actor*> betrayed, jealous;
+			const bool sexlab = std::string_view(source) == "SexLab";
+			std::scoped_lock l(Lock());
+			auto& c = Engine();
+			c.AddStat("intim_scenes", Now());
+			for (auto p : partners) {
+				auto base = p->GetActorBase();
+				Mark(c, std::format("intim_partner:{:08X}", p->GetFormID()), "intim_partners");
+				if (base->GetSex() == RE::SEX::kFemale) Mark(c, std::format("intim_female:{:08X}", p->GetFormID()), "intim_female");
+				else Mark(c, std::format("intim_male:{:08X}", p->GetFormID()), "intim_male");
+				if (auto race = p->GetRace(); race && race->GetFullName() && *race->GetFullName())
+					Mark(c, std::string("intim_race:") + race->GetFullName(), "intim_races");
+				if (IsPlayersSpouse(p)) { withSpouse = true; continue; }
+				if (married) cheated = true;
+				if (auto sp = SpouseOf(p); sp.married) {
+					affair = true;
+					if (sp.nearby && sp.nearby != pc && std::find(wit.begin(), wit.end(), sp.nearby->GetFormID()) != wit.end())
+						betrayed.push_back(sp.nearby);
+				}
+			}
+			// Heartbound partners: for OStim Heartbound reports itself (HB_Infidelity), for SexLab Legende does it
+			bool hbSeen = false;
+			if (sexlab && g_heartbound && Integr::On("Heartbound"))
+				for (auto& [id, p] : PersonalCache()) {
+					if (p.stage < 3 || std::any_of(actors.begin(), actors.end(), [id](RE::Actor* a) { return a && a->GetFormID() == id; })) continue;
+					const bool saw = std::find(wit.begin(), wit.end(), id) != wit.end();
+					if (p.stage >= 4) { cheated = true; hbSeen |= saw; }
+					if (saw)
+						if (auto a = RE::TESForm::LookupByID<RE::Actor>(id)) jealous.push_back(a);
+				}
+			std::erase_if(betrayed, [](RE::Actor* a) { return HbStage(a->GetFormID()) >= 3; });  // Heartbound handles them
+			if (withSpouse) c.AddStat("intim_spouse", Now());
+			if (affair) {
+				c.AddStat("intim_affairs", Now());
+				c.RecordAct("affair_married", Now(), h, wit);
+				if (!wit.empty()) { c.AddStat("affairs_known", Now()); if (Once("affair_discovered")) c.RecordAct("affair_discovered", Now(), h, wit); }
+			}
+			if (hbSeen && Once("affair_discovered")) { c.AddStat("affairs_known", Now()); c.RecordAct("affair_discovered", Now(), h, wit); }
+			if (cheated && Once("infidelity")) { c.AddStat("intim_infidelity", Now()); c.RecordAct("infidelity", Now(), h, wit); }
+			if (!wit.empty()) {
+				c.AddStat("intim_public", Now());
+				if (!affair) c.RecordAct("public_indecency", Now(), h, wit);
+			}
+			if (!victims.empty()) { c.AddStat("intim_assault", Now()); c.RecordAct("sexual_assault", Now(), h, wit); }
+			c.state.stats["faithful_spouse"] = (married && c.Stat("intim_spouse") >= 10 && c.Stat("intim_infidelity") == 0) ? 1 : 0;
+			for (auto sp : betrayed) SendEvent("LGD_SpouseBetrayed", 0, sp);
+			for (auto a : jealous) SKSE::GetTaskInterface()->AddTask([a] { AddJealousy(a, 25.0f); });
+			spdlog::info("intimacy ({}): {} partner(s), affair {}, infidelity {}, witnesses {}, victims {}", source, partners.size(),
+				affair, cheated, wit.size(), victims.size());
+		}
+
+		RE::Actor* FromJson(const nlohmann::json& a)
+		{
+			auto dh = RE::TESDataHandler::GetSingleton();
+			if (!dh || !a.is_object()) return nullptr;
+			const auto mod = a.value("mod", std::string{});
+			const auto id = static_cast<RE::FormID>(std::stoul(a.value("formid", std::string("0")), nullptr, 16));
+			RE::TESForm* f = mod.empty() ? RE::TESForm::LookupByID(id) : dh->LookupForm(id, mod);
+			return f ? f->As<RE::Actor>() : nullptr;
+		}
+
+		std::vector<RE::Actor*> ActorArray(RE::BSScript::Object* obj, const char* var)
+		{
+			std::vector<RE::Actor*> out;
+			auto v = obj ? obj->GetVariable(var) : nullptr;
+			if (!v || !v->IsArray()) return out;
+			auto arr = v->GetArray();
+			if (!arr) return out;
+			for (std::uint32_t i = 0; i < arr->size(); ++i)
+				if (auto a = RE::BSScript::UnpackValue<RE::Actor*>(&(*arr)[i])) out.push_back(a);
+			return out;
+		}
+
+		void SexLabEnd(RE::TESQuest* thread)
+		{
+			auto vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
+			auto policy = vm ? vm->GetObjectHandlePolicy() : nullptr;
+			if (!policy || !thread) return;
+			const auto handle = policy->GetHandleForObject(static_cast<RE::VMTypeID>(RE::FormType::Quest), thread);
+			RE::BSTSmartPointer<RE::BSScript::Object> obj;
+			if (!vm->FindBoundObject(handle, "sslThreadController", obj) || !obj)
+				if (!vm->FindBoundObject(handle, "sslThreadModel", obj) || !obj) return;
+			Scene(ActorArray(obj.get(), "::Positions_var"), ActorArray(obj.get(), "::Victims_var"), "SexLab");
+		}
+
+		// game thread
+		void StageChanged(RE::Actor* npc, int from, int to)
+		{
+			if (!npc || from == to) return;
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			const auto wit = Witnesses(pc);
+			const Hold h = HoldOfRef(pc);
+			std::scoped_lock l(Lock());
+			if (auto it = PersonalCache().find(npc->GetFormID()); it != PersonalCache().end()) it->second.stage = to;
+			const char* act = to == 6 && from < 6 ? "marriage" : (from >= 4 && to < 4 ? "divorce_or_breakup" : nullptr);
+			if (!act) return;
+			Engine().RecordAct(act, Now(), h, wit);
+			spdlog::info("heartbound: {:08X} stage {} -> {}: {}", npc->GetFormID(), from, to, act);
+		}
+
+		void Infidelity(RE::Actor* partner, RE::FormID other, bool seen)
+		{
+			if (!partner) return;
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			auto wit = Witnesses(pc, 1500.0f);
+			if (seen && std::find(wit.begin(), wit.end(), partner->GetFormID()) == wit.end()) wit.push_back(partner->GetFormID());
+			std::erase(wit, other);
+			const Hold h = HoldOfRef(pc);
+			std::scoped_lock l(Lock());
+			auto& c = Engine();
+			const char* act = seen ? "affair_discovered" : "infidelity";
+			if (seen) c.AddStat("affairs_known", Now());
+			c.AddStat("intim_infidelity", Now());
+			c.state.stats["faithful_spouse"] = 0;
+			if (Once(act)) c.RecordAct(act, Now(), h, seen ? wit : std::vector<std::uint32_t>{});
+			spdlog::info("heartbound: infidelity, partner {:08X}, with {:08X}, seen {}", partner->GetFormID(), other, seen);
+		}
+
+		struct Sink : RE::BSTEventSink<SKSE::ModCallbackEvent>
+		{
+			RE::BSEventNotifyControl ProcessEvent(const SKSE::ModCallbackEvent* ev, RE::BSTEventSource<SKSE::ModCallbackEvent>*) override
+			{
+				if (!ev) return RE::BSEventNotifyControl::kContinue;
+				const std::string_view name = ev->eventName.c_str() ? ev->eventName.c_str() : "";
+				if (name == "ostim_thread_end") {
+					if (!Integr::On("OStim")) return RE::BSEventNotifyControl::kContinue;
+					auto j = nlohmann::json::parse(ev->strArg.c_str() ? ev->strArg.c_str() : "", nullptr, false);
+					if (j.is_discarded() || !j.contains("actors")) return RE::BSEventNotifyControl::kContinue;
+					auto list = j["actors"];
+					SKSE::GetTaskInterface()->AddTask([list] {
+						std::vector<RE::Actor*> actors;
+						for (auto& a : list) if (auto x = FromJson(a)) actors.push_back(x);
+						Scene(actors, {}, "OStim");
+					});
+				} else if (name == "HB_StageChanged") {
+					if (!Integr::On("Heartbound")) return RE::BSEventNotifyControl::kContinue;
+					auto a = ev->sender ? ev->sender->As<RE::Actor>() : nullptr;
+					const int to = static_cast<int>(ev->numArg), from = std::atoi(ev->strArg.c_str() ? ev->strArg.c_str() : "0");
+					if (a) SKSE::GetTaskInterface()->AddTask([a, from, to] { StageChanged(a, from, to); });
+				} else if (name == "HB_Infidelity") {
+					if (!Integr::On("Heartbound")) return RE::BSEventNotifyControl::kContinue;
+					auto a = ev->sender ? ev->sender->As<RE::Actor>() : nullptr;
+					const auto other = static_cast<RE::FormID>(std::strtoul(ev->strArg.c_str() ? ev->strArg.c_str() : "0", nullptr, 16));
+					const bool seen = ev->numArg > 0.5f;
+					if (a) SKSE::GetTaskInterface()->AddTask([a, other, seen] { Infidelity(a, other, seen); });
+				} else if (name == "AnimationEnd") {
+					if (!Integr::On("SexLab")) return RE::BSEventNotifyControl::kContinue;
+					auto q = ev->sender ? ev->sender->As<RE::TESQuest>() : nullptr;
+					if (!q) return RE::BSEventNotifyControl::kContinue;
+					SKSE::GetTaskInterface()->AddTask([q] { SexLabEnd(q); });
+				}
+				return RE::BSEventNotifyControl::kContinue;
+			}
+		} g_sink;
+	}
+
+	void Init()
+	{
+		auto dh = RE::TESDataHandler::GetSingleton();
+		const bool ostim = PluginLoaded(dh, "OStim.esp"), sexlab = PluginLoaded(dh, "SexLab.esm");
+		g_heartbound = PluginLoaded(dh, "Herzensband.esp");
+		if (!ostim && !sexlab && !g_heartbound) { spdlog::info("intimacy: no OStim, SexLab or Heartbound installed"); return; }
+		if (auto src = SKSE::GetModCallbackEventSource()) src->AddEventSink(&g_sink);
+		spdlog::info("intimacy: listening (OStim {}, SexLab {}, Heartbound {})", ostim, sexlab, g_heartbound);
+	}
+}

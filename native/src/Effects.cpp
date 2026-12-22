@@ -1,0 +1,107 @@
+// Legende - game effects actually applied (Tamriel Renown's aura technique, RenownManager.cpp ApplyAV): the values
+// computed by Core::Effects become permanent actor value deltas; what was applied is kept in the cosave ("fx:*", x1000)
+// so only the difference is ever added. Prices: exactly one perk LGD_BarterBand<n> (Legende.esp 0x880 + n).
+// Also here (refreshed with the effects): civil-war / Dawnguard side from faction membership, dungeon cleared.
+#include "Plugin.h"
+
+namespace LGD
+{
+	using namespace Legende;
+	namespace
+	{
+		void ApplyAV(RE::PlayerCharacter* pc, RE::ActorValue av, const char* key, float want)
+		{
+			auto& stats = Engine().state.stats;
+			const float applied = stats[std::string("fx:") + key] / 1000.0f;
+			const float diff = want - applied;
+			if (std::fabs(diff) < 0.005f) return;
+			pc->AsActorValueOwner()->ModActorValue(RE::ACTOR_VALUE_MODIFIER::kPermanent, av, diff);
+			stats[std::string("fx:") + key] = static_cast<std::int32_t>(std::lround(want * 1000.0f));
+		}
+
+		void SetBarterBand(RE::PlayerCharacter* pc, int band)
+		{
+			auto dh = RE::TESDataHandler::GetSingleton();
+			for (int b = 0; b < 7; ++b) {
+				auto perk = dh ? dh->LookupForm<RE::BGSPerk>(0x880 + b, kEsp) : nullptr;
+				if (!perk) continue;
+				const bool want = b == band && b != 3;
+				if (want && !pc->HasPerk(perk)) pc->AddPerk(perk);
+				else if (!want && pc->HasPerk(perk)) pc->RemovePerk(perk);
+			}
+		}
+
+		void UpdateSides(RE::PlayerCharacter* pc)
+		{
+			auto& ws = Engine().state.warSide;
+			auto in = [&](const char* edid) { auto f = FormAs<RE::TESFaction>(edid); return f && pc->IsInFaction(f); };
+			if (in("CWImperialFaction")) ws["civilwar"] = "imperial";
+			else if (in("CWSonsFaction")) ws["civilwar"] = "stormcloak";
+			if (in("DLC1VampireFaction")) ws["dlc1"] = "vampire";
+			else if (in("DLC1DawnguardFaction")) ws["dlc1"] = "dawnguard";
+			// membership for title unlocks (titles.json when.stat "member:<faction>")
+			auto& stats = Engine().state.stats;
+			for (auto f : { "CompanionsFaction", "CollegeofWinterholdFaction", "ThievesGuildFaction", "DarkBrotherhoodFaction",
+			                "CWImperialFaction", "CWSonsFaction", "DLC1DawnguardFaction", "DLC1VampireFaction" })
+				if (in(f)) stats[std::string("member:") + f] = 1;
+		}
+
+		// Tamriel Renown CheckDungeonCleared: cleared dungeon/clearable/mine location, credited once per location
+		void CheckDungeonCleared(RE::PlayerCharacter* pc)
+		{
+			auto loc = pc->GetCurrentLocation();
+			if (!loc || !loc->IsCleared()) return;
+			if (!loc->HasKeywordString("LocTypeDungeon") && !loc->HasKeywordString("LocTypeClearable") && !loc->HasKeywordString("LocTypeMine")) return;
+			auto& c = Engine();
+			const std::string key = fmt::format("cleared:{:08X}", loc->GetFormID());
+			if (c.state.stats.contains(key)) return;
+			c.state.stats[key] = 1;
+			c.RecordAct("dungeon_cleared", Now(), HoldOfRef(pc), {});
+			spdlog::info("dungeon cleared: {}", loc->GetName());
+		}
+	}
+
+	namespace
+	{
+		// base skill levels for Skyrim Reputation's WarriorSkill / ArcaneMastery / Restoration / Conjuration terms (srstats.json)
+		void UpdateSkills(RE::PlayerCharacter* pc)
+		{
+			static const std::pair<const char*, RE::ActorValue> skills[] = {
+				{ "LightArmor", RE::ActorValue::kLightArmor }, { "HeavyArmor", RE::ActorValue::kHeavyArmor }, { "Block", RE::ActorValue::kBlock },
+				{ "Marksman", RE::ActorValue::kArchery }, { "OneHanded", RE::ActorValue::kOneHanded }, { "TwoHanded", RE::ActorValue::kTwoHanded },
+				{ "Illusion", RE::ActorValue::kIllusion }, { "Destruction", RE::ActorValue::kDestruction }, { "Alteration", RE::ActorValue::kAlteration },
+				{ "Conjuration", RE::ActorValue::kConjuration }, { "Restoration", RE::ActorValue::kRestoration }, { "Enchanting", RE::ActorValue::kEnchanting } };
+			auto avo = pc->AsActorValueOwner();
+			if (!avo) return;
+			auto& stats = Engine().state.stats;
+			for (auto& [name, av] : skills) stats[std::string("skill:") + name] = static_cast<std::int32_t>(avo->GetBaseActorValue(av));
+		}
+	}
+
+	// ticker, game thread
+	void ApplyEffects()
+	{
+		auto pc = RE::PlayerCharacter::GetSingleton();
+		auto ui = RE::UI::GetSingleton();
+		if (!pc || !pc->Is3DLoaded() || (ui && (ui->IsMenuOpen(RE::MainMenu::MENU_NAME) || ui->IsMenuOpen(RE::LoadingMenu::MENU_NAME)))) return;
+		const auto ap = PlayerAppearance();
+		const bool hooded = ap.hooded;
+		std::scoped_lock l(Lock());
+		auto& c = Engine();
+		if (c.disguised != ap.grayCowl) {
+			spdlog::info("gray cowl {}", ap.grayCowl ? "on - deeds go to the Gray Fox" : "off");
+			c.disguised = ap.grayCowl;
+			SendEvent("LGD_PullStats", 0, nullptr);  // QueryStat baseline / hidden part right at the switch (SRTStatTracker)
+		}
+		UpdateSkills(pc);
+		UpdateSides(pc);
+		CheckDungeonCleared(pc);
+		const auto e = c.Effects(HoldOfRef(pc), Now());   // all neutral when the module is off
+		const bool on = c.settings.gameEffects;
+		ApplyAV(pc, RE::ActorValue::kSpeech, "speech", on ? e.speechBonus + (hooded ? 0.0f : e.speechPenalty) : 0.0f);
+		ApplyAV(pc, RE::ActorValue::kSneak, "sneak", on ? e.sneakBonus : 0.0f);
+		ApplyAV(pc, RE::ActorValue::kPickpocket, "pickpocket", on ? e.pickpocketBonus : 0.0f);
+		ApplyAV(pc, RE::ActorValue::kShoutRecoveryMult, "shout", on ? e.shoutCooldownMult - 1.0f : 0.0f);
+		SetBarterBand(pc, on ? e.barterBand : 3);
+	}
+}

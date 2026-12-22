@@ -1,0 +1,530 @@
+// Scenario tests for the Legende core. Run: LegendeTests.exe <data folder>
+#include "Legende/Legende.h"
+
+#include <algorithm>
+#include <cstdio>
+#include <cmath>
+#include <string>
+
+using namespace Legende;
+
+static int g_fail = 0, g_pass = 0;
+#define CHECK(cond, ...)                                                   \
+	do {                                                                   \
+		if (cond) { ++g_pass; }                                            \
+		else { ++g_fail; std::printf("  FAIL %s:%d  %s  ", __FILE__, __LINE__, #cond); std::printf(__VA_ARGS__); std::printf("\n"); } \
+	} while (0)
+
+static Listener Npc(std::uint32_t id, Hold h, Role r = Role::Commoner, float good = 0.3f)
+{
+	Listener l;
+	l.formId = id; l.hold = h; l.role = r; l.goodness = good;
+	return l;
+}
+
+// share of 2000 synthetic NPCs in a hold that heard a deed
+static float HeardShare(const Core& c, const Deed& d, Hold h, double now, Role r = Role::Commoner)
+{
+	int n = 0;
+	for (std::uint32_t i = 0; i < 2000; ++i) n += c.HasHeard(d, Npc(0x10000 + i * 7, h, r), now) ? 1 : 0;
+	return n / 2000.0f;
+}
+
+static const Deed& DeedById(const Core& c, std::uint32_t id)
+{
+	for (auto& d : c.state.deeds)
+		if (d.id == id) return d;
+	static Deed none;
+	return none;
+}
+
+// GameQuery where every quest is completed at every stage and nobody is dead
+static GameQuery AllDone()
+{
+	GameQuery q;
+	q.stageDone = [](auto&, auto&, int) { return true; };
+	q.questCompleted = [](auto&, auto&) { return true; };
+	q.isDead = [](auto&, auto&) { return false; };
+	q.global = [](auto&, auto&, auto&) { return 0.0f; };
+	q.var = [](auto&) { return std::string("false"); };
+	return q;
+}
+
+int main(int argc, char** argv)
+{
+	std::string folder = argc > 1 ? argv[1] : "data";
+	Core base;
+	auto err = base.data.LoadFolder(folder);
+	std::printf("[load] %s\n", err.empty() ? "ok" : err.c_str());
+	CHECK(err.empty(), "load errors");
+	CHECK(base.data.quests.size() >= 200, "quests=%zu", base.data.quests.size());
+	CHECK(base.data.world.hops[(int)Hold::WR][(int)Hold::RE] == 1, "WR-RE hops");
+	CHECK(base.data.world.hops[(int)Hold::HA][(int)Hold::SO] >= 5, "HA-SO hops=%d", base.data.world.hops[(int)Hold::HA][(int)Hold::SO]);
+
+	// ---------------------------------------------------------------- 1 dragon at the watchtower
+	{
+		std::printf("[1] Drache am Wachturm (MQ104)\n");
+		Core c = base;
+		GameQuery q = AllDone();
+		auto id = c.CheckQuest("MQ104", q, 10.0);
+		CHECK(id != 0, "quest recorded");
+		CHECK(c.CheckQuest("MQ104", q, 11.0) == 0, "not counted twice");
+		auto& d = DeedById(c, id);
+		float wr0 = HeardShare(c, d, Hold::WR, 10.1), wr2 = HeardShare(c, d, Hold::WR, 12.0);
+		float re2 = HeardShare(c, d, Hold::RE, 12.0), re10 = HeardShare(c, d, Hold::RE, 20.0), ha = HeardShare(c, d, Hold::HA, 40.0);
+		std::printf("    heard: Weisslauf nach 2,4h %.0f%%, nach 2 Tagen %.0f%% | Reach nach 2 Tagen %.0f%%, nach 10 Tagen %.0f%% | Haafingar nach 30 Tagen %.0f%%\n", wr0 * 100, wr2 * 100, re2 * 100, re10 * 100, ha * 100);
+		CHECK(wr2 > 0.75f, "Whiterun knows");
+		CHECK(re10 < 0.35f, "Markarth mostly does not");
+		CHECK(ha == 0.0f, "Solitude does not");
+		auto inn = HeardShare(c, d, Hold::WR, 12.0, Role::Innkeeper);
+		CHECK(inn >= wr2, "innkeepers know more (%.2f vs %.2f)", inn, wr2);
+		float sWR = c.HoldStanding(Hold::WR, 12.0), sRE = c.HoldStanding(Hold::RE, 12.0);
+		std::printf("    Ansehen: Weisslauf %.1f, Reach %.1f, Ruhm %.1f, Moral %.1f\n", sWR, sRE, c.state.fame, c.Moral());
+		CHECK(sWR > sRE && sWR > 0, "standing Whiterun > Reach");
+	}
+
+	// ---------------------------------------------------------------- 2 Alduin: everyone, everywhere
+	{
+		std::printf("[2] Alduin besiegt (MQ305)\n");
+		Core c = base;
+		auto id = c.CheckQuest("MQ305", AllDone(), 100.0);
+		auto& d = DeedById(c, id);
+		for (Hold h : { Hold::WR, Hold::RE, Hold::WI, Hold::SO }) {
+			float s = HeardShare(c, d, h, 110.0);
+			std::printf("    %s nach 10 Tagen: %.0f%%\n", HoldCode(h), s * 100);
+			CHECK(s > 0.6f, "everybody heard in %s", HoldCode(h));
+		}
+		auto j = c.Judge(Npc(0xABC, Hold::RE), {}, {}, 110.0);
+		std::printf("    Markarth-Buerger: %s (score %.2f, F %.1f)\n", LevelName(j.level), j.score, j.familiarity);
+		CHECK(j.level >= Level::Liked && j.score > 0.3f, "hero liked");
+		auto weight3y = c.Weight(d, 100.0 + 3 * 365);
+		CHECK(weight3y >= 0.35f, "legend does not fade (%.2f)", weight3y);
+	}
+
+	// ---------------------------------------------------------------- 3 secrets
+	{
+		std::printf("[3] Geheimer Mord (Dunkle Bruderschaft)\n");
+		Core c = base;
+		auto id = c.CheckQuest("DB02", AllDone(), 5.0);
+		auto& d = DeedById(c, id);
+		CHECK(HeardShare(c, d, Hold::FK, 30.0) == 0, "nobody knows a secret");
+		CHECK(c.HasHeard(d, Npc(0x999, Hold::HA), 6.0) == false, "not even far away");
+		c.WitnessSecret(id, 0x500, 7.0);
+		CHECK(c.HasHeard(DeedById(c, id), Npc(0x500, Hold::FK), 7.0), "witness knows");
+		c.WitnessSecret(id, 0x501, 8.0);
+		c.WitnessSecret(id, 0x502, 9.0);
+		auto& d2 = DeedById(c, id);
+		CHECK(d2.surfaced && d2.news.vis == Vis::Rumor, "three witnesses: it becomes a rumor");
+		float s = HeardShare(c, d2, Hold::FK, 30.0);
+		std::printf("    nach dem Auffliegen kennen es in Falkenring %.0f%%\n", s * 100);
+		CHECK(s > 0.05f && s < 0.6f, "rumor spreads partly");
+	}
+
+	// ---------------------------------------------------------------- 4 kills (ETHOS) and outcast
+	{
+		std::printf("[4] ETHOS-Toetungen und Outcast\n");
+		Core c = base;
+		KillInfo bandit; bandit.factions = { "BanditFaction" };
+		for (int i = 0; i < 20; ++i) c.RecordKill(bandit, 1.0);
+		CHECK(std::fabs(c.state.ethos - 12.0f) < 0.01f, "bandits capped at 12/day: ethos=%.1f", c.state.ethos);
+		KillInfo dragon; dragon.races = { "DragonRace" }; dragon.where = Hold::WR;
+		c.RecordKill(dragon, 2.0);
+		CHECK(std::fabs(c.state.ethos - 27.0f) < 0.01f, "dragon +15");
+		CHECK(c.state.stats["dragons"] == 1, "dragon stat");
+		KillInfo guard; guard.isGuard = true; guard.isNPC = true; guard.where = Hold::WR; guard.witnesses = { 0x700 };
+		auto gid = c.RecordKill(guard, 3.0);
+		CHECK(std::fabs(c.state.ethos - (27.0f - 75.0f)) < 0.01f, "guard -75");
+		CHECK(DeedById(c, gid).news.vis == Vis::Public, "witnessed guard murder is public");
+		KillInfo civ; civ.isNPC = true; civ.wasHostileBeforeCombat = false;
+		c.RecordKill(civ, 3.0);
+		KillInfo hostileNpc; hostileNpc.isNPC = true; hostileNpc.wasHostileBeforeCombat = true;
+		float before = c.state.ethos;
+		c.RecordKill(hostileNpc, 3.0);
+		CHECK(c.state.ethos == before, "someone who attacked first costs nothing");
+		for (int i = 0; i < 6; ++i) c.RecordKill(guard, 4.0 + i);
+		std::printf("    Moral nach 7 Wachenmorden: %.0f, Outcast=%d, Phase=%d\n", c.Moral(), c.state.outcast, c.OverlayPhase());
+		CHECK(c.state.outcast, "outcast at <= -400");
+		CHECK(c.OverlayPhase() <= -7, "dark overlay");
+		auto e = c.Effects(Hold::WR, 12.0);
+		CHECK(e.guardsHostile, "guards hostile");
+		c.state.ethos += 60;  // redemption: still below -350 -> stays outcast
+		c.UpdateOutcast();
+		CHECK(c.state.outcast, "hysteresis keeps outcast at %.0f", c.Moral());
+		c.state.ethos = -340.0f - c.state.axes.MoralScore() * c.settings.axisToMoral;  // redeemed to -340 overall
+		c.UpdateOutcast();
+		CHECK(!c.state.outcast, "forgiven above -350 (%.0f)", c.Moral());
+		CHECK(c.ActiveNicknames(12.0).size() > 0, "Wachenschreck nickname");
+	}
+
+	// ---------------------------------------------------------------- 5 Huehnerschreck
+	{
+		std::printf("[5] Huehnerschreck\n");
+		Core c = base;
+		KillInfo chicken; chicken.races = { "ChickenRace" }; chicken.where = Hold::WR; chicken.witnesses = { 0x42 };
+		for (int i = 0; i < 3; ++i) c.RecordKill(chicken, 1.0 + i * 0.1);
+		auto n = c.ActiveNicknames(2.0);
+		CHECK(n.size() == 1 && n[0] == "huehnerschreck", "nickname active");
+		CHECK(c.ActiveNicknames(80.0).empty(), "nickname fades after 60 days");
+		auto j = c.Judge(Npc(0x42, Hold::WR), {}, {}, 2.0);
+		std::printf("    Zeuge: %s, Anrede: \"%s\"\n", LevelName(j.level), c.AddressFor(j, Npc(0x42, Hold::WR), 2.0).c_str());
+	}
+
+	// ---------------------------------------------------------------- 6 civil war sides
+	{
+		std::printf("[6] Buergerkrieg\n");
+		Core c = base;
+		c.state.warSide["civilwar"] = "stormcloak";
+		auto id = c.CheckQuest("CWObj", AllDone(), 50.0);
+		auto& d = DeedById(c, id);
+		Listener imp = Npc(1, Hold::HA), sons = Npc(2, Hold::EM);
+		float vi = c.Valence(d, imp), vs = c.Valence(d, sons);
+		std::printf("    Einsamkeit: %.1f  Windhelm: %.1f\n", vi, vs);
+		CHECK(vi < 0 && vs > 0, "sides judge the end of the war differently");
+		CHECK(c.HoldStanding(Hold::EM, 70.0) > c.HoldStanding(Hold::HA, 70.0), "Windhelm likes you more than Solitude");
+	}
+
+	// ---------------------------------------------------------------- 7 Heartbound: experience beats hearsay
+	{
+		std::printf("[7] Persoenliche Erfahrung schlaegt Geruechte\n");
+		Core c = base;
+		KillInfo guard; guard.isGuard = true; guard.isNPC = true; guard.where = Hold::WR; guard.witnesses = { 0x700 };
+		for (int i = 0; i < 3; ++i) c.RecordKill(guard, 1.0 + i);
+		Listener l = Npc(0x700, Hold::WR);
+		auto stranger = c.Judge(l, {}, {}, 5.0);
+		PersonalRelation p; p.exists = true; p.aff = 80; p.trust = 70; p.hoursTogether = 60; p.stage = 4;
+		auto friend_ = c.Judge(l, p, {}, 5.0);
+		std::printf("    Fremde/r: %s (%.2f) | Partner/in: %s (%.2f, Bekanntschaft %.2f)\n", LevelName(stranger.level), stranger.score, LevelName(friend_.level), friend_.score, friend_.acquaintance);
+		CHECK(stranger.score < 0, "stranger who saw the murders dislikes you");
+		CHECK(friend_.score > 0.5f, "partner still loves you");
+		auto mStr = c.Relationship(stranger, l, {}), mFr = c.Relationship(friend_, l, {});
+		CHECK(std::fabs(mFr.charm) < std::fabs(mStr.charm) + 0.01f, "reputation weighs little once you know someone");
+		CHECK(mStr.firstAff < 0, "bad first impression");
+	}
+
+	// ---------------------------------------------------------------- 8 appearance & relationships
+	{
+		std::printf("[8] Heiligenschein und Hoerner\n");
+		Core c = base;
+		c.state.ethos = 490;
+		Appearance halo; halo.halo = true;
+		Listener good = Npc(5, Hold::WR, Role::Commoner, 0.8f);
+		good.pers = Pers::Devoted;
+		auto j = c.Judge(good, {}, halo, 1.0);
+		auto m = c.Relationship(j, good, halo);
+		std::printf("    Heiligenschein, gute Person: %s, Anziehung %+.1f\n", LevelName(j.level), m.attraction);
+		CHECK(m.attraction > 0, "a saint attracts the devoted");
+		c.state.ethos = -490;
+		Appearance horns; horns.horns = true; horns.glowingEyes = true;
+		auto j2 = c.Judge(good, {}, horns, 1.0);
+		auto m2 = c.Relationship(j2, good, horns);
+		Listener evil = Npc(6, Hold::WR, Role::Commoner, -0.8f); evil.pers = Pers::Bold;
+		auto j3 = c.Judge(evil, {}, horns, 1.0);
+		auto m3 = c.Relationship(j3, evil, horns);
+		std::printf("    Hoerner: gute Person %s (Anziehung %+.1f, Angst %.2f) | boese Person %s (Anziehung %+.1f)\n", LevelName(j2.level), m2.attraction, j2.fear, LevelName(j3.level), m3.attraction);
+		CHECK(m2.attraction < 0 && m3.attraction > m2.attraction, "horns repel the good, intrigue the wicked");
+	}
+
+	// ---------------------------------------------------------------- 9 behaviours
+	{
+		std::printf("[9] Verhalten\n");
+		Core c = base;
+		c.CheckQuest("MQ305", AllDone(), 1.0);
+		c.CheckQuest("MQ105", AllDone(), 1.0);
+		c.CheckQuest("C06", AllDone(), 1.0);
+		BehaviorContext ctx; ctx.now = 20.0;
+		int counts[(int)Behavior::Count]{};
+		for (std::uint32_t i = 0; i < 300; ++i) {
+			Listener l = Npc(0x2000 + i, Hold::WR);
+			l.boldness = (i % 10) / 10.0f;
+			auto j = c.Judge(l, {}, {}, 20.0);
+			counts[(int)c.ChooseBehavior(j, l, {}, ctx)]++;
+		}
+		std::printf("    Weisslauf, 300 Buerger:");
+		for (int b = 0; b < (int)Behavior::Count; ++b)
+			if (counts[b]) std::printf(" %s=%d", BehaviorName((Behavior)b), counts[b]);
+		std::printf("\n");
+		CHECK(counts[(int)Behavior::Admire] + counts[(int)Behavior::FanFollow] + counts[(int)Behavior::Bow] + counts[(int)Behavior::Kneel] + counts[(int)Behavior::Wave] > 30, "heroes get admired");
+		CHECK(counts[(int)Behavior::Admire] > 5, "applause is still the most common way (%d)", counts[(int)Behavior::Admire]);
+		CHECK(counts[(int)Behavior::None] > 60, "but most people just go on");
+		BehaviorContext busy = ctx; busy.npcInDialogue = true;
+		auto jj = c.Judge(Npc(0x3000, Hold::WR), {}, {}, 20.0);
+		CHECK(c.ChooseBehavior(jj, Npc(0x3000, Hold::WR), {}, busy) == Behavior::None, "never during dialogue");
+		BehaviorContext full = ctx; full.activeReactors = 4;
+		CHECK(c.ChooseBehavior(jj, Npc(0x3000, Hold::WR), {}, full) == Behavior::None, "limited number of reactors");
+		Listener kid = Npc(0x3001, Hold::WR); kid.isChild = true; kid.role = Role::Child;
+		auto bk = c.ChooseBehavior(c.Judge(kid, {}, {}, 20.0), kid, {}, ctx);
+		CHECK(bk == Behavior::ChildFollow || bk == Behavior::Curious || bk == Behavior::None, "children only harmless (%s)", BehaviorName(bk));
+		BehaviorContext out = ctx; out.playerOutcast = true;
+		CHECK(c.ChooseBehavior(jj, Npc(0x3002, Hold::WR, Role::Guard), {}, out) == Behavior::Hostile, "outcast: guards attack");
+		// roles: guards salute heroes, beggars beg from the rich, priests bless the good
+		int salutes = 0, begs = 0, blessings = 0, guardsReacting = 0;
+		BehaviorContext rich = ctx; rich.playerGold = 5000;
+		for (std::uint32_t i = 0; i < 300; ++i) {
+			Listener g = Npc(0x4000 + i, Hold::WR, Role::Guard);
+			auto bg = c.ChooseBehavior(c.Judge(g, {}, {}, 20.0), g, {}, ctx);
+			if (bg != Behavior::None) ++guardsReacting;
+			if (bg == Behavior::Salute) ++salutes;
+			Listener b = Npc(0x5000 + i, Hold::WR, Role::Beggar);
+			if (c.ChooseBehavior(c.Judge(b, {}, {}, 20.0), b, {}, rich) == Behavior::Beg) ++begs;
+			Listener p = Npc(0x6000 + i, Hold::WR, Role::Priest);
+			if (c.ChooseBehavior(c.Judge(p, {}, {}, 20.0), p, {}, ctx) == Behavior::Bless) ++blessings;
+		}
+		std::printf("    Wachen: %d reagieren, %d salutieren; Bettler %d; Priester segnen %d (Moral %.0f)\n", guardsReacting, salutes, begs, blessings, c.Moral());
+		CHECK(guardsReacting == 0 || salutes * 2 >= guardsReacting, "guards mostly salute a hero");
+		CHECK(begs > 0, "beggars approach a famous rich player");
+	}
+
+	// ---------------------------------------------------------------- 10 full playthrough: fame scale, titles
+	{
+		std::printf("[10] Alle Quests abgeschlossen\n");
+		Core c = base;
+		c.state.warSide["civilwar"] = "imperial";
+		double day = 1;
+		for (auto& q : c.data.quests) c.CheckQuest(q.edid, AllDone(), day += 1.5);
+		auto t = c.UnlockedTitles(day);
+		std::printf("    Ruhm %.0f, Moral %.0f, Deeds %zu, Titel %zu, Ansehen WR %.0f RE %.0f RI %.0f SO %.0f\n", c.state.fame, c.Moral(), c.state.deeds.size(), t.size(),
+			c.HoldStanding(Hold::WR, day), c.HoldStanding(Hold::RE, day), c.HoldStanding(Hold::RI, day), c.HoldStanding(Hold::SO, day));
+		CHECK(c.state.fame > 700 && c.state.fame <= 1000, "fame scale (%.0f)", c.state.fame);
+		CHECK(std::find(t.begin(), t.end(), "hochthane") != t.end(), "all thanes");
+		CHECK(std::find(t.begin(), t.end(), "drachenblut") != t.end(), "Dragonborn");
+		CHECK(c.SetActiveTitle("erzmagier", day), "set title");
+		int gold = 20000; std::string why;
+		CHECK(c.BuyTitle("baron", gold, why) && gold == 14000, "buy baron: %s", why.c_str());
+		CHECK(!c.BuyTitle("baron", gold, why), "not twice");
+
+		// ---------------------------------------------------------------- 11 save/load
+		std::printf("[11] Speichern/Laden\n");
+		c.Prune(day);
+		auto buf = c.Save();
+		Core d = base;
+		std::string e;
+		CHECK(d.Load(buf, e), "load: %s", e.c_str());
+		CHECK(d.Save() == buf, "round trip identical (%zu bytes)", buf.size());
+		CHECK(d.state.deeds.size() == c.state.deeds.size() && d.state.fame == c.state.fame && d.state.activeTitle == "erzmagier", "state equal");
+		auto bad = buf; bad.resize(bad.size() / 2);
+		Core x = base;
+		CHECK(!x.Load(bad, e), "truncated save rejected");
+		std::printf("    %zu Bytes fuer %zu Taten\n", buf.size(), c.state.deeds.size());
+	}
+
+	// ---------------------------------------------------------------- 12 hood
+	{
+		std::printf("[12] Kapuze\n");
+		Core c = base;
+		c.CheckQuest("MQ104", AllDone(), 1.0);
+		c.CheckQuest("C06", AllDone(), 1.0);
+		Listener l = Npc(0x4444, Hold::WR, Role::Innkeeper);
+		Appearance hood; hood.hooded = true;
+		auto open = c.Judge(l, {}, {}, 10.0), hid = c.Judge(l, {}, hood, 10.0);
+		std::printf("    ohne Kapuze %s (F %.1f) | mit Kapuze %s (F %.1f)\n", LevelName(open.level), open.familiarity, LevelName(hid.level), hid.familiarity);
+		CHECK(hid.familiarity < open.familiarity * 0.5f, "hooded: strangers do not recognize you");
+	}
+
+	// ---------------------------------------------------------------- 13 ETHOS theft, statistics, rewards
+	{
+		std::printf("[13] ETHOS Diebstahl, Statistik, Belohnung\n");
+		Core c = base;
+		// unseen theft of 4 items: -3 moral (ETHOS), counted as one theft and 4 items, no news
+		c.RecordTheft(4, 1.0, Hold::WR, {});
+		CHECK(std::fabs(c.state.ethos + 3.0f) < 0.01f, "theft -3, ethos=%.1f", c.state.ethos);
+		CHECK(c.Stat("thefts") == 1 && c.Stat("items_stolen") == 4 && c.Stat(EthosStat(1)) == 1, "theft counters");
+		CHECK(c.state.deeds.empty(), "unseen theft is no news");
+		// caught with cheap loot: bounty act adds news but no second -3
+		float before = c.state.ethos;
+		c.RecordAct("theft", 1.1, Hold::WR, { 0x1234 }, 30.0f);
+		CHECK(std::fabs(c.state.ethos - before) < 0.01f, "being caught with cheap loot adds no moral, delta=%.1f", c.state.ethos - before);
+		c.RecordAct("theft", 1.2, Hold::WR, { 0x1234 }, 1000.0f);
+		CHECK(c.state.ethos < before - 4.9f, "valuable loot weighs more");
+
+		// statistics like ETHOS: a draugr in DraugrFaction and DraugrRace counts once
+		KillInfo dr; dr.factions = { "DraugrFaction" }; dr.races = { "DraugrRace" }; dr.hostileAtDeath = true;
+		c.RecordKill(dr, 2.0);
+		CHECK(c.Stat(EthosStat(9)) == 1 && c.Stat(EthosStat(0)) == 1, "draugr counted once (%d)", c.Stat(EthosStat(9)));
+		KillInfo hen; hen.races = { "ChickenRace" };
+		c.RecordKill(hen, 2.0);
+		CHECK(c.Stat(EthosStat(26)) == 1 && c.Stat(EthosStat(25)) == 1, "chicken = animal");
+		KillInfo skel; skel.races = { "skeletonRace" };  // Skyrim writes this editor id with a small s (found in game 2026-12-18)
+		c.RecordKill(skel, 2.0);
+		CHECK(c.Stat(EthosStat(10)) == 1, "skeleton counted whatever the case of the race id");
+		KillInfo farmer; farmer.isNPC = true;
+		c.RecordKill(farmer, 2.0);
+		CHECK(c.Stat(EthosStat(8)) == 1, "peaceful NPC = civilian");
+		KillInfo bandit; bandit.isNPC = true; bandit.hostileAtDeath = true; bandit.factions = { "BanditFaction" };
+		c.RecordKill(bandit, 2.0);
+		CHECK(c.Stat(EthosStat(2)) == 1 && c.Stat(EthosStat(8)) == 1, "bandit is no civilian");
+		c.settings.statistics = false;
+		c.RecordKill(bandit, 2.0);
+		CHECK(c.Stat(EthosStat(2)) == 1, "statistics off: not counted");
+		c.ResetEthosStats();
+		CHECK(c.Stat(EthosStat(0)) == 0 && c.Stat("thefts") == 1, "reset clears only ETHOS statistics");
+
+		// rewards: ETHOS tiers
+		c.state.ethos = 250; c.settings.rewards = true;
+		CHECK(c.KillReward(0) == 2 && c.KillReward(1) == 100 && c.KillReward(2) == 200, "rewards %d/%d/%d", c.KillReward(0), c.KillReward(1), c.KillReward(2));
+		c.state.ethos = 20;
+		CHECK(c.KillReward(0) == 1 && c.KillReward(1) == 50, "minimum tier 1");
+		c.settings.rewards = false;
+		CHECK(c.KillReward(1) == 0, "rewards off");
+	}
+
+	{
+		std::printf("[14] Tamriel Renown: Auren, Titel; SR Improved: Graue Gugel\n");
+		Core c = base;
+		c.settings.gameEffects = true;
+		auto e = c.Effects(Hold::WR, 1.0);
+		CHECK(e.speechBonus == 0 && e.sneakBonus == 0 && e.shoutCooldownMult == 1.0f && e.barterBand == 3, "unknown: no aura");
+		c.state.fame = 260; c.state.axes.crime = 210; c.state.stats["dragons"] = 2;
+		e = c.Effects(Hold::WR, 1.0);
+		CHECK(e.speechBonus == 4 && e.sneakBonus == 12 && e.pickpocketBonus == 10, "fame 260 / infamy 210: speech %.0f sneak %.0f", e.speechBonus, e.sneakBonus);
+		CHECK(std::fabs(e.shoutCooldownMult - 0.92f) < 0.001f, "fame 200 + 2 dragons: shout x0.92 (%.2f)", e.shoutCooldownMult);
+		// title alternatives (any): Companions membership unlocks the Harbinger title without C06
+		auto has = [&](const char* id) { auto u = c.UnlockedTitles(1.0); return std::find(u.begin(), u.end(), id) != u.end(); };
+		CHECK(!has("herold"), "no harbinger yet");
+		c.state.stats["member:CompanionsFaction"] = 1;
+		CHECK(has("herold"), "companion member -> harbinger");
+		c.state.stats["dragons"] = 3;
+		CHECK(has("drachenjaeger"), "3 dragons -> dragonslayer");
+		// Gray Cowl: the deed belongs to the Gray Fox
+		const float fame = c.state.fame;
+		c.disguised = true;
+		KillInfo guard; guard.isNPC = true; guard.isGuard = true;
+		c.RecordKill(guard, 2.0);
+		CHECK(c.state.fame == fame && c.Stat("grayfox_deeds") == 1, "cowl: no fame for the player (%.1f)", c.state.fame);
+		bool secret = true;
+		for (auto& d : c.state.deeds) secret &= d.news.vis == Vis::Secret;
+		CHECK(secret, "cowl: the story is only a secret");
+		CHECK(c.state.ethos < 0, "cowl: the soul still pays (%.1f)", c.state.ethos);
+	}
+
+	{
+		std::printf("[15] Skyrim Reputation: Statistik-Anteile der Achsen (srstats.json), Graue Gugel, Thalmor\n");
+		auto near_ = [](float a, float b) { return std::fabs(a - b) < 0.01f; };
+		Core c = base;
+		CHECK(base.data.srStats.rules.size() >= 30, "srstats rules=%zu", base.data.srStats.rules.size());
+		CHECK(near_(c.StatAxes().fame, 0) && near_(c.TotalAxes().crime, 0), "no stats: no stat axes");
+		// fame: min(stat, Max) / Nom, recomputed from the current values
+		c.AddGameStat("Quests Completed", 1.0, 40);          // 40/20 = 2
+		c.SetGameStat("Locations Discovered", 120);          // 120/60 = 2
+		c.AddGameStat("People Killed", 1.0, 5000);           // cap 1000 -> 10
+		CHECK(near_(c.StatAxes().fame, 14), "fame terms 2+2+10 = %.2f", c.StatAxes().fame);
+		c.SetGameStat("Locations Discovered", 120);
+		CHECK(near_(c.StatAxes().fame, 14), "a repeated push does not add up (%.2f)", c.StatAxes().fame);
+		CHECK(near_(c.Fame(), 28), "Fame() = deeds + 2 x stat fame (%.1f)", c.Fame());
+		// crime: Murders/10 - Days Jailed/5, the total never drops below 0
+		c.SetGameStat("Murders", 30);
+		CHECK(c.SetGameStat("Days Jailed", 50) == 0, "first poll: no rise");
+		CHECK(near_(c.StatAxes().crime, -7) && near_(c.TotalAxes().crime, 0), "jail outweighs: crime %.2f / total %.2f", c.StatAxes().crime, c.TotalAxes().crime);
+		CHECK(c.SetGameStat("Days Jailed", 53) == 3, "three more days in jail");
+		c.state.axes.crime = 20;
+		CHECK(near_(c.TotalAxes().crime, 20 + 3 - 10.6f), "quest crime 20 + 3 - 10.6 = %.2f", c.TotalAxes().crime);
+		// skills: WarriorSkill = int((LA+HA+Block+Marksman/2+OneHanded/2+TwoHanded)/5) / 5, ArcaneMastery the same for magic
+		for (auto [k, v] : { std::pair{ "skill:LightArmor", 50 }, { "skill:HeavyArmor", 50 }, { "skill:Block", 50 }, { "skill:Marksman", 40 }, { "skill:OneHanded", 60 }, { "skill:TwoHanded", 50 }, { "skill:Illusion", 17 } })
+			c.state.stats[k] = v;
+		CHECK(near_(c.StatAxes().dependability, 10), "warrior skill 50 -> dependability 10 (%.2f)", c.StatAxes().dependability);
+		CHECK(near_(c.StatAxes().ambition, 0.6f), "arcane int(17/5)=3 -> 0.6 (%.2f)", c.StatAxes().ambition);
+		const Axes t = c.TotalAxes();
+		CHECK(near_(c.Moral(), std::clamp(c.state.ethos + t.MoralScore() * c.settings.axisToMoral, -500.0f, 500.0f)), "moral uses quest + stat axes");
+		// Gray Cowl (SRTStatTracker): what is gathered under the cowl is subtracted, Books Read is kept
+		c.SetGameStat("Bribes", 10);
+		c.disguised = true;
+		c.SetGameStat("Bribes", 10);
+		c.SetGameStat("Bribes", 30);
+		CHECK(c.GameStat("Bribes") == 10, "cowl on: bribes stay 10 (%d)", c.GameStat("Bribes"));
+		c.AddGameStat("People Killed", 2.0);
+		c.AddGameStat("Books Read", 2.0);
+		c.disguised = false;
+		c.SetGameStat("Bribes", 30);
+		c.SetGameStat("Bribes", 35);
+		CHECK(c.GameStat("Bribes") == 15, "cowl off: 35 - 20 hidden = %d", c.GameStat("Bribes"));
+		CHECK(c.GameStat("People Killed") == 5000 && c.GameStat("Books Read") == 1, "kills under the cowl not counted, books are");
+		// seeding from QueryStat: once per save
+		c.SeedGameStat("Undead Killed", 300);
+		c.SeedGameStat("Undead Killed", 999);
+		c.AddGameStat("Undead Killed", 3.0);
+		CHECK(c.GameStat("Undead Killed") == 301, "seeded once, then counted (%d)", c.GameStat("Undead Killed"));
+		// Thalmor: kills * 0.1 + quest enemy points > 5
+		Core th = base;
+		KillInfo k; k.isNPC = true; k.wasHostileBeforeCombat = true; k.hostileAtDeath = true; k.factions = { "ThalmorFaction" };
+		std::uint32_t id = 0;
+		for (int i = 0; i < 30; ++i) id = th.RecordKill(k, 1.0 + i * 0.01);
+		CHECK(th.Stat("thalmor_killed") == 30 && near_(th.ThalmorEnemyScore(), 3) && !th.ThalmorEnemy(), "30 kills = 3 (%.2f)", th.ThalmorEnemyScore());
+		CHECK(DeedById(th, id).key == "thalmor", "thalmor kill rule (%s)", DeedById(th, id).key.c_str());
+		th.CheckQuest("MQ201", AllDone(), 2.0);
+		CHECK(th.Stat("flag:ThalmorQuestEnemy") == 5 && th.ThalmorEnemy(), "MQ201 +5 -> enemy (%.1f)", th.ThalmorEnemyScore());
+		th.CheckQuest("FreeformMarkarthM", AllDone(), 2.0);
+		CHECK(th.Stat("flag:ThalmorQuestEnemy") == 4, "FreeformMarkarthM -1 (%d)", th.Stat("flag:ThalmorQuestEnemy"));
+		// new producers: jail act, pickpocket caught, donations count their title statistics
+		Core b = base;
+		b.RecordAct("temple_donation", 1.0, Hold::WR, {}, 250);
+		b.RecordAct("bard_song", 1.0, Hold::WR, {}, 100);
+		b.RecordAct("shout_in_town", 1.0, Hold::WR, { 7 });
+		CHECK(b.Stat("temple_donations_gold") == 250 && b.Stat("bard_songs_paid") == 1 && b.Stat("shouts_in_town") == 1, "title stats from acts");
+		CHECK(b.RecordAct("jail", 1.0, Hold::WR, {}, 3) != 0 && b.RecordAct("pickpocket_caught", 1.0, Hold::WR, { 7 }) != 0, "jail / pickpocket acts");
+	}
+
+	// ---------------------------------------------------------------- paid rumours and rumour attacks
+	{
+		std::printf("[rumours]\n");
+		CHECK(Core::RumourPrice(1) == 150 && Core::RumourPrice(2) == 400 && Core::RumourPrice(3) == 1000, "prices");
+		CHECK(Core::RumourChance(1, Role::Beggar, false) == 35 && Core::RumourChance(3, Role::Bard, true) == 95, "chances %d %d",
+			Core::RumourChance(1, Role::Beggar, false), Core::RumourChance(3, Role::Bard, true));
+		Core c = base;
+		Deed m; m.key = "civilian"; m.day = 1; m.moral = -20; m.news.origin = Hold::WR; m.news.brisanz = 60; m.news.reach = 2; m.news.topics = { "murder" };
+		const auto id = c.AddDeed(m);
+		CHECK(c.DarkRumours(Hold::WR, 1.0).empty(), "not known yet on the same day");
+		auto dark = c.DarkRumours(Hold::WR, 20.0);
+		CHECK(dark.size() == 1 && dark[0].deedId == id && dark[0].strength >= 0.4f, "murder known after 19 days (%zu, %.2f)", dark.size(), dark.empty() ? 0.f : dark[0].strength);
+		Deed slay; slay.key = "vampire_slain"; slay.day = 1; slay.moral = 5; slay.news.origin = Hold::WR; slay.news.brisanz = 60; slay.news.topics = { "vampire" };
+		c.AddDeed(slay);
+		CHECK(c.DarkRumours(Hold::WR, 20.0).size() == 1, "slaying a vampire is no dark story");
+		// attacks: a bold, decent commoner, some hours tried
+		Judgement j; j.level = Level::Neutral;
+		BehaviorContext bc; bc.darkRumour = 1.0f; bc.rumourAttackOk = true;
+		int mobs = 0, guards = 0, blocked = 0;
+		for (int h = 0; h < 400; ++h) {
+			bc.now = 20.0 + h / 24.0;
+			Listener l = Npc(0x5000 + h, Hold::WR); l.boldness = 0.9f; l.goodness = 0.5f;
+			mobs += c.ChooseBehavior(j, l, {}, bc) == Behavior::Mob;
+			Listener g = Npc(0x5000 + h, Hold::WR, Role::Guard); g.boldness = 0.9f; g.goodness = 0.5f;
+			guards += c.ChooseBehavior(j, g, {}, bc) == Behavior::Mob;
+			BehaviorContext no = bc; no.rumourAttackOk = false;
+			blocked += c.ChooseBehavior(j, l, {}, no) == Behavior::Mob;
+		}
+		CHECK(mobs >= 30 && mobs <= 100 && guards == 0 && blocked == 0, "about 15 %% attack (%d / 400), guards %d, after today's attack %d", mobs, guards, blocked);
+		// paid counter-rumour against the murder story
+		std::string why;
+		const float b0 = DeedById(c, id).news.brisanz;
+		CHECK(c.StartRumour("deed:" + std::to_string(id), 3, Role::Bard, Hold::WR, true, 20.0, why), "start: %s", why.c_str());
+		CHECK(!c.StartRumour("deed:" + std::to_string(id), 1, Role::Bard, Hold::WR, true, 20.0, why), "only one at a time");
+		CHECK(!c.StartRumour("deed:999999", 1, Role::Bard, Hold::WR, true, 20.0, why), "unknown deed");
+		CHECK(c.PendingRumours().size() == 1 && c.PendingRumours()[0].chance == 95 && c.Stat("rumours_gold") == 1000, "pending");
+		CHECK(c.SettleRumours(20.5).empty(), "not yet: a day");
+		auto msg = c.SettleRumours(21.0);
+		CHECK(msg.size() == 1 && c.PendingRumours().empty(), "settled after a day (%zu)", msg.size());
+		const float b1 = DeedById(c, id).news.brisanz;
+		const bool caught = c.Stat("rumours_caught") == 1, believed = c.Stat("rumours_believed") == 1;
+		CHECK(caught || believed || b1 == b0, "one outcome");
+		if (believed) CHECK(std::fabs(b1 - b0 * 0.3f) < 0.01f, "believed: the story weakens (%.1f -> %.1f)", b0, b1);
+		// many tries: the odds hold (tier 2, beggar: 60 % told, 15 % caught first)
+		int ok = 0, got = 0;
+		for (int i = 0; i < 300; ++i) {
+			Core t = base;
+			const double day = 30.0 + i * 1.37;
+			t.StartRumour("vampire", 2, Role::Beggar, Hold::RI, false, day, why);
+			t.SettleRumours(day + 1.0);
+			ok += t.Stat("susp_counter:vampire") == 30;
+			got += t.Stat("rumours_caught") == 1;
+		}
+		CHECK(ok > 120 && ok < 195 && got > 25 && got < 75, "vampire tier 2: believed %d / 300 (about 51 %%), caught %d (about 15 %%)", ok, got);
+		// praise: everybody approves
+		Core pr = base;
+		for (int i = 0; i < 40; ++i) {
+			pr.StartRumour("praise", 3, Role::Bard, Hold::WR, true, 1.0 + i * 2, why);
+			pr.SettleRumours(2.0 + i * 2);
+		}
+		CHECK(pr.Stat("rumours_believed") > 25 && pr.HoldStanding(Hold::WR, 90.0) > 5.0f, "paid praise lifts standing (%d told, %.1f)", pr.Stat("rumours_believed"), pr.HoldStanding(Hold::WR, 90.0));
+	}
+
+	std::printf("\n%d bestanden, %d fehlgeschlagen\n", g_pass, g_fail);
+	return g_fail ? 1 : 0;
+}

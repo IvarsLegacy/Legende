@@ -1,0 +1,915 @@
+{
+ "version": 1,
+ "_doc": "kind: earned (unlocked by condition), bought (title vendor / town crier; price in gold, needs minFame), nickname (given by the people after repeated deeds, can not be bought away, fades if behaviour stops). tone drives reactions: heroic | noble | holy | dark | fearsome | comic | shady | romantic. Only one title is active; NPCs who know you use it in greetings. Conditions: quest=EDID done; stat=counter>=n; moral/fame thresholds; hold=thane etc. voiceKey = key of the generated voice line set (data/voice_lines.json, generated later with ElevenLabs/Chatterbox).",
+ "titles": [
+  {
+   "id": "drachenblut",
+   "name": "Dragonborn",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "quest": "MQ105"
+   },
+   "nameDe": "Drachenblut"
+  },
+  {
+   "id": "drachentoeter",
+   "name": "Dragonslayer",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "dragons": 5
+    }
+   },
+   "nameDe": "Drachentöter"
+  },
+  {
+   "id": "weltenretter",
+   "name": "Bane of Alduin",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "quest": "MQ305",
+    "any": {
+     "stat": {
+      "dragons": 12
+     }
+    }
+   },
+   "nameDe": "Bezwinger Alduins"
+  },
+  {
+   "id": "herold",
+   "name": "Herald of the Companions",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "quest": "C06",
+    "any": {
+     "stat": {
+      "member:CompanionsFaction": 1
+     }
+    }
+   },
+   "nameDe": "Herold der Gefährten"
+  },
+  {
+   "id": "erzmagier",
+   "name": "Arch-Mage",
+   "kind": "earned",
+   "tone": "noble",
+   "when": {
+    "quest": "MG08",
+    "any": {
+     "stat": {
+      "member:CollegeofWinterholdFaction": 1
+     }
+    }
+   },
+   "nameDe": "Erzmagier"
+  },
+  {
+   "id": "gildenmeister",
+   "name": "Guild Master",
+   "kind": "earned",
+   "tone": "shady",
+   "when": {
+    "quest": "TGLeadership"
+   },
+   "knownOnlyTo": "thieves_guild",
+   "nameDe": "Gildenmeister"
+  },
+  {
+   "id": "zuhoerer",
+   "name": "the Listener",
+   "kind": "earned",
+   "tone": "dark",
+   "when": {
+    "quest": "DB11",
+    "any": {
+     "quest": [
+      "DB10"
+     ],
+     "stat": {
+      "member:DarkBrotherhoodFaction": 1
+     }
+    }
+   },
+   "knownOnlyTo": "dark_brotherhood",
+   "nameDe": "Der Zuhörer"
+  },
+  {
+   "id": "kaisermoerder",
+   "name": "Emperor-Slayer",
+   "kind": "earned",
+   "tone": "fearsome",
+   "when": {
+    "quest": "DB11",
+    "visibleNews": true
+   },
+   "nameDe": "Kaisermörder"
+  },
+  {
+   "id": "bruderschaftsfeind",
+   "name": "Terror of the Brotherhood",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "quest": "DBDestroy"
+   },
+   "nameDe": "Schrecken der Bruderschaft"
+  },
+  {
+   "id": "sonnenretter",
+   "name": "Keeper of the Sun",
+   "kind": "earned",
+   "tone": "holy",
+   "when": {
+    "quest": "DLC1VQ08",
+    "side": "dawnguard"
+   },
+   "nameDe": "Hüter der Sonne"
+  },
+  {
+   "id": "vampirfuerst",
+   "name": "Lord of the Night",
+   "kind": "earned",
+   "tone": "dark",
+   "when": {
+    "quest": "DLC1VQ08",
+    "side": "vampire"
+   },
+   "nameDe": "Herr der Nacht"
+  },
+  {
+   "id": "miraaks_ende",
+   "name": "Bane of Miraak",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "quest": "DLC2MQ06"
+   },
+   "holds": [
+    "SO"
+   ],
+   "nameDe": "Bezwinger Miraaks"
+  },
+  {
+   "id": "befreier",
+   "name": "Liberator of Skyrim",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "quest": "CWObj",
+    "side": "stormcloak"
+   },
+   "nameDe": "Befreier Himmelsrands"
+  },
+  {
+   "id": "legionshauptmann",
+   "name": "Hero of the Legion",
+   "kind": "earned",
+   "tone": "noble",
+   "when": {
+    "quest": "CWObj",
+    "side": "imperial"
+   },
+   "nameDe": "Held der Legion"
+  },
+  {
+   "id": "barde",
+   "name": "Friend of the Bards",
+   "kind": "earned",
+   "tone": "noble",
+   "when": {
+    "quest": "MS05"
+   },
+   "nameDe": "Freund der Barden"
+  },
+  {
+   "id": "thane",
+   "name": "Thane",
+   "kind": "earned",
+   "tone": "noble",
+   "when": {
+    "thaneOfHold": true
+   },
+   "perHold": true,
+   "nameDe": "Thane"
+  },
+  {
+   "id": "hochthane",
+   "name": "Thane of All Holds",
+   "kind": "earned",
+   "tone": "noble",
+   "when": {
+    "thaneCount": 9
+   },
+   "nameDe": "Thane aller Fürstentümer"
+  },
+  {
+   "id": "heiliger",
+   "name": "the Saint",
+   "kind": "earned",
+   "tone": "holy",
+   "when": {
+    "moral": 480
+   },
+   "nameDe": "Der Heilige"
+  },
+  {
+   "id": "gesegneter",
+   "name": "Blessed of the Nine",
+   "kind": "earned",
+   "tone": "holy",
+   "when": {
+    "moral": 350,
+    "stat": {
+     "temple_donations_gold": 5000
+    }
+   },
+   "nameDe": "Gesegneter der Neun"
+  },
+  {
+   "id": "schlaechter",
+   "name": "the Butcher",
+   "kind": "earned",
+   "tone": "fearsome",
+   "when": {
+    "moral": -480
+   },
+   "nameDe": "Der Schlächter"
+  },
+  {
+   "id": "daedrafuerst",
+   "name": "Servant of the Daedra",
+   "kind": "earned",
+   "tone": "dark",
+   "when": {
+    "stat": {
+     "daedric_quests": 8
+    }
+   },
+   "nameDe": "Diener der Daedra"
+  },
+  {
+   "id": "befreier_cidhna",
+   "name": "Escapee of Cidhna",
+   "kind": "earned",
+   "tone": "fearsome",
+   "when": {
+    "quest": "MS02"
+   },
+   "holds": [
+    "RE"
+   ],
+   "nameDe": "Der aus Cidhna entkam"
+  },
+  {
+   "id": "moerderfaenger",
+   "name": "Butcher-Hunter of Windhelm",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "quest": "MS11"
+   },
+   "holds": [
+    "EM"
+   ],
+   "nameDe": "Schlächterjäger von Windhelm"
+  },
+  {
+   "id": "ehemann",
+   "name": "Spouse",
+   "kind": "earned",
+   "tone": "romantic",
+   "when": {
+    "married": true
+   },
+   "spouseName": "Spouse of <Partner>",
+   "nameDe": "Gatte"
+  },
+  {
+   "id": "held",
+   "name": "the Hero",
+   "kind": "bought",
+   "tone": "heroic",
+   "price": 500,
+   "minFame": 150,
+   "nameDe": "Held"
+  },
+  {
+   "id": "der_grosse",
+   "name": "the Great",
+   "kind": "bought",
+   "tone": "noble",
+   "price": 1500,
+   "minFame": 300,
+   "suffix": true,
+   "nameDe": "der Große"
+  },
+  {
+   "id": "der_maechtige",
+   "name": "the Mighty",
+   "kind": "bought",
+   "tone": "fearsome",
+   "price": 1500,
+   "minFame": 300,
+   "suffix": true,
+   "nameDe": "der Mächtige"
+  },
+  {
+   "id": "ritter",
+   "name": "Knight",
+   "kind": "bought",
+   "tone": "noble",
+   "price": 2500,
+   "minFame": 400,
+   "minMoral": 100,
+   "nameDe": "Ritter"
+  },
+  {
+   "id": "baron",
+   "name": "Baron",
+   "kind": "bought",
+   "tone": "noble",
+   "price": 6000,
+   "minFame": 500,
+   "needsHouse": true,
+   "nameDe": "Baron"
+  },
+  {
+   "id": "lord",
+   "name": "Lord / Lady",
+   "kind": "bought",
+   "tone": "noble",
+   "price": 12000,
+   "minFame": 650,
+   "needsHouse": true,
+   "nameDe": "Lord / Lady"
+  },
+  {
+   "id": "schatten",
+   "name": "the Shadow",
+   "kind": "bought",
+   "tone": "shady",
+   "price": 1000,
+   "minFame": 200,
+   "suffix": true,
+   "vendor": "riften_ratway",
+   "nameDe": "der Schatten"
+  },
+  {
+   "id": "schoenling",
+   "name": "the Fair",
+   "kind": "bought",
+   "tone": "romantic",
+   "price": 800,
+   "minFame": 100,
+   "suffix": true,
+   "nameDe": "der Schöne"
+  },
+  {
+   "id": "kuerbiskopf",
+   "name": "Pumpkinhead",
+   "kind": "bought",
+   "tone": "comic",
+   "price": 10,
+   "minFame": 0,
+   "note": "joke title for 10 gold; people laugh",
+   "nameDe": "Kürbiskopf"
+  },
+  {
+   "id": "pilz",
+   "name": "the Mushroom",
+   "kind": "bought",
+   "tone": "comic",
+   "price": 5,
+   "minFame": 0,
+   "suffix": true,
+   "nameDe": "der Pilz"
+  },
+  {
+   "id": "sturmbringer",
+   "name": "Stormbringer",
+   "kind": "bought",
+   "tone": "heroic",
+   "price": 3000,
+   "minFame": 500,
+   "needsShout": true,
+   "nameDe": "Sturmbringer"
+  },
+  {
+   "id": "nachtwandler",
+   "name": "Nightwalker",
+   "kind": "bought",
+   "tone": "dark",
+   "price": 2000,
+   "minFame": 300,
+   "maxMoral": -100,
+   "nameDe": "Nachtwandler"
+  },
+  {
+   "id": "huehnerschreck",
+   "name": "Chicken Terror",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "stat": {
+     "chickens": 3
+    }
+   },
+   "fadeDays": 60,
+   "nameDe": "Hühnerschreck"
+  },
+  {
+   "id": "kneipenkoenig",
+   "name": "King of the Taverns",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "stat": {
+     "drinks": 60
+    }
+   },
+   "fadeDays": 45,
+   "nameDe": "Kneipenkönig"
+  },
+  {
+   "id": "langfinger",
+   "name": "Light-Fingers",
+   "kind": "nickname",
+   "tone": "shady",
+   "when": {
+    "stat": {
+     "thefts_witnessed": 5
+    }
+   },
+   "fadeDays": 90,
+   "nameDe": "Langfinger"
+  },
+  {
+   "id": "herzensbrecher",
+   "name": "Heartbreaker",
+   "kind": "nickname",
+   "tone": "romantic",
+   "when": {
+    "heartbound": {
+     "heartbreaks_caused": 3
+    }
+   },
+   "fadeDays": 120,
+   "nameDe": "Herzensbrecher"
+  },
+  {
+   "id": "frauenheld",
+   "name": "Skirt-Chaser / Man-Eater",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "heartbound": {
+     "open_flirts_seen": 15
+    }
+   },
+   "fadeDays": 60,
+   "nameDe": "Schürzenjäger / Männerfresserin"
+  },
+  {
+   "id": "treue_seele",
+   "name": "Faithful Soul",
+   "kind": "nickname",
+   "tone": "romantic",
+   "when": {
+    "heartbound": {
+     "married_days_faithful": 100
+    }
+   },
+   "nameDe": "Treue Seele"
+  },
+  {
+   "id": "wohltaeter",
+   "name": "Benefactor",
+   "kind": "nickname",
+   "tone": "holy",
+   "when": {
+    "stat": {
+     "beggar_gifts": 25
+    }
+   },
+   "fadeDays": 120,
+   "nameDe": "Wohltäter"
+  },
+  {
+   "id": "schlaechter_tiere",
+   "name": "Beast-Tormentor",
+   "kind": "nickname",
+   "tone": "dark",
+   "when": {
+    "stat": {
+     "livestock_killed": 6
+    }
+   },
+   "fadeDays": 90,
+   "nameDe": "Tierquäler"
+  },
+  {
+   "id": "stinker",
+   "name": "the Stinking",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "dirt_days": 10
+   },
+   "fadeDays": 7,
+   "note": "Heartbound dirt tiers",
+   "nameDe": "der Stinkende"
+  },
+  {
+   "id": "schreier",
+   "name": "the Loudmouth",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "stat": {
+     "shouts_in_town": 10
+    }
+   },
+   "fadeDays": 30,
+   "nameDe": "der Schreihals"
+  },
+  {
+   "id": "nackter",
+   "name": "the Naked",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "stat": {
+     "naked_in_town_hours": 3
+    }
+   },
+   "fadeDays": 30,
+   "nameDe": "der Nackte"
+  },
+  {
+   "id": "wachenschreck",
+   "name": "Bane of Guards",
+   "kind": "nickname",
+   "tone": "fearsome",
+   "when": {
+    "stat": {
+     "guards_killed": 5
+    }
+   },
+   "fadeDays": 180,
+   "nameDe": "Wachenschreck"
+  },
+  {
+   "id": "trunkenbold",
+   "name": "Sot",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "stat": {
+     "drunk_in_public": 8
+    }
+   },
+   "fadeDays": 30,
+   "nameDe": "Saufnase"
+  },
+  {
+   "id": "goldjunge",
+   "name": "Golden Throat",
+   "kind": "nickname",
+   "tone": "noble",
+   "when": {
+    "stat": {
+     "bard_songs_paid": 3
+    }
+   },
+   "fadeDays": 120,
+   "nameDe": "Goldkehlchen"
+  },
+  {
+   "id": "drachenjaeger",
+   "name": "Dragon Hunter",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "dragons": 3
+    },
+    "any": {
+     "quest": [
+      "MQ104"
+     ]
+    }
+   },
+   "note": "Tamriel Renown: Dragonslayer",
+   "nameDe": "Drachenjaeger"
+  },
+  {
+   "id": "bann_der_toten",
+   "name": "Bane of the Dead",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "undead_killed": 25
+    }
+   },
+   "note": "Tamriel Renown: Bane of the Undead",
+   "nameDe": "Bann der Toten"
+  },
+  {
+   "id": "geissel_des_reach",
+   "name": "Scourge of the Reach",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "ethos:ForswornKilled": 20
+    }
+   },
+   "note": "Tamriel Renown: Scourge of the Reach",
+   "nameDe": "Geissel des Reach"
+  },
+  {
+   "id": "vorbild_dreier_holds",
+   "name": "Paragon of Three Holds",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "holds_honored": 3
+    }
+   },
+   "note": "Tamriel Renown: Paragon of Three Holds (Ansehen >= 40 in 3 Holds)",
+   "nameDe": "Vorbild dreier Holds"
+  },
+  {
+   "id": "retter_solstheims",
+   "name": "Savior of Solstheim",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "standing:SO": 30
+    }
+   },
+   "note": "Tamriel Renown: Savior of Solstheim",
+   "nameDe": "Retter Solstheims"
+  },
+  {
+   "id": "nachtigall",
+   "name": "Nightingale",
+   "kind": "earned",
+   "tone": "sinister",
+   "when": {
+    "any": {
+     "quest": [
+      "TG09"
+     ],
+     "stat": {
+      "member:ThievesGuildFaction": 1
+     }
+    }
+   },
+   "note": "Tamriel Renown: Nightingale of Shadows",
+   "nameDe": "Nachtigall"
+  },
+  {
+   "id": "saeule_der_legion",
+   "name": "Pillar of the Legion",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "member:CWImperialFaction": 1
+    }
+   },
+   "note": "Tamriel Renown: Pillar of the Legion",
+   "nameDe": "Saeule der Legion"
+  },
+  {
+   "id": "held_himmelsrands",
+   "name": "Hero of Skyrim",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "member:CWSonsFaction": 1
+    }
+   },
+   "note": "Tamriel Renown: Champion of Skyrim",
+   "nameDe": "Held Himmelsrands"
+  },
+  {
+   "id": "daedrischer_herold",
+   "name": "Daedric Herald",
+   "kind": "earned",
+   "tone": "sinister",
+   "when": {
+    "stat": {
+     "daedric_quests": 3
+    }
+   },
+   "note": "Tamriel Renown: Daedric Harbinger (3 Pakte)",
+   "nameDe": "Daedrischer Herold"
+  },
+  {
+   "id": "grundherr",
+   "name": "Landlord",
+   "kind": "earned",
+   "tone": "noble",
+   "when": {
+    "stat": {
+     "estates_owned": 5
+    }
+   },
+   "note": "Legende-Besitz: 5 Anwesen",
+   "nameDe": "Grundherr"
+  },
+  {
+   "id": "gutsherr",
+   "name": "Lord of the Manor",
+   "kind": "earned",
+   "tone": "noble",
+   "when": {
+    "stat": {
+     "estates_farm": 3
+    }
+   },
+   "note": "3 Hoefe",
+   "nameDe": "Gutsherr"
+  },
+  {
+   "id": "minenbaron",
+   "name": "Mine Baron",
+   "kind": "earned",
+   "tone": "noble",
+   "when": {
+    "stat": {
+     "estates_mine": 3
+    }
+   },
+   "note": "3 Minen",
+   "nameDe": "Minenbaron"
+  },
+  {
+   "id": "wirt",
+   "name": "Innkeeper of Skyrim",
+   "kind": "earned",
+   "tone": "jovial",
+   "when": {
+    "stat": {
+     "estates_inn": 3
+    }
+   },
+   "note": "3 Gasthaeuser",
+   "nameDe": "Wirt von Himmelsrand"
+  },
+  {
+   "id": "halb_himmelsrand",
+   "name": "Owner of Half of Skyrim",
+   "kind": "nickname",
+   "tone": "mocking",
+   "when": {
+    "stat": {
+     "estates_owned": 25
+    }
+   },
+   "note": "Spitzname ab 25 Anwesen",
+   "nameDe": "Dem halb Himmelsrand gehoert"
+  },
+  {
+   "id": "spendierhosen",
+   "name": "Big Spender",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "stat": {
+     "drinks_given": 15
+    }
+   },
+   "fadeDays": 60,
+   "nameDe": "Spendierhose"
+  },
+  {
+   "id": "lord_von_utgard",
+   "name": "Lord / Lady of Utgard",
+   "kind": "earned",
+   "tone": "noble",
+   "when": {
+    "stat": {
+     "modlink:utgard_0196C3": 1
+    }
+   },
+   "note": "LC_BecomeLordOfUtgard: Haus gekauft (modlinks.json)",
+   "nameDe": "Lord / Lady von Utgard"
+  },
+  {
+   "id": "lich",
+   "name": "the Lich",
+   "kind": "earned",
+   "tone": "fearsome",
+   "when": {
+    "quest": "NecroLichRitualQuest"
+   },
+   "note": "Undeath: Lich-Ritual vollendet",
+   "nameDe": "Der Lich"
+  },
+  {
+   "id": "freudenhauswirt",
+   "name": "Master / Mistress of the Pleasure Houses",
+   "kind": "earned",
+   "tone": "dark",
+   "when": {
+    "stat": {
+     "st_houses": 3
+    }
+   },
+   "note": "Sanguine's Trade: drei Häuser (modlinks.json)",
+   "nameDe": "Herr / Herrin der Freudenhäuser"
+  },
+  {
+   "id": "verfuehrer",
+   "name": "Seducer / Seductress",
+   "kind": "nickname",
+   "tone": "romantic",
+   "when": {
+    "stat": {
+     "intim_partners": 10
+    }
+   },
+   "note": "OStim/SexLab, optional (Intimacy.cpp)",
+   "nameDe": "Verführer / Verführerin"
+  },
+  {
+   "id": "freund_aller_voelker",
+   "name": "Friend of All Races",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "stat": {
+     "intim_races": 6
+    }
+   },
+   "note": "OStim/SexLab, optional (Intimacy.cpp): Partner aus sechs Völkern",
+   "nameDe": "Freund / Freundin aller Völker"
+  },
+  {
+   "id": "herz_ohne_grenzen",
+   "name": "Heart Without Borders",
+   "kind": "nickname",
+   "tone": "romantic",
+   "when": {
+    "stat": {
+     "intim_male": 3,
+     "intim_female": 3
+    }
+   },
+   "note": "OStim/SexLab, optional (Intimacy.cpp): je drei Männer und Frauen",
+   "nameDe": "Herz ohne Grenzen"
+  },
+  {
+   "id": "stadtgespraech",
+   "name": "Talk of the Town",
+   "kind": "nickname",
+   "tone": "comic",
+   "when": {
+    "stat": {
+     "intim_public": 3
+    }
+   },
+   "note": "OStim/SexLab, optional (Intimacy.cpp): dreimal dabei gesehen worden",
+   "nameDe": "Stadtgespräch"
+  },
+  {
+   "id": "ehebrecher",
+   "name": "Adulterer / Adulteress",
+   "kind": "nickname",
+   "tone": "shady",
+   "when": {
+    "stat": {
+     "affairs_known": 3
+    }
+   },
+   "note": "OStim/SexLab, optional (Intimacy.cpp): drei bekannt gewordene Affären mit Verheirateten",
+   "nameDe": "Ehebrecher / Ehebrecherin"
+  },
+  {
+   "id": "der_treue",
+   "name": "the Faithful",
+   "kind": "nickname",
+   "tone": "noble",
+   "when": {
+    "stat": {
+     "faithful_spouse": 1
+    }
+   },
+   "note": "OStim/SexLab, optional (Intimacy.cpp): verheiratet, zehnmal mit dem eigenen Ehepartner, nie fremdgegangen",
+   "nameDe": "Der / Die Treue"
+  }
+ ]
+}

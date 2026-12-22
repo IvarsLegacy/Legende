@@ -1,0 +1,1741 @@
+{
+  "version": 1,
+  "_doc": "Courier letters taken over from Skyrim Reputation (books LegendeWelt.esp 0x900.., built by esp\\WeltBuilder from vendor\\SkyrimReputation). LegendeCore.dll (native\\src\\Letters.cpp) sends a letter once via the vanilla courier when every 'when' condition holds and delayDays (SR's NoteDelayHours / 24) passed. SR sends them from courier quests started by the story manager on location change (SR_Location_CourierNotesNode -> SR_LocationCourier_* node condition -> quest event conditions -> SR_NOTE_SCR_* script: first check, wait NoteDelayHours, second check, SetStage -> SR_Factions_Courier_* fragment -> WICourierScript.AddItemToContainer). 'when' and 'whenExtra' are both required (whenExtra: further stages / notStages as lists of [edid, n], 'sex' male|female, 'skill' {actor value: base >= n}); 'notRunning' plugin|id: that quest must not run. Fame mapping SR -> Legende (0..1000): reputation >= 1 -> 30, >= 2 -> 100, fame level 3 -> 200; Hated/Feared -> fame 200 + moral -150; Disliked -> fame 100 + moral -50. Not mapped for any letter: SR also requires the sender alive and not your follower, the sender faction's main questline not running, and its MCM switches. SR's book scripts become 'onReceive' / 'onRead' effects (Letters.cpp, LGD_Main.LetterEffect): gold rewards, Reach bounty clear / +1000, the hagravens' curse, start of the Companions suspension (LegendeStimmen5.esp copy of SR_Companions_Reparations), TGBan, MGRejoinQuest, Madanach's letter for the Forsworn allegiance. Only SR's book-read counter is dropped.",
+  "letters": [
+    {
+      "id": "brynjolf_companions_m",
+      "book": "900",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "C01",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG01",
+            200
+          ],
+          [
+            "C00",
+            100
+          ]
+        ],
+        "sex": "male"
+      },
+      "srSource": "SR_Factions_CourierNotes_C01_Brynjolf / SR_NOTE_SCR_CO_Brynjolf (stage 10)",
+      "approx": "male / female letter (lad / lass): needs a 'sex' key in Letters.cpp, without it both Brynjolf letters go out"
+    },
+    {
+      "id": "brynjolf_companions_f",
+      "book": "901",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "C01",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG01",
+            200
+          ],
+          [
+            "C00",
+            100
+          ]
+        ],
+        "sex": "female"
+      },
+      "srSource": "SR_Factions_CourierNotes_C01_Brynjolf / SR_NOTE_SCR_CO_Brynjolf (stage 11)",
+      "approx": "male / female letter (lad / lass): needs a 'sex' key in Letters.cpp, without it both Brynjolf letters go out"
+    },
+    {
+      "id": "silverhand_krev",
+      "book": "902",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0,
+      "when": {
+        "stage": [
+          "C03",
+          5
+        ],
+        "notStage": [
+          "C03",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C00",
+            100
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_C03_SilverHand / SR_NOTE_SCR_CO_SHand",
+      "approx": "SR: C03 running (stage 5 done, quest not finished)"
+    },
+    {
+      "id": "vex_companions",
+      "book": "903",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.58,
+      "when": {
+        "stage": [
+          "C05",
+          200
+        ],
+        "notStage": [
+          "TGLeadership",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG01",
+            200
+          ],
+          [
+            "C00",
+            100
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_C05_Vex / SR_NOTE_SCR_CO_Vex",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "Skyrim.esm|0B03A2"
+        }
+      ]
+    },
+    {
+      "id": "brynjolf_harbinger",
+      "book": "904",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.67,
+      "when": {
+        "stage": [
+          "C06",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG03",
+            200
+          ],
+          [
+            "C00",
+            100
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_C06_Brynjolf / SR_NOTE_SCR_CO_Har_Brynjolf"
+    },
+    {
+      "id": "nazir_harbinger",
+      "book": "905",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "C06",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "DB03",
+            200
+          ],
+          [
+            "C00",
+            100
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_C06_Nazir / SR_NOTE_SCR_CO_Har_Nazir"
+    },
+    {
+      "id": "njada_block",
+      "book": "906",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "C01",
+          200
+        ],
+        "fame": 100
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C00",
+            100
+          ]
+        ],
+        "skill": {
+          "Block": 100
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Skilll_Block / SR_NOTE_SCR_SKILL_NJA",
+      "approx": "SR: base Block >= 100 and SR reputation >= 2; Letters.cpp tests the skill (whenExtra), fame 100 = SR reputation >= 2"
+    },
+    {
+      "id": "eorlund_smithing",
+      "book": "907",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "C01",
+          200
+        ],
+        "fame": 100
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C00",
+            100
+          ]
+        ],
+        "skill": {
+          "Smithing": 100
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Skilll_Smithing / SR_NOTE_SCR_SKILL_EOR",
+      "approx": "SR: base Smithing >= 100 and SR reputation >= 2; Letters.cpp tests the skill (whenExtra), fame 100 = SR reputation >= 2"
+    },
+    {
+      "id": "vilkas_twohanded",
+      "book": "908",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "C01",
+          200
+        ],
+        "fame": 100
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C00",
+            100
+          ]
+        ],
+        "skill": {
+          "TwoHanded": 100
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Skilll_TwoHanded / SR_NOTE_SCR_SKILL_VIL",
+      "approx": "SR: base Two-handed >= 100 and SR reputation >= 2; Letters.cpp tests the skill (whenExtra), fame 100 = SR reputation >= 2"
+    },
+    {
+      "id": "tolfdir_thieves",
+      "book": "909",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "TG02",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG00",
+            200
+          ],
+          [
+            "MG01",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_TG02_Tolfdir / SR_NOTE_SCR_TG_Tolfdir"
+    },
+    {
+      "id": "vilkas_thieves",
+      "book": "90A",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.75,
+      "when": {
+        "stage": [
+          "TG02",
+          200
+        ],
+        "notStage": [
+          "C06",
+          200
+        ],
+        "notRunning": "LegendeStimmen5.esp|LGDG_Companions_Reparations"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C01",
+            200
+          ],
+          [
+            "TG00",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_TG02_Vilkas / SR_NOTE_SCR_TG_Vilkas",
+      "approx": "SR: not while SR_Companions_Reparations runs",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "ifAlive": "Skyrim.esm|01A697"
+        }
+      ],
+      "onRead": [
+        {
+          "kind": "stage",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "id": "skjor_thieves",
+      "book": "90B",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.67,
+      "when": {
+        "stage": [
+          "TG05",
+          200
+        ],
+        "notStage": [
+          "C03",
+          200
+        ],
+        "notRunning": "LegendeStimmen5.esp|LGDG_Companions_Reparations"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C01",
+            200
+          ],
+          [
+            "TG00",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_TG05_Skjor / SR_NOTE_SCR_TG_Skjor",
+      "approx": "SR: not while SR_Companions_Reparations runs",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "ifAlive": "Skyrim.esm|01A697"
+        }
+      ],
+      "onRead": [
+        {
+          "kind": "stage",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "id": "vex_bandits",
+      "book": "90C",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "TG02",
+          200
+        ],
+        "notStage": [
+          "TGLeadership",
+          200
+        ],
+        "fame": 100,
+        "stat": {
+          "ethos:BanditsKilled": 150
+        }
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG07",
+            200
+          ],
+          [
+            "TG00",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_Kills_Bandits_Vex / SR_NOTE_SCR_Kills_Bandits_Vex",
+      "approx": "SR: 150 bandit kills (SR counter) and SR reputation >= 2",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "Skyrim.esm|0B03A2"
+        }
+      ]
+    },
+    {
+      "id": "vex_lockpicking",
+      "book": "90D",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "TG02",
+          200
+        ],
+        "fame": 100
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG01",
+            200
+          ],
+          [
+            "TG00",
+            200
+          ]
+        ],
+        "skill": {
+          "Lockpicking": 100
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Skill_Lockpicking / SR_NOTE_SCR_SKILL_Vex",
+      "approx": "SR: base Lockpicking >= 100 and SR reputation >= 2; Letters.cpp tests the skill (whenExtra), fame 100 = SR reputation >= 2"
+    },
+    {
+      "id": "vipir_pickpocket",
+      "book": "90E",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "TG02",
+          200
+        ],
+        "fame": 100
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG01",
+            200
+          ],
+          [
+            "TG00",
+            200
+          ]
+        ],
+        "skill": {
+          "Pickpocket": 100
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Skill_Pickpocket / SR_NOTE_SCR_SKILL_Vipir",
+      "approx": "SR: base Pickpocket >= 100 and SR reputation >= 2; Letters.cpp tests the skill (whenExtra), fame 100 = SR reputation >= 2"
+    },
+    {
+      "id": "delvin_sneak",
+      "book": "90F",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "TG02",
+          200
+        ],
+        "fame": 100
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG01",
+            200
+          ],
+          [
+            "TG00",
+            200
+          ]
+        ],
+        "skill": {
+          "Sneak": 100
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Skill_Sneak / SR_NOTE_SCR_SKILL_Delvin",
+      "approx": "SR: base Sneak >= 100 and SR reputation >= 2; Letters.cpp tests the skill (whenExtra), fame 100 = SR reputation >= 2"
+    },
+    {
+      "id": "aela_brotherhood",
+      "book": "910",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "DB09",
+          255
+        ],
+        "notRunning": "LegendeStimmen5.esp|LGDG_Companions_Reparations"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C01",
+            200
+          ],
+          [
+            "DB01",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DB09_Aela / SR_NOTE_SCR_DB_Aela",
+      "approx": "SR: not while SR_Companions_Reparations runs",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "ifAlive": "Skyrim.esm|01A697"
+        }
+      ],
+      "onRead": [
+        {
+          "kind": "stage",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "id": "tolfdir_brotherhood",
+      "book": "911",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.33,
+      "when": {
+        "stage": [
+          "DB09",
+          255
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "DB01",
+            200
+          ],
+          [
+            "MG01",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DB09_Tolfdir / SR_NOTE_SCR_DB_Tolfdir",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "Skyrim.esm|0C9A0E",
+          "ifStage": [
+            "Skyrim.esm|01F258",
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vex_brotherhood",
+      "book": "912",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.67,
+      "when": {
+        "stage": [
+          "DB09",
+          255
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG07",
+            200
+          ],
+          [
+            "DB01",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DB09_Vex / SR_NOTE_SCR_DB_Vex"
+    },
+    {
+      "id": "nazir_bandits",
+      "book": "913",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "DB02",
+          200
+        ],
+        "fame": 100,
+        "stat": {
+          "ethos:BanditsKilled": 200
+        }
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "DB01",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_Kills_Bandits_Nazir / SR_NOTE_SCR_Kills_Bandits_Nazir",
+      "approx": "SR: 200 bandit kills (SR counter) and SR reputation >= 2"
+    },
+    {
+      "id": "delvin_college",
+      "book": "914",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.67,
+      "when": {
+        "stage": [
+          "TG01",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MG01",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MG01_Delvin / SR_NOTE_SCR_MG_Delvin"
+    },
+    {
+      "id": "festus_college",
+      "book": "915",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "DB02",
+          200
+        ],
+        "notStage": [
+          "DB09",
+          70
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MG01",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MG01_Festus / SR_NOTE_SCR_MG_Festus"
+    },
+    {
+      "id": "skjor_college",
+      "book": "916",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.5,
+      "when": {
+        "stage": [
+          "MG02",
+          200
+        ],
+        "notStage": [
+          "C03",
+          200
+        ],
+        "notRunning": "LegendeStimmen5.esp|LGDG_Companions_Reparations"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C01",
+            200
+          ],
+          [
+            "MG01",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MG02_Sjor / SR_NOTE_SCR_MG_Skjor",
+      "approx": "SR: not while SR_Companions_Reparations runs"
+    },
+    {
+      "id": "urag_midden",
+      "book": "917",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "dunMidden01QST",
+          80
+        ],
+        "notStage": [
+          "MG08",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MG01",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunMidden_Urag / SR_NOTE_SCR_MG_Midden (dunMidden01QST 80)"
+    },
+    {
+      "id": "urag_midden_b",
+      "book": "917",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "dunMidden01QST",
+          100
+        ],
+        "notStage": [
+          "dunMidden01QST",
+          80
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MG01",
+            200
+          ]
+        ],
+        "notStage": [
+          [
+            "MG08",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunMidden_Urag / SR_NOTE_SCR_MG_Midden (dunMidden01QST 100)",
+      "approx": "SR: 80 OR 100 - split into two entries"
+    },
+    {
+      "id": "aela_bards",
+      "book": "918",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "C01",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MS05",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS05_Aela / SR_NOTE_SCR_BARDS_Aela"
+    },
+    {
+      "id": "delvin_bards",
+      "book": "919",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.58,
+      "when": {
+        "stage": [
+          "TG01",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MS05",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS05_Delvin / SR_NOTE_SCR_BARDS_Delvin",
+      "approx": "SR: Vex must be alive too"
+    },
+    {
+      "id": "nazir_bards",
+      "book": "91A",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "DBSideContract05",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MS05",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS05_Nazir / SR_NOTE_SCR_BARDS_Nazir"
+    },
+    {
+      "id": "babette_dawnguard",
+      "book": "91B",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "DLC1HunterBaseIntro",
+          200
+        ],
+        "notFaction": "DLC1VampireFaction"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "DB02",
+            200
+          ],
+          [
+            "DLC1VQ01MiscObjective",
+            180
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DLC1Intro_Babette / SR_NOTE_SCR_DG_Babette",
+      "approx": "SR: global DLC1PlayingVampireLine == 0 -> player not in DLC1VampireFaction"
+    },
+    {
+      "id": "aela_dawnguard",
+      "book": "91C",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "DLC1VQElder",
+          200
+        ],
+        "notFaction": "DLC1VampireFaction"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C03",
+            200
+          ],
+          [
+            "DLC1VQ01MiscObjective",
+            180
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DLC1VQElder_Aela / SR_NOTE_SCR_DG_Aela",
+      "approx": "SR: global DLC1PlayingVampireLine == 0 -> player not in DLC1VampireFaction"
+    },
+    {
+      "id": "karliah_volkihar",
+      "book": "91D",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.67,
+      "when": {
+        "stage": [
+          "DLC1VQ03Vampire",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "TG08A",
+            200
+          ],
+          [
+            "DLC1VQ01MiscObjective",
+            180
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DLC1VQ03_Karliah / SR_NOTE_SCR_DG_Karliah"
+    },
+    {
+      "id": "babette_volkihar",
+      "book": "91E",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.67,
+      "when": {
+        "stage": [
+          "DLC1VQ08",
+          200
+        ],
+        "faction": "DLC1VampireFaction"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "DB03",
+            200
+          ],
+          [
+            "DLC1VQ01MiscObjective",
+            180
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DLC1VQ08_Babette / SR_NOTE_SCR_DG_Babette_Volk",
+      "approx": "SR: global DLC1PlayingVampireLine == 1 -> player in DLC1VampireFaction"
+    },
+    {
+      "id": "vilkas_volkihar",
+      "book": "91F",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "DLC1RV10",
+          255
+        ],
+        "notRunning": "LegendeStimmen5.esp|LGDG_Companions_Reparations"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C03",
+            200
+          ],
+          [
+            "DLC1VQ01MiscObjective",
+            180
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DLC1RV10_Vilkas / SR_NOTE_SCR_DG_Vilkas",
+      "approx": "SR: not while SR_Companions_Reparations runs",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "ifAlive": "Skyrim.esm|01A697"
+        }
+      ],
+      "onRead": [
+        {
+          "kind": "stage",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "id": "madanach_escape",
+      "book": "920",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "MS02",
+          100
+        ],
+        "notStage": [
+          "MS02",
+          250
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS02_Madanach / SR_NOTE_SCR_Forsworn_MS02_Escape",
+      "approx": "SR: SR_MS02CompletedBool, PlayerIsForswornAlly (SR system) -> MS02 100 without 250; Madanach alive",
+      "onReceive": [
+        {
+          "kind": "forsworn_letter"
+        }
+      ]
+    },
+    {
+      "id": "madanach_forsworn_kills",
+      "book": "921",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 2.25,
+      "when": {
+        "stage": [
+          "MS02",
+          100
+        ],
+        "stat": {
+          "ethos:ForswornKilled": 5
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Kills_Forsworn_Madanach / SR_NOTE_SCR_Forsworn_Kills_Mad",
+      "approx": "SR: no longer Forsworn ally (SR drops the alliance when you attack Forsworn), 2 days after MS02 (+6 h); Legende: 5 Forsworn kills in total (also counts kills before MS02)"
+    },
+    {
+      "id": "madanach_karthwasten",
+      "book": "922",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "FreeformKarthwastenA",
+          100
+        ],
+        "notStage": [
+          "MS02",
+          250
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MS02",
+            100
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MiscKarthwasten_Madanach / SR_NOTE_SCR_Forsworn_Karthwasten_Mad",
+      "approx": "SR: Thonar dead and Forsworn ally -> MS02 100 without 250"
+    },
+    {
+      "id": "madanach_redeagle",
+      "book": "923",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.5,
+      "when": {
+        "stage": [
+          "dunRebelsCairnQST",
+          22
+        ],
+        "notStage": [
+          "MS02",
+          250
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MS02",
+            100
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MiscRedEagle_Madanach / SR_NOTE_SCR_Forsworn_RedEagle",
+      "approx": "SR: Forsworn ally -> MS02 100 without 250"
+    },
+    {
+      "id": "frostflow_brina",
+      "book": "924",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "dunFrostflowAbyssQST",
+          100
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunFrostflowAbyss / SR_NOTE_SCR_QST_FrostFlow"
+    },
+    {
+      "id": "hillgrund_brina",
+      "book": "925",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "dunHillgrundsTombQST",
+          100
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunHillgrundsTomb / SR_NOTE_SCR_QST_Hillgrund",
+      "approx": "SR: Golldir alive"
+    },
+    {
+      "id": "ivarstead_mjoll",
+      "book": "926",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 2,
+      "when": {
+        "stage": [
+          "FreeformIvarstead01",
+          200
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunIvarstead_Mjoll / SR_NOTE_SCR_QST_Ivarstead",
+      "approx": "SR: Wilhelm alive"
+    },
+    {
+      "id": "mossmother_valga",
+      "book": "927",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 2,
+      "when": {
+        "stage": [
+          "dunMossMotherQST",
+          50
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunMossMother / SR_NOTE_SCR_QST_MossMother",
+      "approx": "SR: Valdr alive"
+    },
+    {
+      "id": "trevaswatch_mjoll",
+      "book": "928",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 2,
+      "when": {
+        "stage": [
+          "dunTrevasWatchQST",
+          100
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunTrevasWatch_Mjoll / SR_NOTE_SCR_QST_TrevasWatch",
+      "approx": "SR: Stalleo alive"
+    },
+    {
+      "id": "idolaf_ms09",
+      "book": "929",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 2,
+      "when": {
+        "stage": [
+          "MS09",
+          200
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS09_Idolaf / SR_NOTE_SCR_QST_MS09 (MS09 200)"
+    },
+    {
+      "id": "idolaf_ms09_b",
+      "book": "929",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 2,
+      "when": {
+        "stage": [
+          "MS09",
+          201
+        ],
+        "notStage": [
+          "MS09",
+          200
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS09_Idolaf / SR_NOTE_SCR_QST_MS09 (MS09 201)",
+      "approx": "SR: 200 OR 201 - split into two entries"
+    },
+    {
+      "id": "saadia_sinmir",
+      "book": "92A",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "MS08",
+          200
+        ],
+        "faction": "CWSonsFaction"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "CWSiegeObj",
+            9000
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS08 / SR_NOTE_SCR_QST_Saadia_v2 (stage 44)",
+      "approx": "SR: Saadia saved and alive, Whiterun taken (CWSiegeObj 9000), CW.playerAllegiance == 2 (Stormcloaks) -> CWSonsFaction"
+    },
+    {
+      "id": "saadia_caius",
+      "book": "92B",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "MS08",
+          200
+        ],
+        "notFaction": "CWSonsFaction"
+      },
+      "srSource": "SR_Factions_CourierNotes_MS08 / SR_NOTE_SCR_QST_Saadia_v2 (stage 43)",
+      "approx": "SR: Saadia saved and alive; Caius unless Whiterun was taken for the Stormcloaks (here: player not a Stormcloak)"
+    },
+    {
+      "id": "kematu_vignar",
+      "book": "92C",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "MS08",
+          201
+        ],
+        "notStage": [
+          "MS08",
+          200
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "Favor253",
+            20
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS08 / SR_NOTE_SCR_QST_Saadia_v2 (stage 40)",
+      "approx": "SR: thane of Whiterun (SR_MCM_Factions_Thane_Whiterun, set by Favor253 stage 20 or MQ104 160) -> Favor253 20"
+    },
+    {
+      "id": "kematu_sinmir",
+      "book": "92D",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "MS08",
+          201
+        ],
+        "notStage": [
+          "MS08",
+          200
+        ],
+        "faction": "CWSonsFaction"
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "CWSiegeObj",
+            9000
+          ]
+        ],
+        "notStage": [
+          [
+            "Favor253",
+            20
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS08 / SR_NOTE_SCR_QST_Saadia_v2 (stage 42)",
+      "approx": "SR: not thane, Whiterun taken for the Stormcloaks"
+    },
+    {
+      "id": "kematu_caius",
+      "book": "92E",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1,
+      "when": {
+        "stage": [
+          "MS08",
+          201
+        ],
+        "notStage": [
+          "MS08",
+          200
+        ],
+        "notFaction": "CWSonsFaction"
+      },
+      "whenExtra": {
+        "notStage": [
+          [
+            "Favor253",
+            20
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS08 / SR_NOTE_SCR_QST_Saadia_v2 (stage 41)",
+      "approx": "SR: not thane; Caius unless Whiterun was taken for the Stormcloaks (here: player not a Stormcloak)"
+    },
+    {
+      "id": "aela_moonlight",
+      "book": "92F",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "DA05",
+          100
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C03",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DA05_AelaVilkas / SR_NOTE_SCR_CO_DA05 (stage 11)",
+      "approx": "SR: Sinding dead -> DA05 100 (Sinding killed, Savior's Hide)"
+    },
+    {
+      "id": "vilkas_moonlight",
+      "book": "930",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 1.25,
+      "when": {
+        "stage": [
+          "DA05",
+          105
+        ],
+        "notStage": [
+          "DA05",
+          100
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "C03",
+            200
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_DA05_AelaVilkas / SR_NOTE_SCR_CO_DA05 (stage 10)",
+      "approx": "SR: Sinding alive -> DA05 105 (spared, Ring of Hircine)"
+    },
+    {
+      "id": "silverblood_pardon",
+      "book": "931",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.5,
+      "when": {
+        "stage": [
+          "MS02",
+          250
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS02_MarkarthCourt / SR_NOTE_SCR_Forsworn_MS02_Court (stage 5)",
+      "approx": "SR: Madanach dead",
+      "onRead": [
+        {
+          "kind": "bounty_reach_clear"
+        }
+      ]
+    },
+    {
+      "id": "markarth_court_madanach",
+      "book": "932",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.5,
+      "when": {
+        "stage": [
+          "MS02",
+          100
+        ],
+        "notStage": [
+          "MS02",
+          250
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MS02_MarkarthCourt / SR_NOTE_SCR_Forsworn_MS02_Court (stage 4)",
+      "approx": "SR: Thonar dead"
+    },
+    {
+      "id": "thonar_karthwasten",
+      "book": "933",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.67,
+      "when": {
+        "stage": [
+          "FreeformKarthwastenA",
+          200
+        ],
+        "notStage": [
+          "FreeformKarthwastenA",
+          100
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MS02",
+            250
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MiscKarthwasten_Thonar / SR_NOTE_SCR_Forsworn_Karthwasten (stage 11)",
+      "onRead": [
+        {
+          "kind": "bounty_reach_clear"
+        },
+        {
+          "kind": "gold_large"
+        }
+      ]
+    },
+    {
+      "id": "thonar_karthwasten_betrayal",
+      "book": "934",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.67,
+      "when": {
+        "stage": [
+          "FreeformKarthwastenA",
+          100
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MS02",
+            250
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_MiscKarthwasten_Thonar / SR_NOTE_SCR_Forsworn_Karthwasten (stage 12)",
+      "onRead": [
+        {
+          "kind": "bounty_reach",
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "id": "thonar_kolskeggr",
+      "book": "935",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.75,
+      "when": {
+        "stage": [
+          "FreeformKolskeggrA",
+          20
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MS02",
+            250
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunKolskeggr_Thonar / SR_NOTE_SCR_Forsworn_Kolskeggr (stage 14)",
+      "onRead": [
+        {
+          "kind": "bounty_reach_clear"
+        },
+        {
+          "kind": "gold_large"
+        }
+      ]
+    },
+    {
+      "id": "thonar_kolskeggr_nojail",
+      "book": "936",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.75,
+      "when": {
+        "stage": [
+          "FreeformKolskeggrA",
+          20
+        ],
+        "notStage": [
+          "MS02",
+          250
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunKolskeggr_Thonar / SR_NOTE_SCR_Forsworn_Kolskeggr (stage 15)",
+      "approx": "SR picks this one when the second check runs before MS02 250; Legende waits the same 18 h",
+      "onRead": [
+        {
+          "kind": "gold_medium"
+        }
+      ]
+    },
+    {
+      "id": "thonar_soljund",
+      "book": "937",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.75,
+      "when": {
+        "stage": [
+          "FreeformSoljundsSinkholeA",
+          20
+        ]
+      },
+      "whenExtra": {
+        "stage": [
+          [
+            "MS02",
+            250
+          ]
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunSoljunds_Thonar / SR_NOTE_SCR_Forsworn_Soljund (stage 16)",
+      "onRead": [
+        {
+          "kind": "bounty_reach_clear"
+        },
+        {
+          "kind": "gold_large"
+        }
+      ]
+    },
+    {
+      "id": "thonar_soljund_nojail",
+      "book": "938",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.75,
+      "when": {
+        "stage": [
+          "FreeformSoljundsSinkholeA",
+          20
+        ],
+        "notStage": [
+          "MS02",
+          250
+        ]
+      },
+      "srSource": "SR_Factions_CourierNotes_dunSoljunds_Thonar / SR_NOTE_SCR_Forsworn_Soljund (stage 17)",
+      "approx": "SR picks this one when the second check runs before MS02 250",
+      "onRead": [
+        {
+          "kind": "gold_medium"
+        }
+      ]
+    },
+    {
+      "id": "thonar_forsworn_kills",
+      "book": "939",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "stage": [
+          "MS02",
+          250
+        ],
+        "fame": 30,
+        "stat": {
+          "ethos:ForswornKilled": 15
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Kills_Forsworn_Thonar / SR_NOTE_SCR_Forsworn_Kills_Silv (stage 10)",
+      "approx": "SR: 15 Forsworn kills (SR counter), SR reputation >= 1",
+      "onRead": [
+        {
+          "kind": "bounty_reach_clear"
+        },
+        {
+          "kind": "gold_large"
+        }
+      ]
+    },
+    {
+      "id": "thonar_forsworn_kills_nojail",
+      "book": "93A",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "notStage": [
+          "MS02",
+          250
+        ],
+        "fame": 30,
+        "stat": {
+          "ethos:ForswornKilled": 15
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Kills_Forsworn_Thonar / SR_NOTE_SCR_Forsworn_Kills_Silv (stage 11)",
+      "approx": "SR: 15 Forsworn kills (SR counter), SR reputation >= 1",
+      "onRead": [
+        {
+          "kind": "gold_medium"
+        }
+      ]
+    },
+    {
+      "id": "anonymous_mages",
+      "book": "93B",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "fame": 100,
+        "stat": {
+          "ethos:WarlocksKilled": 61
+        },
+        "notFaction": "CollegeofWinterholdFaction"
+      },
+      "srSource": "SR_Factions_CourierNotes_Kills_Mages / SR_NOTE_SCR_Kills_Mages",
+      "approx": "SR: wizard-killer score > 60 (300 x 0.2) and arcane mastery < 20 (player is no mage) -> 61 warlock kills, not a College member; SR reputation >= 2"
+    },
+    {
+      "id": "witches_curse",
+      "book": "93C",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "fame": 100,
+        "stat": {
+          "ethos:HagravensKilled": 6
+        }
+      },
+      "srSource": "SR_Factions_CourierNotes_Kills_Witches / SR_NOTE_SCR_Kills_Witches",
+      "approx": "SR: label 'Witch Hunter' (T03 100/105, C04 200, dunDarklightQST 40, or > 30 witch kills) -> 6 hagraven kills; SR reputation >= 2",
+      "onRead": [
+        {
+          "kind": "curse"
+        }
+      ]
+    },
+    {
+      "id": "vigil_flyer",
+      "book": "93D",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.33,
+      "when": {
+        "notStage": [
+          "DLC1VQ01MiscObjective",
+          180
+        ],
+        "fame": 10,
+        "moral": -25
+      },
+      "srSource": "SR_Factions_CourierNotes_Rep_VigilOfStendarr / SR_NOTE_SCR_Rep_Vigil",
+      "approx": "SR: SR fame > 1.3, SR_Global_AedricDaedric >= 4 (daedric lean) -> moral <= -25; Dawnguard intro neither running nor done"
+    },
+    {
+      "id": "aela_reputation",
+      "book": "93E",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.58,
+      "when": {
+        "stage": [
+          "C01",
+          200
+        ],
+        "fame": 200,
+        "moral": -150,
+        "notRunning": "LegendeStimmen5.esp|LGDG_Companions_Reparations"
+      },
+      "srSource": "SR_Factions_CourierNotes_Rep_Aela / SR_NOTE_SCR_Rep_Aela",
+      "approx": "SR: reputation Hated or Feared (5 / 7); not while SR_Companions_Reparations runs",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "ifAlive": "Skyrim.esm|01A697"
+        }
+      ],
+      "onRead": [
+        {
+          "kind": "stage",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "id": "vilkas_reputation",
+      "book": "93F",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.5,
+      "when": {
+        "stage": [
+          "C01",
+          200
+        ],
+        "notStage": [
+          "C06",
+          200
+        ],
+        "fame": 100,
+        "moral": -50
+      },
+      "srSource": "SR_Factions_CourierNotes_Rep_Vilkas / SR_NOTE_SCR_Rep_Vilkas",
+      "approx": "SR: reputation exactly Disliked (3); Legende can not say 'not worse', so it also goes out when hated",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "ifAlive": "Skyrim.esm|01A697"
+        }
+      ],
+      "onRead": [
+        {
+          "kind": "stage",
+          "quest": "LegendeStimmen5.esp|LGDG_Companions_Reparations",
+          "amount": 10
+        }
+      ]
+    },
+    {
+      "id": "tolfdir_reputation",
+      "book": "940",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.75,
+      "when": {
+        "stage": [
+          "MG01",
+          200
+        ],
+        "notStage": [
+          "MG08",
+          200
+        ],
+        "fame": 200,
+        "moral": -150,
+        "notRunning": "Skyrim.esm|0C9A0E"
+      },
+      "srSource": "SR_Factions_CourierNotes_Rep_Tolfdir / SR_NOTE_SCR_Rep_Tolfdir",
+      "approx": "SR: reputation Hated or Feared (5 / 7); MGRejoinQuest not running",
+      "onReceive": [
+        {
+          "kind": "start",
+          "quest": "Skyrim.esm|0C9A0E",
+          "ifStage": [
+            "Skyrim.esm|01F258",
+            200
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nazir_reputation",
+      "book": "941",
+      "plugin": "LegendeWelt.esp",
+      "delayDays": 0.62,
+      "when": {
+        "stage": [
+          "DB02",
+          200
+        ],
+        "fame": 200
+      },
+      "srSource": "SR_Factions_CourierNotes_Rep_Nazir / SR_NOTE_SCR_Rep_Nazir",
+      "approx": "SR: total fame > 25 (fame level 3), reputation >= 2"
+    }
+  ]
+}

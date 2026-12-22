@@ -1,0 +1,646 @@
+{
+ "version": 1,
+ "_doc": "built by tools/build_mod_links.py from docs/Modliste-Kandidaten.md",
+ "quests": [
+  {
+   "edid": "BQ01",
+   "name": "Bounty: Bandit Leader",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "095125",
+    "edid": "BQ01"
+   },
+   "source": "mod:Skyrim.esm",
+   "news": {
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "bounty",
+     "adventure"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 35,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "095125",
+        "edid": "BQ01"
+       }
+      },
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "095125",
+        "edid": "BQ01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "095125",
+        "edid": "BQ01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1,
+      "fame": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "BQ02",
+   "name": "Bounty: Forsworn",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0BD77F",
+    "edid": "BQ02"
+   },
+   "source": "mod:Skyrim.esm",
+   "news": {
+    "brisanz": 15,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "bounty",
+     "forsworn"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 35,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0BD77F",
+        "edid": "BQ02"
+       }
+      },
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0BD77F",
+        "edid": "BQ02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 2,
+      "dependability": 1
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0BD77F",
+        "edid": "BQ02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1,
+      "fame": 1
+     },
+     "flags": [
+      "ForswornQuestEnemy"
+     ],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "BQ03",
+   "name": "Bounty: Giant",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0BD78C",
+    "edid": "BQ03"
+   },
+   "source": "mod:Skyrim.esm",
+   "news": {
+    "brisanz": 20,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "bounty",
+     "adventure"
+    ],
+    "halfLifeDays": 30
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0BD78C",
+        "edid": "BQ03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "BQ04",
+   "name": "Bounty: Dragon",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "0CBA9A",
+    "edid": "BQ04"
+   },
+   "source": "mod:Skyrim.esm",
+   "news": {
+    "brisanz": 40,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "bounty",
+     "dragonborn"
+    ],
+    "halfLifeDays": 60
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "0CBA9A",
+        "edid": "BQ04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "fame": 3,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "DB01",
+   "name": "Innocence Lost",
+   "form": {
+    "plugin": "Skyrim.esm",
+    "id": "01EA50",
+    "edid": "DB01"
+   },
+   "source": "mod:Skyrim.esm",
+   "news": {
+    "brisanz": 35,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "murder",
+     "dark_brotherhood"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Skyrim.esm",
+        "id": "01EA50",
+        "edid": "DB01"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "crime": 2,
+      "daedric": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "NecroQuest02",
+   "name": "Undeath: Exhuming Power",
+   "form": {
+    "plugin": "Undeath.esp",
+    "id": "26C339",
+    "edid": "NecroQuest02"
+   },
+   "source": "mod:Undeath.esp",
+   "news": {
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "necromancy",
+     "grave"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 32,
+       "quest": {
+        "plugin": "Undeath.esp",
+        "id": "26C339",
+        "edid": "NecroQuest02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 33,
+       "quest": {
+        "plugin": "Undeath.esp",
+        "id": "26C339",
+        "edid": "NecroQuest02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 2,
+      "crime": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "NecroQuest03",
+   "name": "Undeath: Arkay the Enemy",
+   "form": {
+    "plugin": "Undeath.esp",
+    "id": "26C344",
+    "edid": "NecroQuest03"
+   },
+   "source": "mod:Undeath.esp",
+   "news": {
+    "brisanz": 50,
+    "reach": 2,
+    "visibility": "rumor",
+    "topics": [
+     "necromancy",
+     "priest_murder"
+    ],
+    "halfLifeDays": 365
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 30,
+       "quest": {
+        "plugin": "Undeath.esp",
+        "id": "26C344",
+        "edid": "NecroQuest03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 5,
+      "crime": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 35,
+       "quest": {
+        "plugin": "Undeath.esp",
+        "id": "26C344",
+        "edid": "NecroQuest03"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 3,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "NecroQuest04",
+   "name": "Undeath: Infernal Alchemy",
+   "form": {
+    "plugin": "Undeath.esp",
+    "id": "26C345",
+    "edid": "NecroQuest04"
+   },
+   "source": "mod:Undeath.esp",
+   "news": {
+    "brisanz": 25,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "necromancy"
+    ],
+    "halfLifeDays": 120
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 35,
+       "quest": {
+        "plugin": "Undeath.esp",
+        "id": "26C345",
+        "edid": "NecroQuest04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 51,
+       "quest": {
+        "plugin": "Undeath.esp",
+        "id": "26C345",
+        "edid": "NecroQuest04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 61,
+       "quest": {
+        "plugin": "Undeath.esp",
+        "id": "26C345",
+        "edid": "NecroQuest04"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 3
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "NecroLichRitualQuest",
+   "name": "Undeath: The Path of Transcendance",
+   "form": {
+    "plugin": "Undeath.esp",
+    "id": "019EC8",
+    "edid": "NecroLichRitualQuest"
+   },
+   "source": "mod:Undeath.esp",
+   "news": {
+    "brisanz": 80,
+    "reach": 4,
+    "visibility": "rumor",
+    "topics": [
+     "necromancy",
+     "lich"
+    ],
+    "halfLifeDays": 730,
+    "origin": "ALL"
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Undeath.esp",
+        "id": "019EC8",
+        "edid": "NecroLichRitualQuest"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "daedric": 10,
+      "fame": 5,
+      "ambition": 5
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "RTBearheartVampireQuest",
+   "name": "The Black Bear of the Clan",
+   "form": {
+    "plugin": "Riften Expansion.esp",
+    "id": "37F320",
+    "edid": "RTBearheartVampireQuest"
+   },
+   "source": "mod:Riften Expansion.esp",
+   "news": {
+    "brisanz": 30,
+    "reach": 1,
+    "visibility": "public",
+    "topics": [
+     "vampire"
+    ],
+    "halfLifeDays": 120,
+    "origin": "RI"
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 50,
+       "quest": {
+        "plugin": "Riften Expansion.esp",
+        "id": "37F320",
+        "edid": "RTBearheartVampireQuest"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "law": 1,
+      "dependability": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    },
+    {
+     "when": [
+      {
+       "stageDone": 60,
+       "quest": {
+        "plugin": "Riften Expansion.esp",
+        "id": "37F320",
+        "edid": "RTBearheartVampireQuest"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "aedric": 2,
+      "dependability": -1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "ST_Tut02",
+   "name": "A House of Her Own",
+   "form": {
+    "plugin": "Sanguine's Trade - An Economy Mod.esp",
+    "id": "335657",
+    "edid": "ST_Tut02"
+   },
+   "source": "mod:Sanguine's Trade - An Economy Mod.esp",
+   "news": {
+    "brisanz": 30,
+    "reach": 1,
+    "visibility": "rumor",
+    "topics": [
+     "brothel",
+     "wealth"
+    ],
+    "halfLifeDays": 180
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 200,
+       "quest": {
+        "plugin": "Sanguine's Trade - An Economy Mod.esp",
+        "id": "335657",
+        "edid": "ST_Tut02"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "ambition": 3,
+      "crime": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  },
+  {
+   "edid": "randomQuestRescue",
+   "name": "Sidequest: Rescue",
+   "form": {
+    "plugin": "Sidequests of Skyrim.esp",
+    "id": "000876",
+    "edid": "randomQuestRescue"
+   },
+   "source": "mod:Sidequests of Skyrim.esp",
+   "news": {
+    "brisanz": 10,
+    "reach": 0,
+    "visibility": "public",
+    "topics": [
+     "rescue"
+    ],
+    "halfLifeDays": 20
+   },
+   "branches": [
+    {
+     "when": [
+      {
+       "stageDone": 100,
+       "quest": {
+        "plugin": "Sidequests of Skyrim.esp",
+        "id": "000876",
+        "edid": "randomQuestRescue"
+       }
+      }
+     ],
+     "note": "",
+     "axes": {
+      "dependability": 1,
+      "aedric": 1
+     },
+     "flags": [],
+     "holdFlags": []
+    }
+   ]
+  }
+ ]
+}

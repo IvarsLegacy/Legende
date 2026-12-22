@@ -1,0 +1,45 @@
+{
+ "version": 1,
+ "_doc": "Geography for news spread. hops = travel steps between holds. hub = how much news flows through the capital (traders, couriers). Solstheim is reached only by ship from Windhelm.",
+ "holds": {
+  "WR": {"name": "Whiterun",   "capital": "Whiterun",     "hub": 1.3, "locationEdid": "WhiterunHoldLocation",   "crimeFaction": "CrimeFactionWhiterun",   "side": "neutral"},
+  "FK": {"name": "Falkreath", "capital": "Falkreath",   "hub": 0.7, "locationEdid": "FalkreathHoldLocation",  "crimeFaction": "CrimeFactionFalkreath",  "side": "imperial"},
+  "RE": {"name": "The Reach",      "capital": "Markarth",     "hub": 1.0, "locationEdid": "ReachHoldLocation",      "crimeFaction": "CrimeFactionReach",      "side": "imperial"},
+  "HA": {"name": "Haafingar",  "capital": "Solitude",   "hub": 1.5, "locationEdid": "HaafingarHoldLocation",  "crimeFaction": "CrimeFactionHaafingar",  "side": "imperial"},
+  "HJ": {"name": "Hjaalmarch","capital": "Morthal",      "hub": 0.5, "locationEdid": "HjaalmarchHoldLocation", "crimeFaction": "CrimeFactionHjaalmarch", "side": "imperial"},
+  "PA": {"name": "The Pale",   "capital": "Dawnstar",  "hub": 0.7, "locationEdid": "PaleHoldLocation",       "crimeFaction": "CrimeFactionPale",       "side": "stormcloak"},
+  "WI": {"name": "Winterhold","capital": "Winterhold",  "hub": 0.5, "locationEdid": "WinterholdHoldLocation", "crimeFaction": "CrimeFactionWinterhold", "side": "stormcloak"},
+  "EM": {"name": "Eastmarch",  "capital": "Windhelm",     "hub": 1.4, "locationEdid": "EastmarchHoldLocation",  "crimeFaction": "CrimeFactionEastmarch",  "side": "stormcloak"},
+  "RI": {"name": "The Rift",   "capital": "Riften",       "hub": 1.1, "locationEdid": "RiftHoldLocation",       "crimeFaction": "CrimeFactionRift",       "side": "stormcloak"},
+  "SO": {"name": "Solstheim",  "capital": "Raven Rock",    "hub": 0.6, "locationEdid": "DLC2SolstheimLocation",  "crimeFaction": "DLC2CrimeRavenRockFaction", "side": "none"}
+ },
+ "adjacent": {
+  "WR": ["FK", "RE", "HJ", "PA", "EM", "RI"],
+  "FK": ["WR", "RE", "RI"],
+  "RE": ["HA", "HJ", "WR", "FK"],
+  "HA": ["RE", "HJ"],
+  "HJ": ["HA", "RE", "WR", "PA"],
+  "PA": ["HJ", "WR", "WI", "EM"],
+  "WI": ["PA", "EM"],
+  "EM": ["WI", "PA", "WR", "RI", "SO"],
+  "RI": ["EM", "WR", "FK"],
+  "SO": ["EM"]
+ },
+ "seaRouteExtraHops": {"SO": 2},
+ "spread": {
+  "_doc": "Days for news to travel one hop, by tempo. Tempo derives from brisanz: >=70 fast, >=35 normal, else slow. 'ALL' origin = known everywhere at once (e.g. the Thu'um of the Greybeards).",
+  "daysPerHop": {"fast": 1.0, "normal": 3.0, "slow": 7.0},
+  "localSaturationDays": {"fast": 0.25, "normal": 1.0, "slow": 3.0},
+  "visibilityFactor": {"public": 1.0, "rumor": 0.45, "secret": 0.0},
+  "reachMaxHops": [0, 0, 1, 3, 9],
+  "beyondReachLeak": "news can still leak one hop beyond its reach when brisanz * hub >= 80, at quarter strength (a few travellers tell it)",
+  "fameBoost": "effective brisanz = brisanz * (1 + fame/1000 * 0.6); famous heroes make even small deeds news"
+ },
+ "listeners": {
+  "_doc": "Chance multipliers that an NPC has heard a piece of news that reached his place.",
+  "base": 0.55,
+  "roles": {"innkeeper": 1.6, "bard": 1.6, "guard": 1.3, "merchant": 1.3, "courtier": 1.4, "jarl": 1.5, "priest": 1.1, "child": 0.6, "beggar": 1.0, "farmer": 0.8, "miner": 0.7, "hermit": 0.2, "prisoner": 0.3},
+  "hoodHidesFrom": "strangers who never saw your face; does not hide horns, halo or glowing eyes"
+ }
+}
+
