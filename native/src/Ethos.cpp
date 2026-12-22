@@ -356,7 +356,7 @@ namespace LGD::Ethos
 			g_statsWasOn = GOn(kGStatistics);
 		}
 		SendEvent("LGD_PullStats", 0, nullptr);
-		if (g_ethosInstalled && Integr::Enabled("ETHOS")) Notify("Legende: ETHOS is already part of Legende. Please disable ETHOS, or morality counts twice.");
+		if (g_ethosInstalled && Integr::Enabled("ETHOS")) Notify("Legende: ETHOS is installed. Legende has its own morality system, so please disable ETHOS, or morality counts twice.");
 	}
 
 	// Halo and horns are armor pieces: undressing (OStim, SexLab) would take them off and they would pop back later.
@@ -392,6 +392,6 @@ namespace LGD::Ethos
 		g_ethosInstalled = PluginLoaded(dh, "ETHOS.esp") || std::filesystem::exists("Data/SKSE/Plugins/ETHOS.dll");
 		if (g_ethosInstalled) spdlog::warn("ETHOS is installed next to Legende - moral would be counted twice");
 		RegisterMenu();
-		spdlog::info("ETHOS part ready ({} kill rules from INI)", g_rules.size());
+		spdlog::info("Morality ready ({} kill rules from INI)", g_rules.size());
 	}
 }

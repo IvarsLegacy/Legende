@@ -721,7 +721,7 @@ namespace LGD::Book
 				r["detail"] = links[i].what;
 				d["rows"].push_back(r);
 			}
-			d["hint"] = "Fine tuning for ETHOS and the list of all links to other mods are in the SKSE menu.";
+			d["hint"] = "Fine tuning for morality and the list of all links to other mods are in the SKSE menu.";
 		}
 
 		std::string Build()

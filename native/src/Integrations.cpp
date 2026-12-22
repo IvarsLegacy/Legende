@@ -50,7 +50,7 @@ namespace LGD::Integr
 			Add("Heartbound", "Heartbound", "Herzensband.esp", "Weddings, breakups and affairs from Heartbound; being drunk in public.");
 			Add("RealEstate", "Real Estate", "RE_RealEstate_Core.esp", "Properties bought with Real Estate are taken over once when a save loads.");
 			Add("Missives", "Missives", "Missives.esp", "Finished notice board jobs earn fame, law and dependability in their hold.");
-			Add("ETHOS", "ETHOS (warning only)", "ETHOS.esp", "Legende already contains ETHOS: you are told to disable it, or morality counts twice.");
+			Add("ETHOS", "ETHOS (conflict warning)", "ETHOS.esp", "Legende has its own morality system: you are told to disable ETHOS, or morality counts twice.");
 			// one switch per other mod that data/modlinks.json and data/quests_mods.json know
 			auto plugins = ModLinks::Plugins();
 			{ std::scoped_lock l(Lock()); for (auto& q : Engine().data.quests) if (!q.plugin.empty()) plugins.push_back(q.plugin); }
