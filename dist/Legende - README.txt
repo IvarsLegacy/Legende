@@ -39,7 +39,7 @@ How to use
 - Shadowmask (optional): behind its mask or a faction disguise your deeds are not yours. Unmasked in front of a
   guard, the masked outlaw's deeds become yours. Legende only reads Shadowmask's status file.
 - A guard who started a fight with you or your follower while you had no bounty costs only -10 and is no murder
-  (once a day).
+  (once a day). Kills typed into the console are ignored.
 - Settings file: SKSE\Plugins\Legende\Legende.ini. Log: Documents\My Games\Skyrim Special Edition\SKSE\Legende.log
 
 Troubleshooting
