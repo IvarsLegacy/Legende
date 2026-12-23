@@ -142,6 +142,16 @@ int main(int argc, char** argv)
 		float before = c.state.ethos;
 		c.RecordKill(hostileNpc, 3.0);
 		CHECK(c.state.ethos == before, "someone who attacked first costs nothing");
+		{
+			KillInfo brawl = guard; brawl.wasHostileBeforeCombat = true;  // fought you or a follower while you had no bounty
+			const int murders = c.state.stats["murders"], guards = c.state.stats["guards_killed"];
+			before = c.state.ethos;
+			auto bid = c.RecordKill(brawl, 3.5);
+			CHECK(c.state.ethos == before, "guard in a fight without bounty: no moral loss (%.1f)", c.state.ethos - before);
+			CHECK(c.state.stats["murders"] == murders, "guard in a fight without bounty is no murder");
+			CHECK(c.state.stats["guards_killed"] == guards + 1, "still counted as a guard killed");
+			CHECK(bid == 0 || !DeedById(c, bid).news.isNews(), "no murder news");
+		}
 		for (int i = 0; i < 6; ++i) c.RecordKill(guard, 4.0 + i);
 		std::printf("    Moral nach 7 Wachenmorden: %.0f, Outcast=%d, Phase=%d\n", c.Moral(), c.state.outcast, c.OverlayPhase());
 		CHECK(c.state.outcast, "outcast at <= -400");

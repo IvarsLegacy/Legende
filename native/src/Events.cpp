@@ -65,6 +65,13 @@ namespace LGD
 					std::scoped_lock l(Lock());
 					k.wasHostileBeforeCombat = g_aggressors.contains(k.victimId);
 				}
+				// a guard who fought you or your followers while you owed nothing in his hold: friendly fire, a follower's brawl
+				// or another mod's mix-up, not murder. With a bounty the fight is the law catching up with you, and it stays murder.
+				if (k.isGuard && (k.wasHostileBeforeCombat || victim->IsHostileToActor(pc))) {
+					auto cf = victim->GetCrimeFaction();
+					k.wasHostileBeforeCombat = cf && cf->GetCrimeGold() <= 0;
+					if (k.wasHostileBeforeCombat) spdlog::info("guard {:08X} fought you without a bounty: self-defence", k.victimId);
+				}
 				// fallback like ETHOS: an actor hostile at death counts as hostile unless it is a guard
 				if (!k.wasHostileBeforeCombat && !k.isGuard && victim->IsHostileToActor(pc)) k.wasHostileBeforeCombat = true;
 				if (auto race = victim->GetRace(); race && race->GetFormEditorID()) k.races.emplace_back(race->GetFormEditorID());
@@ -178,7 +185,11 @@ namespace LGD
 			{
 				if (!ev || !ev->actor || !ev->targetActor) return Ctl::kContinue;
 				auto pc = RE::PlayerCharacter::GetSingleton();
-				if (ev->targetActor.get() != pc || ev->newState != RE::ACTOR_COMBAT_STATE::kCombat) return Ctl::kContinue;
+				if (ev->newState != RE::ACTOR_COMBAT_STATE::kCombat) return Ctl::kContinue;
+				// against the player or a follower: a guard brawling with your follower is a fight, not a victim (player report 23.12.)
+				auto tgt = ev->targetActor->As<RE::Actor>();
+				if (ev->targetActor.get() != pc && !(tgt && (tgt->IsPlayerTeammate() || (tgt->GetCommandingActor() && tgt->GetCommandingActor().get() == pc))))
+					return Ctl::kContinue;
 				WatchCrime();
 				// whoever starts combat against the player before the player hurt them is an aggressor
 				std::scoped_lock l(Lock());

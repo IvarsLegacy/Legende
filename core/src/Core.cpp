@@ -450,11 +450,15 @@ namespace Legende
 				Count("livestock_killed", now);
 				if (HasId(k.races, "ChickenRace")) Count("chickens", now);
 			}
-			if (!CapReached("kill:" + rule->id, now, rule->dailyCap)) {
+			// a guard who attacked you while you had no bounty (k.wasHostileBeforeCombat for guards, see the DLL): counted,
+			// but no moral loss and no murder news
+			const bool selfDefence = rule->id == "guard" && k.wasHostileBeforeCombat;
+			if (selfDefence) {
+			} else if (!CapReached("kill:" + rule->id, now, rule->dailyCap)) {
 				d.moral += rule->moral;
 				d.axes = rule->axes;
 			}
-			if (rule->news && settings.news) {
+			if (rule->news && settings.news && !selfDefence) {
 				d.news = *rule->news;
 				d.news.origin = k.where;
 				if (rule->id == "dragon") {
