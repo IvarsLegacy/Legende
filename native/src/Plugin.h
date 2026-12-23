@@ -137,8 +137,26 @@ namespace LGD
 		RefSpec marker, reDeed, reRent;
 		std::vector<RefSpec> mineEnemies;
 	};
+	// ShadowMask (only when ShadowMask.dll is loaded): mask and faction disguises (ShadowMask.cpp)
+	namespace ShadowMask
+	{
+		bool        Loaded();
+		bool        Masked();
+		bool        Disguised();
+		std::string DisguiseName();
+		void        Refresh();  // reads ShadowMask's status file when it changed
+	}
+	// contracts from the Jarl and the guilds, by courier (Contracts.cpp; 1.2)
+	namespace Contracts
+	{
+		void  On(int kind, Legende::Hold where, int n);  // kind 0 clear, 1 dragon, 2 supply crates, 3 expand
+		void  Tick();
+		void  DebugOffer(int issuer);
+		float CharterBonus(Legende::Hold h);
+	}
 	namespace Estates
 	{
+		int  OwnedIn(Legende::Hold h);  // Hold::All: everywhere
 		void Load(const std::string& dataFolder);
 		void Tick();
 		void OnLoad();

@@ -210,7 +210,8 @@ namespace Legende
 		     titles = true, gameEffects = true, factionsLetters = true, vampireWerewolf = true, npcBehavior = true, rumourAttacks = true,
 		     relationships = true, rewards = true, notifications = true,
 		     remarks = true,  // unvoiced remarks as a subtitle line
-		     estateRaids = true;  // 1.1: raiders hit unguarded property
+		     estateRaids = true,  // 1.1: raiders hit unguarded property
+		     contracts = true;    // 1.2: contracts from the Jarl and the guilds, by courier
 		bool statistics = true;     // ETHOS statistics (MCM switch; switching off clears them, like ETHOS)
 		float axisToMoral = 4.0f;   // one axis point = 4 moral points
 		float fameScale = 1.0f;
@@ -384,6 +385,7 @@ namespace Legende
 	{
 	public:
 		bool disguised = false;    // runtime: Gray Cowl worn -> deeds belong to the Gray Fox, not to the player
+		bool maskedOutlaw = false; // runtime (ShadowMask installed): mask worn -> deeds belong to the masked outlaw until unmasked
 		std::function<void()> onChanged;  // runtime: called after a deed or a title change (the DLL re-checks NPCs then, no polling)
 		Data     data;
 		State    state;
@@ -405,6 +407,8 @@ namespace Legende
 		std::uint32_t CheckQuest(const std::string& edid, const GameQuery& q, double now, Hold where = Hold::None);
 		std::uint32_t RecordKill(const KillInfo& k, double now);
 		std::uint32_t RecordAct(const std::string& actId, double now, Hold where, const std::vector<std::uint32_t>& witnesses, float amount = 0);
+		// ShadowMask: a guard saw the player take the mask off - the outlaw's deeds become the player's, and that is news
+		int           UnmaskOutlaw(double now, Hold where, const std::vector<std::uint32_t>& witnesses);
 		// ETHOS theft monitor: items taken that belong to someone else (seen or not). One theft = one pickup event.
 		std::uint32_t RecordTheft(int items, double now, Hold where, const std::vector<std::uint32_t>& witnesses);
 		std::uint32_t AddDeed(Deed d);   // low level

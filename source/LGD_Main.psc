@@ -90,6 +90,17 @@ Function SendLetter(Form akLetter) Global
 	EndIf
 EndFunction
 
+; called by LegendeCore.dll (Contracts.cpp): the courier brings a contract letter, and the pay with it
+Function SendPayment(Form akLetter, Int aiGold) Global
+	WICourierScript courier = Game.GetFormFromFile(0x039F82, "Skyrim.esm") as WICourierScript
+	If courier && akLetter
+		courier.AddItemToContainer(akLetter)
+		If aiGold > 0
+			courier.AddItemToContainer(Game.GetFormFromFile(0x00000F, "Skyrim.esm"), aiGold)
+		EndIf
+	EndIf
+EndFunction
+
 ; called by LegendeCore.dll (Suspicion.cpp): Dawnguard / Vigilants of Stendarr turn hostile like in Skyrim Reputation
 Function SetPlayerEnemy(Faction akFaction, Bool abEnemy) Global
 	If akFaction

@@ -417,6 +417,19 @@ int main(int argc, char** argv)
 		for (auto& d : c.state.deeds) secret &= d.news.vis == Vis::Secret;
 		CHECK(secret, "cowl: the story is only a secret");
 		CHECK(c.state.ethos < 0, "cowl: the soul still pays (%.1f)", c.state.ethos);
+		// ShadowMask: the masked outlaw's deeds come back to the player when a guard sees the unmasking
+		c.disguised = true; c.maskedOutlaw = true;
+		KillInfo seen = guard; seen.witnesses = { 0x99 };  // seen by someone: a public story once it is known who did it
+		c.RecordKill(seen, 2.5);
+		CHECK(c.Stat("outlaw_deeds") == 1 && c.state.fame == fame, "mask: deed kept for the outlaw, no fame (%.1f)", c.state.fame);
+		c.disguised = false; c.maskedOutlaw = false;
+		const auto before = c.state.deeds.size();
+		const int n = c.UnmaskOutlaw(3.0, Hold::WR, { 0x1234 });
+		bool back = false, news = false;
+		for (auto& d : c.state.deeds) { if (d.key == "outlaw_unmasked") news = true; }
+		for (auto& d : c.state.deeds) if (d.day == 2.5 && d.news.vis != Vis::Secret) back = true;
+		CHECK(n == 1 && back && news && c.state.deeds.size() == before + 1 && c.state.fame > fame, "unmasked: %d deed(s), back %d news %d deeds +%d, fame %.1f", n, back, news, (int)(c.state.deeds.size() - before), c.state.fame);
+		CHECK(c.UnmaskOutlaw(3.1, Hold::WR, {}) == 0, "nothing left for the outlaw after that");
 	}
 
 	{

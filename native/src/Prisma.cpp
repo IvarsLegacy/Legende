@@ -797,6 +797,7 @@ namespace LGD::Book
 				{ "World", "Attacks over dark rumours", s.rumourAttacks, "RumourAttacks", "While people say you are a vampire, werewolf or murderer, a bold one may attack. At most once a day per place, never in an inn." },
 				{ "World", "Remarks as subtitles", s.remarks, "Remarks", "What people say about you as you pass, shown as a subtitle line (not voiced yet). Whispered stories, your title, praise and insults." },
 				{ "World", "Raids on your property", s.estateRaids, "EstateRaids", "Bandits, Forsworn and vampires raid your property now and then and carry off part of the income. Guards protect it." },
+				{ "World", "Contracts from the Jarl and the guilds", s.contracts, "Contracts", "A courier brings contracts from the Jarl of a hold where you own property, from the Companions and from the Thieves Guild. Real deeds fulfil them; the courier brings the pay." },
 				{ "World", "Gameplay effects", s.gameEffects, "GameEffects", "Prices, bonuses, fleeing and guards depending on your standing." },
 				{ "World", "Factions and courier letters", s.factionsLetters, "FactionsLetters", "Guilds react, letters arrive." },
 				{ "World", "Relationships (Heartbound)", s.relationships, "Relationships", "Your reputation affects Heartbound." },
@@ -905,7 +906,7 @@ namespace LGD::Book
 			} else if (p[0] == "mod" && p.size() > 1) {
 				auto& s = Engine().settings;
 				const std::pair<const char*, bool*> keys[] = { { "Moral", &s.moral }, { "News", &s.news }, { "Standing", &s.standing }, { "Titles", &s.titles },
-					{ "VampireWerewolf", &s.vampireWerewolf }, { "Greetings", &s.greetings }, { "NPCBehavior", &s.npcBehavior }, { "RumourAttacks", &s.rumourAttacks }, { "Remarks", &s.remarks }, { "EstateRaids", &s.estateRaids }, { "GameEffects", &s.gameEffects },
+					{ "VampireWerewolf", &s.vampireWerewolf }, { "Greetings", &s.greetings }, { "NPCBehavior", &s.npcBehavior }, { "RumourAttacks", &s.rumourAttacks }, { "Remarks", &s.remarks }, { "EstateRaids", &s.estateRaids }, { "Contracts", &s.contracts }, { "GameEffects", &s.gameEffects },
 					{ "FactionsLetters", &s.factionsLetters }, { "Relationships", &s.relationships }, { "Notifications", &s.notifications },
 					{ "Transformation", &s.transformation }, { "Outcast", &s.outcast } };
 				for (auto& [k, v] : keys)  // the test entry (DebugBook) hands the command over in lower case

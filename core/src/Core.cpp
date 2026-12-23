@@ -300,6 +300,24 @@ namespace Legende
 		state.fame = std::clamp(state.fame + gain * settings.fameScale, 0.0f, 1000.0f);
 	}
 
+	int Core::UnmaskOutlaw(double now, Hold where, const std::vector<std::uint32_t>& witnesses)
+	{
+		int n = 0;
+		for (auto it = state.stats.begin(); it != state.stats.end();) {
+			if (it->first.rfind("outlaw_deed:", 0) != 0) { ++it; continue; }
+			const auto id = static_cast<std::uint32_t>(std::strtoul(it->first.c_str() + 12, nullptr, 10));
+			for (auto& d : state.deeds)
+				if (d.id == id) {
+					d.news.vis = static_cast<Vis>(std::clamp(it->second - 1, 0, 2));
+					GainFame(d);
+					++n;
+				}
+			it = state.stats.erase(it);
+		}
+		RecordAct("outlaw_unmasked", now, where, witnesses, static_cast<float>(n));
+		return n;
+	}
+
 	std::uint32_t Core::AddDeed(Deed d)
 	{
 		struct Changed { Core* c; ~Changed() { if (c->onChanged) c->onChanged(); } } changed{ this };
@@ -311,7 +329,11 @@ namespace Legende
 			// Skyrim Reputation Improved: under the Gray Cowl SR's counters stop. The soul (ETHOS moral) still pays,
 			// but reputation and fame go to the Gray Fox, and the story only reaches people as a secret.
 			if (settings.moral) state.ethos = std::clamp(state.ethos + d.moral, -500.0f, 500.0f);
-			Count("grayfox_deeds", d.day);
+			if (maskedOutlaw && d.news.isNews()) {  // ShadowMask: remembered, so an unmasking can hand it back to the player
+				state.stats["outlaw_deed:" + std::to_string(d.id)] = static_cast<int>(d.news.vis) + 1;
+				Count("outlaw_deeds", d.day);
+			} else
+				Count("grayfox_deeds", d.day);
 			if (d.news.isNews()) d.news.vis = Vis::Secret;
 			UpdateOutcast();
 			auto id = d.id;

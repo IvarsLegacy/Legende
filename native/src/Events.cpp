@@ -528,7 +528,14 @@ namespace LGD
 		{
 			Ctl ProcessEvent(const RE::TESEquipEvent* ev, RE::BSTEventSource<RE::TESEquipEvent>*) override
 			{
-				if (ev && IsPlayer(ev->actor.get())) RequestUpdate(Upd::kEffects | Upd::kNearby);  // hood, Gray Cowl, look
+				if (ev && IsPlayer(ev->actor.get())) {
+					RequestUpdate(Upd::kEffects | Upd::kNearby);  // hood, Gray Cowl, look
+					if (ShadowMask::Loaded())  // ShadowMask writes its status about 1.2 s after the change
+						std::thread([] {
+							std::this_thread::sleep_for(std::chrono::milliseconds(2500));
+							SKSE::GetTaskInterface()->AddTask([] { ShadowMask::Refresh(); });
+						}).detach();
+				}
 				return Ctl::kContinue;
 			}
 		} g_equip;
@@ -704,6 +711,8 @@ namespace LGD
 				if (d & Upd::kHerald) Herald::Tick();
 				if (d & Upd::kHouse) {  // income, courier letters, other mods' purchases, old news fading
 					{ std::scoped_lock l(Lock()); Estates::Tick(); }
+					{ std::scoped_lock l(Lock()); Contracts::Tick(); }
+					ShadowMask::Refresh();  // mask, disguise, cover blown, unmasking (only with ShadowMask installed)
 					Letters::Tick();
 					ModLinks::Tick();
 					std::scoped_lock l(Lock());

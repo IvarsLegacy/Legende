@@ -88,9 +88,14 @@ namespace LGD
 		const bool hooded = ap.hooded;
 		std::scoped_lock l(Lock());
 		auto& c = Engine();
-		if (c.disguised != ap.grayCowl) {
-			spdlog::info("gray cowl {}", ap.grayCowl ? "on - deeds go to the Gray Fox" : "off");
-			c.disguised = ap.grayCowl;
+		// ShadowMask (when installed): a mask makes the deeds the masked outlaw's, a faction disguise makes them nobody's
+		const bool smMask = !ap.grayCowl && ShadowMask::Masked();
+		const bool hidden = ap.grayCowl || smMask || ShadowMask::Disguised();
+		c.maskedOutlaw = smMask;
+		if (c.disguised != hidden) {
+			spdlog::info("disguise {} (gray cowl {}, shadowmask mask {}, disguise '{}')", hidden ? "on - deeds are not yours" : "off", ap.grayCowl, smMask,
+				ShadowMask::DisguiseName());
+			c.disguised = hidden;
 			SendEvent("LGD_PullStats", 0, nullptr);  // QueryStat baseline / hidden part right at the switch (SRTStatTracker)
 		}
 		UpdateSkills(pc);

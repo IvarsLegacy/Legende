@@ -334,6 +334,7 @@ namespace LGD::Estates
 	{
 		float b = Econ::Synergy(OwnedInHold(h)) + Econ::ClearBonus(Clears(h));
 		if (DragonBoom(h, Now())) b += 0.18f;
+		b += Contracts::CharterBonus(h);  // 1.2: the Imperial charter after the Jarl's Gold contract
 		return b;
 	}
 
@@ -384,6 +385,7 @@ namespace LGD::Estates
 			St()["estates_upgrades"] += 1;
 			Engine().RecordAct("property_upgraded", Now(), p.hold, Witnesses(RE::PlayerCharacter::GetSingleton(), 1500.0f), static_cast<float>(cost));
 			spdlog::info("estate upgraded: {} to tier {} for {}", p.id, next, cost);
+			Contracts::On(3, p.hold, 1);
 			return fmt::format("{} is now: {}.", p.name, Econ::kTierName[next]);
 		}
 		return "Unknown property.";
@@ -422,12 +424,14 @@ namespace LGD::Estates
 					pc->AddObjectToContainer(obj, nullptr, n * Econ::CrateCount(it.count, Tier(p)), nullptr);
 			St()[K("_crate", p.id)] = Stat(K("_crate", p.id)) % 100;
 			crates += n;
+			Contracts::On(2, p.hold, n);
 		}
 		return crates ? fmt::format("{} supply crates unloaded into your pack.", crates) : "No supply crates are waiting.";
 	}
 
 	void OnDragonSlain(Hold h)
 	{
+		Contracts::On(1, h, 1);
 		if (h == Hold::None || h == Hold::All || !OwnedInHold(h)) return;
 		St()[std::string("estate_boom:") + HoldCode(h)] = static_cast<std::int32_t>((Now() + Econ::kDragonBoomDays) * 100.0);
 		Notify(fmt::format("A dragon fell in {}: your property there earns 18 % more for 5 days, and raiders keep away.", UI::HoldLabel(h)));
@@ -436,6 +440,7 @@ namespace LGD::Estates
 	void OnCleared(Hold h)
 	{
 		if (h == Hold::None || h == Hold::All) return;
+		Contracts::On(0, h, 1);
 		const auto k = std::string("estate_clears:") + HoldCode(h);
 		if (Stat(k) < Econ::kMaxClears) St()[k] = Stat(k) + 1;
 	}
@@ -443,6 +448,14 @@ namespace LGD::Estates
 	bool TamrielEstatesLoaded() { return GetModuleHandleW(L"TamrielEstates.dll") != nullptr; }
 
 	void RecountOwned() { Recount(); }
+
+	int OwnedIn(Hold h)
+	{
+		if (h != Hold::All) return OwnedInHold(h);
+		int n = 0;
+		for (std::size_t i = 0; i < kHolds; ++i) n += OwnedInHold(static_cast<Hold>(i));
+		return n;
+	}
 
 	void DebugRemigrate()
 	{

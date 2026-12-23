@@ -263,6 +263,11 @@ namespace
 			});
 			return;
 		}
+		if (c.starts_with("contract:")) {  // test: the courier brings a contract now (0 Jarl, 1 Companions, 2 Thieves Guild)
+			const int issuer = std::atoi(c.c_str() + 9);
+			SKSE::GetTaskInterface()->AddTask([issuer] { std::scoped_lock l(Lock()); Contracts::DebugOffer(issuer); });
+			return;
+		}
 		if (c == "estdragon") {
 			SKSE::GetTaskInterface()->AddTask([] {
 				std::scoped_lock l(Lock());

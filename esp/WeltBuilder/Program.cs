@@ -18,6 +18,7 @@
 //   0x8C0 + i GLOB LGD_TitleOffer<i> (proclamations order): 0 owned / not offered, 1 needs fame, 2 can buy, 3 too poor
 //   0x900..   BOOK LGD_Letter_*      Skyrim Reputation's courier letters (data/letters.json "book")
 //   0xA00..   shop branch, shop / title / exit topics, all dialogue infos
+//   0xC00..   BOOK LGD_Contract_*    contract letters from the Jarl / Companions / Thieves Guild (Contracts.cs)
 //   0xB00     ACTI LGD_EstateSign, 0xB10 + i REFR estate signs (see Estates.cs), WRLD / persistent CELL overrides
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -218,6 +219,22 @@ foreach (var ed in LetterTable.All.Select(l => l.Book).Distinct())
 }
 if (bookNext > 0xA00) throw new Exception("letters overflow into 0xA00");
 report.Add($"SR books not taken: {string.Join(", ", srBooks.Keys.Where(k => !bookIds.ContainsKey(k)))}");
+
+// contracts from the Jarl and the guilds (Contracts.cs; native/src/Contracts.cpp sends them): look of a courier note
+{
+    var look = srBooks[LetterTable.All.First().Book];
+    foreach (var (id, ed, name, text) in ContractBooks.All())
+    {
+        var b = (Book)look.Duplicate(K(id));
+        b.EditorID = ed;
+        b.Name = name;
+        b.BookText = text;
+        b.VirtualMachineAdapter = null;
+        b.Teaches = null;
+        mod.Books.Add(b);
+        report.Add($"contract book {id:X3} {ed} \"{name}\"");
+    }
+}
 
 // letters.json
 var letters = new JsonArray();
