@@ -315,7 +315,7 @@ namespace LGD::Book
 					auto pct = [](float mult) { return fmt::format("{:+.0f} %", (mult - 1.0f) * 100.0f); };
 					rows.push_back(GoRow(grp, "Prices at merchants", "goto:effects", "Buying / selling compared to normal prices, depending on your standing here.",
 						"buy " + pct(e.barterBuyMult) + " / sell " + pct(e.barterSellMult)));
-					if (e.fleeChance > 0) rows.push_back(GoRow(grp, "People flee from you", "goto:effects", "Whoever is feared this much, people run away from.", fmt::format("{:.0f} %", e.fleeChance * 100)));
+					if (e.fleeChance > 0) rows.push_back(GoRow(grp, "People flee from you", "goto:effects", "Your soul is so dark that people who know you, or see the marks on you, run away. Not guards, not the bold.", fmt::format("{:.0f} %", e.fleeChance * 100)));
 				}
 			}
 
@@ -494,7 +494,7 @@ namespace LGD::Book
 			add("Speech", Signed(e.speechBonus + e.speechPenalty), "Fame opens doors. A hood also hides a good name.");
 			add("Sneak / pickpocket", Signed(e.sneakBonus) + " / " + Signed(e.pickpocketBonus), "A shady name helps in the shadows.");
 			add("Shout cooldown", pct(e.shoutCooldownMult), "The Dragonborn's legend makes the Voice return faster.");
-			add("People flee from you", fmt::format("{:.0f} %", e.fleeChance * 100), "Whoever is feared this much, people run away from.");
+			add("People flee from you", fmt::format("{:.0f} %", e.fleeChance * 100), "From morality -300 people who know you, or see the dark marks on you, run away (up to 60 % at -500). Not guards, not the bold.");
 			add("Guards", e.guardsHostile ? "hostile" : "calm", "At a very low standing the guards of a hold attack you.");
 		}
 

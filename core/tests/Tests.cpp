@@ -525,6 +525,30 @@ int main(int argc, char** argv)
 		CHECK(pr.Stat("rumours_believed") > 25 && pr.HoldStanding(Hold::WR, 90.0) > 5.0f, "paid praise lifts standing (%d told, %.1f)", pr.Stat("rumours_believed"), pr.HoldStanding(Hold::WR, 90.0));
 	}
 
+	// ---------------------------------------------------------------- a dark soul makes people flee
+	{
+		std::printf("[F] Flucht\n");
+		Core c = base;
+		c.state.ethos = -500;  // outcast off here: only the fear
+		c.settings.outcast = false;
+		BehaviorContext ctx; ctx.now = 20.0;
+		Appearance dark; dark.ethosPhase = -8; dark.glowingEyes = true;
+		int fled = 0, guards = 0, bold = 0;
+		for (std::uint32_t i = 0; i < 400; ++i) {
+			Listener l = Npc(0x4000 + i, Hold::WR); l.boldness = 0.3f;
+			fled += c.ChooseBehavior(c.Judge(l, {}, dark, 20.0), l, dark, ctx) == Behavior::Fear;
+			Listener g = Npc(0x4000 + i, Hold::WR, Role::Guard); g.boldness = 0.3f;
+			guards += c.ChooseBehavior(c.Judge(g, {}, dark, 20.0), g, dark, ctx) == Behavior::Fear;
+			Listener b = Npc(0x4000 + i, Hold::WR); b.boldness = 0.9f;
+			bold += c.ChooseBehavior(c.Judge(b, {}, dark, 20.0), b, dark, ctx) == Behavior::Fear;
+		}
+		Core n = base; n.state.ethos = -200;
+		int none = 0;
+		for (std::uint32_t i = 0; i < 400; ++i) { Listener l = Npc(0x4000 + i, Hold::WR); l.boldness = 0.3f; none += n.ChooseBehavior(n.Judge(l, {}, dark, 20.0), l, dark, ctx) == Behavior::Fear; }
+		std::printf("    Moral -500: %d/400 fliehen (Wachen %d, Mutige %d); Moral -200: %d\n", fled, guards, bold, none);
+		CHECK(fled > 160 && fled < 300 && guards == 0 && bold == 0 && none == 0, "dark soul: about 60 %% flee, never guards or the bold, nobody above -300");
+	}
+
 	// ---------------------------------------------------------------- relationship stories (Heartbound)
 	{
 		std::printf("[R] Beziehungsgeruechte\n");

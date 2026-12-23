@@ -915,6 +915,16 @@ namespace Legende
 			Unit(l.formId ^ 0x51EDu, static_cast<std::uint64_t>(c.now * 24.0)) < 0.15 * c.darkRumour)
 			return Behavior::Mob;
 		if (crowdFull) return Behavior::None;
+		// a very evil soul frightens people (Effects fleeChance, moral -300 .. -500: up to 60 %; user 23.12.): whoever knows what
+		// you are, or sees the dark marks on you, runs. Not guards, not bold people, not those who like you.
+		if (settings.gameEffects && l.role != Role::Guard && l.boldness <= 0.7f && j.level != Level::Liked && j.level != Level::Admired &&
+			j.level != Level::Worshipped) {
+			const float m = Moral();
+			const bool knows = j.level != Level::Unknown && j.level != Level::Newcomer;
+			const bool sees = a.horns || a.glowingEyes || a.ethosPhase <= -4;
+			const float flee = m <= -300 ? std::min(0.6f, (-m - 300.0f) / 200.0f * 0.6f) : 0.0f;
+			if (flee > 0 && (knows || sees) && Unit(l.formId ^ 0xF1EEu, static_cast<std::uint64_t>(c.now * 24.0)) < flee) return Behavior::Fear;
+		}
 		if (roll > 0.2 + 0.3 * famous) return Behavior::None;  // most people just go on with their day
 		const double pick = Unit(l.formId ^ 0x9E3779B9u, static_cast<std::uint64_t>(c.now * 24.0) + 17);  // which reaction
 		const bool   positive = j.level == Level::Admired || j.level == Level::Worshipped;
