@@ -416,6 +416,8 @@ namespace Legende
 		return 0;
 	}
 
+	constexpr float kGuardSelfDefenceMoral = -10.0f;  // killing a guard is never quite clean
+
 	std::uint32_t Core::RecordKill(const KillInfo& k, double now)
 	{
 		Count("kills", now);
@@ -441,7 +443,12 @@ namespace Legende
 			d.key = rule->id;
 			Count("kill:" + rule->id, now);
 			if (rule->id == "guard") Count("guards_killed", now);
-			if ((rule->id == "guard" || rule->id == "civilian") && !k.wasHostileBeforeCombat) {
+			// a guard who attacked you or a follower while you had no bounty (k.wasHostileBeforeCombat for guards, see the DLL):
+			// self-defence, a small moral cost and no murder news. Only once a day: frenzy spells or picking fights through
+			// a follower must not make guards free game, every further one is murder again.
+			const bool selfDefence = rule->id == "guard" && k.wasHostileBeforeCombat && !CapReached("guard_selfdefence", now, 1);
+			if (selfDefence) Count("guards_selfdefence", now);
+			if ((rule->id == "guard" && !selfDefence) || (rule->id == "civilian" && !k.wasHostileBeforeCombat)) {
 				Count("murders", now);
 				if (!k.witnesses.empty()) Count("murders_witnessed", now);
 			}
@@ -450,10 +457,8 @@ namespace Legende
 				Count("livestock_killed", now);
 				if (HasId(k.races, "ChickenRace")) Count("chickens", now);
 			}
-			// a guard who attacked you while you had no bounty (k.wasHostileBeforeCombat for guards, see the DLL): counted,
-			// but no moral loss and no murder news
-			const bool selfDefence = rule->id == "guard" && k.wasHostileBeforeCombat;
 			if (selfDefence) {
+				d.moral += kGuardSelfDefenceMoral;
 			} else if (!CapReached("kill:" + rule->id, now, rule->dailyCap)) {
 				d.moral += rule->moral;
 				d.axes = rule->axes;

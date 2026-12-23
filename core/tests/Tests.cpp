@@ -147,10 +147,15 @@ int main(int argc, char** argv)
 			const int murders = c.state.stats["murders"], guards = c.state.stats["guards_killed"];
 			before = c.state.ethos;
 			auto bid = c.RecordKill(brawl, 3.5);
-			CHECK(c.state.ethos == before, "guard in a fight without bounty: no moral loss (%.1f)", c.state.ethos - before);
+			CHECK(std::fabs(c.state.ethos - before + 10.0f) < 0.01f, "guard in a fight without bounty: only -10 (%.1f)", c.state.ethos - before);
 			CHECK(c.state.stats["murders"] == murders, "guard in a fight without bounty is no murder");
 			CHECK(c.state.stats["guards_killed"] == guards + 1, "still counted as a guard killed");
-			CHECK(bid == 0 || !DeedById(c, bid).news.isNews(), "no murder news");
+			CHECK(!DeedById(c, bid).news.isNews(), "no murder news");
+			before = c.state.ethos;
+			auto bid2 = c.RecordKill(brawl, 3.6);  // the second the same day: no more excuse
+			CHECK(std::fabs(c.state.ethos - before + 75.0f) < 0.01f, "second self-defence guard the same day is murder (%.1f)", c.state.ethos - before);
+			CHECK(c.state.stats["murders"] == murders + 1, "second one counts as murder");
+			CHECK(DeedById(c, bid2).news.isNews(), "second one is news");
 		}
 		for (int i = 0; i < 6; ++i) c.RecordKill(guard, 4.0 + i);
 		std::printf("    Moral nach 7 Wachenmorden: %.0f, Outcast=%d, Phase=%d\n", c.Moral(), c.state.outcast, c.OverlayPhase());

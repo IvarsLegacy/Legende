@@ -15,6 +15,13 @@ namespace LGD
 	{
 		using Ctl = RE::BSEventNotifyControl;
 		std::unordered_map<RE::FormID, double> g_aggressors;  // actors that attacked the player first (day)
+		std::unordered_map<RE::FormID, std::int32_t> g_guardBountyAtFight;  // a guard's hold bounty when he started fighting you or a follower
+
+		std::int32_t CrimeGold(RE::Actor* a)
+		{
+			auto f = a ? a->GetCrimeFaction() : nullptr;
+			return f ? f->GetCrimeGold() : -1;
+		}
 		std::array<std::int32_t, kHolds>       g_lastBounty{};
 		std::array<bool, kHolds>               g_murderBounty{};  // the open bounty contains a murder (1000)
 		bool                                   g_bountyInit = false;
@@ -46,7 +53,7 @@ namespace LGD
 
 		// Evaluates a kill one frame after the death event, outside the event dispatch, so Legende never works inside the moment of death
 		// (other mods react to the same death from their own threads).
-		void EvaluateKill(RE::ObjectRefHandle victimHandle, RE::ObjectRefHandle killerHandle)
+		void EvaluateKill(RE::ObjectRefHandle victimHandle, RE::ObjectRefHandle killerHandle, std::int32_t bountyAtDeath)
 		{
 			try {
 				auto victimRef = victimHandle.get();
@@ -65,12 +72,23 @@ namespace LGD
 					std::scoped_lock l(Lock());
 					k.wasHostileBeforeCombat = g_aggressors.contains(k.victimId);
 				}
-				// a guard who fought you or your followers while you owed nothing in his hold: friendly fire, a follower's brawl
-				// or another mod's mix-up, not murder. With a bounty the fight is the law catching up with you, and it stays murder.
-				if (k.isGuard && (k.wasHostileBeforeCombat || victim->IsHostileToActor(pc))) {
-					auto cf = victim->GetCrimeFaction();
-					k.wasHostileBeforeCombat = cf && cf->GetCrimeGold() <= 0;
-					if (k.wasHostileBeforeCombat) spdlog::info("guard {:08X} fought you without a bounty: self-defence", k.victimId);
+				// a guard who started fighting you or your followers while you owed nothing in his hold: friendly fire, a follower's
+				// brawl or another mod's mix-up, not murder. With a bounty the fight is the law catching up with you; a bounty that
+				// grew during the fight (assault) means you hit first. Only the murder bounty of this very kill may have come on top
+				// (the game books it before this runs; in-game 23.12.). Core allows it once a day.
+				if (k.isGuard) {
+					std::int32_t atFight = -1;
+					{
+						std::scoped_lock l(Lock());
+						if (auto it = g_guardBountyAtFight.find(k.victimId); it != g_guardBountyAtFight.end()) atFight = it->second;
+					}
+					std::int32_t murderGold = 1000;
+					if (auto gs = RE::GameSettingCollection::GetSingleton())
+						if (auto s = gs->GetSetting("iCrimeGoldMurder")) murderGold = s->GetInteger();
+					const auto added = bountyAtDeath - atFight;
+					k.wasHostileBeforeCombat = atFight == 0 && (added == 0 || added == murderGold);
+					spdlog::info("guard {:08X}: bounty at fight {}, at death {} -> {}", k.victimId, atFight, bountyAtDeath,
+						k.wasHostileBeforeCombat ? "self-defence" : "murder");
 				}
 				// fallback like ETHOS: an actor hostile at death counts as hostile unless it is a guard
 				if (!k.wasHostileBeforeCombat && !k.isGuard && victim->IsHostileToActor(pc)) k.wasHostileBeforeCombat = true;
@@ -120,7 +138,9 @@ namespace LGD
 				WatchCrime();
 				const auto victim = ev->actorDying->GetHandle();
 				const auto killer = ev->actorKiller ? ev->actorKiller->GetHandle() : RE::ObjectRefHandle();
-				SKSE::GetTaskInterface()->AddTask([victim, killer] { EvaluateKill(victim, killer); });
+				auto dying = ev->actorDying->As<RE::Actor>();
+				const auto bounty = dying && dying->IsGuard() ? CrimeGold(dying) : -1;
+				SKSE::GetTaskInterface()->AddTask([victim, killer, bounty] { EvaluateKill(victim, killer, bounty); });
 				return Ctl::kContinue;
 			}
 		} g_death;
@@ -194,6 +214,9 @@ namespace LGD
 				// whoever starts combat against the player before the player hurt them is an aggressor
 				std::scoped_lock l(Lock());
 				g_aggressors[ev->actor->GetFormID()] = Now();
+				if (auto g = ev->actor->As<RE::Actor>(); g && g->IsGuard() && !g_guardBountyAtFight.contains(g->GetFormID()))
+					g_guardBountyAtFight[g->GetFormID()] = CrimeGold(g);
+				if (g_guardBountyAtFight.size() > 200) g_guardBountyAtFight.clear();
 				if (g_aggressors.size() > 500)
 					std::erase_if(g_aggressors, [now = Now()](auto& p) { return now - p.second > 1.0; });
 				return Ctl::kContinue;
@@ -643,6 +666,7 @@ namespace LGD
 	{
 		std::scoped_lock l(Lock());
 		g_aggressors.clear();
+		g_guardBountyAtFight.clear();
 		g_lastBounty.fill(0);
 		g_murderBounty.fill(false);
 		g_bountyInit = false;
