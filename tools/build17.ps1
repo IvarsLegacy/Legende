@@ -25,7 +25,8 @@ $dll = "$work\build\windows\x64\release\LegendeCore.dll"
 if ($BuildOnly) { Get-Item $dll | Select-Object Name, Length, LastWriteTime; return }
 if (-not (Test-Path $Zip)) { throw "release zip not found: $Zip (build it first)" }
 $out = $Zip -replace '-SE-AE\.zip$', '-Skyrim-1.7-beta.zip'
-Copy-Item $Zip $out -Force
+if (Test-Path $out) { Remove-Item $out -Force }  # Copy-Item -Force over the old archive is refused here
+Copy-Item $Zip $out
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 $z = [IO.Compression.ZipFile]::Open($out, 'Update')
 try {
