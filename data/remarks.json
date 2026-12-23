@@ -11,103 +11,179 @@
    "By the gods, it's really {him}.",
    "That's {him}. I'd know {him} anywhere.",
    "Look at that. A living legend, right here.",
-   "I told you {he} would come through here."
+   "I told you {he} would come through here.",
+   "Incredible.",
+   "Look, everyone! Look who it is!",
+   "Ha! I knew it!",
+   "What a day this is."
   ],
   "FanFollow": [
    "Wait! Is it true what they say about you?",
    "Can I walk with you a bit? Just a bit.",
-   "I've heard every story about you. Every one!"
+   "I've heard every story about you. Every one!",
+   "Hey! Hey, wait up!",
+   "Just one moment of your time!",
+   "Where are you headed? Can I come?",
+   "I'm your biggest admirer, you know."
   ],
   "ChildFollow": [
    "Are you really the one from the stories?",
    "Can you teach me to fight like you?",
-   "Mama says you're a hero!"
+   "Mama says you're a hero!",
+   "Wait for me!",
+   "Show me your sword! Please?",
+   "When I grow up, I'll be just like you!"
   ],
   "Curious": [
    "Hm. Haven't seen that one around before.",
    "Who's that, then?",
-   "New face. Wonder what {he} wants here."
+   "New face. Wonder what {he} wants here.",
+   "Hm?",
+   "Now who might you be?",
+   "Can't say I know that face.",
+   "Interesting..."
   ],
   "Whisper": [
    "Don't look now. That's {him}.",
    "Keep your voice down, {he}'s right there.",
    "That's the one they talk about.",
-   "I heard things about that one. Bad things."
+   "I heard things about that one. Bad things.",
+   "Shh. Not so loud.",
+   "Don't stare. Just... don't.",
+   "You didn't hear it from me.",
+   "They say a lot of things about that one."
   ],
   "Mock": [
    "Oh look, the great hero. Ha!",
    "Is that supposed to be impressive?",
-   "Mind your purse, everyone."
+   "Mind your purse, everyone.",
+   "Ha! Look at this one!",
+   "Oh, here comes the great hero. Ha!",
+   "Is that supposed to impress me?",
+   "Ha ha! Pathetic."
   ],
   "Contempt": [
    "Disgusting.",
    "People like {him} shouldn't be allowed in town.",
-   "Don't come near me."
+   "Don't come near me.",
+   "Tch.",
+   "Keep walking.",
+   "Don't you dare talk to me."
   ],
   "ThrowRotten": [
    "Take that, you wretch!",
-   "Get out of our town!"
+   "Get out of our town!",
+   "Take that!",
+   "Here's what we think of you!",
+   "Catch!"
   ],
   "Fear": [
    "Stay away from me!",
    "Gods, don't let {him} notice me.",
-   "Please, I don't want any trouble."
+   "Please, I don't want any trouble.",
+   "Leave me alone!",
+   "Stay back! Stay away from me!",
+   "Gods, no! Please!",
+   "Don't hurt me!",
+   "Run! Run!"
   ],
   "StepAside": [
    "Make way, make way.",
    "After you. Please.",
-   "I'll just... step aside."
+   "I'll just... step aside.",
+   "Sorry. Sorry.",
+   "After you.",
+   "I'll just... get out of your way.",
+   "Didn't mean to block your path."
   ],
   "Suspicion": [
    "Something's not right about that one.",
    "I'm keeping my eye on you.",
-   "Where were you last night, I wonder?"
+   "Where were you last night, I wonder?",
+   "I've got my eye on you.",
+   "Hands where I can see them.",
+   "Something's not right about you.",
+   "Don't try anything."
   ],
   "Hostile": [
    "You've got some nerve showing your face here.",
-   "Walk on, before I lose my temper."
+   "Walk on, before I lose my temper.",
+   "You'll pay for what you did!",
+   "Murderer!",
+   "Come here!",
+   "Enough! This ends now!"
   ],
   "Mob": [
    "I know what you are!",
-   "Someone has to put a stop to you!"
+   "Someone has to put a stop to you!",
+   "Get {him}!",
+   "There! That's the one!",
+   "Don't let {him} get away!",
+   "For our town!"
   ],
   "Worry": [
    "I hope {he} isn't staying long.",
-   "Trouble follows that one, mark my words."
+   "Trouble follows that one, mark my words.",
+   "Are you hurt? You look terrible.",
+   "Easy now. Easy.",
+   "Somebody fetch a healer!",
+   "Sit down before you fall down."
   ],
   "Bow": [
    "My respects.",
    "An honour.",
-   "Welcome, welcome."
+   "Welcome, welcome.",
+   "It's an honour.",
+   "At your service."
   ],
   "Kneel": [
    "Bless you for what you've done.",
-   "We are not worthy."
+   "We are not worthy.",
+   "I kneel before you.",
+   "Forgive me, I had to.",
+   "Blessed be this day."
   ],
   "Wave": [
    "Hey there!",
    "Good to see you again!",
-   "Over here, friend!"
+   "Over here, friend!",
+   "Over here! Hello!",
+   "Good to see you!",
+   "Safe travels, friend!"
   ],
   "Salute": [
    "Hail!",
    "At your service.",
-   "For Skyrim!"
+   "For Skyrim!",
+   "Honour to you!",
+   "Glory to you!",
+   "At your command!"
   ],
   "Pray": [
    "Mara keep me...",
    "Divines, protect us.",
-   "Arkay, watch over us."
+   "Arkay, watch over us.",
+   "Divines watch over you.",
+   "Thank the Nine for you.",
+   "Talos guide you.",
+   "May Arkay keep you safe."
   ],
   "Beg": [
    "Spare a coin for the poor?",
    "A septim, please? Anything helps.",
-   "You've got a kind face. Spare some coin?"
+   "You've got a kind face. Spare some coin?",
+   "Please, a coin. Just one coin.",
+   "Spare something for a poor soul?",
+   "Anything helps. Anything.",
+   "Bless you, bless you..."
   ],
   "Bless": [
    "May the Divines watch over you.",
    "Go with the gods.",
-   "Kynareth guide your steps."
+   "Kynareth guide your steps.",
+   "May your path be bright.",
+   "Kynareth guard your road.",
+   "You have my blessing."
   ]
  },
  "passing": {
