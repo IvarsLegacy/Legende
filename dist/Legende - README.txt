@@ -17,7 +17,8 @@ Do not use together with (Legende replaces them):
 - Skyrim Reputation, Skyrim Reputation Improved, Skyrim Reputation - Fixed and Patched
 - Tamriel Renown
 - RE - Real Estate / Real Estate Continued
-- Tamriel Estates (Legende 1.1 has its own expansions, guards, raids and trade events; a notice appears if both run)
+- Tamriel Estates (Legende 1.1 has its own expansions, guards, raids, trade events and contracts; a notice appears if both run)
+- Shadowmask - Dynamic Faction Disguises and Bounties: optional, works together (see above)
 
 Installation
 - Install with Vortex or Mod Organizer 2. You can add it to an existing save.
@@ -31,6 +32,14 @@ How to use
   Book of Legend. Bandits, Forsworn or vampires raid unguarded property now and then; switch: module "Raids on your
   property" or Legende.ini [Modules] EstateRaids = 0. Trade events change every 4 days, a slain dragon or cleared
   dungeons help your property in that hold, an unpaid bounty lets the jarl seize part of the income.
+- Contracts (1.1): once you own property, the Jarl's steward, the Companions and the Thieves Guild (members only)
+  send contracts by courier (Bronze, Silver, Gold): clear a lair, slay a dragon, deliver crates, expand. Do it in the
+  world; pay and a letter of thanks come by courier. A Gold contract for a Jarl brings an Imperial Charter (+10 %
+  income in that hold). Switch: module "Contracts by courier" or Legende.ini [Modules] Contracts = 0.
+- Shadowmask (optional): behind its mask or a faction disguise your deeds are not yours. Unmasked in front of a
+  guard, the masked outlaw's deeds become yours. Legende only reads Shadowmask's status file.
+- A guard who started a fight with you or your follower while you had no bounty costs only -10 and is no murder
+  (once a day).
 - Settings file: SKSE\Plugins\Legende\Legende.ini. Log: Documents\My Games\Skyrim Special Edition\SKSE\Legende.log
 
 Troubleshooting
