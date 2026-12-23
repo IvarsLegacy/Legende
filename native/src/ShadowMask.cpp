@@ -105,7 +105,9 @@ namespace LGD::ShadowMask
 		// unmasking seen by a guard: ShadowMask moved a hold's masked bounty onto the real name
 		if (before.masked && !now.masked)
 			for (std::size_t h = 0; h < now.real.size(); ++h)
-				if (before.maskedBounty[h] > 0 && now.maskedBounty[h] == 0 && now.real[h] > before.real[h]) {
+				// the real bounty rises exactly when the mask comes off: ShadowMask merged the masked one (in-game 23.12.: the
+				// file with the masked bounty may not have been read yet when the mask came off, so only the real side is compared)
+				if (now.real[h] > before.real[h]) {
 					const int n = c.UnmaskOutlaw(Now(), static_cast<Hold>(h), Witnesses(pc, 2500.0f));
 					spdlog::info("shadowmask: unmasked in front of a guard in {} - {} deeds of the masked outlaw are yours now", HoldCode(static_cast<Hold>(h)), n);
 					Notify("They saw your face. Everyone will know who the masked outlaw is.");
