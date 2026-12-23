@@ -32,8 +32,13 @@ Event OnLGDReact(String asEvent, String asTopic, Float afBehavior, Form akSender
 		Debug.SendAnimationEvent(npc, "IdleChairExitStart")
 		npc.ClearLookAt()
 	EndIf
+	If npc.IsEssential() ; quest people: no package (it would walk them away from their duties) - they look at you, the DLL turns them
+		npc.SetLookAt(Game.GetPlayer(), False)
+		Return
+	EndIf
 	ReferenceAlias slot = FindSlot(npc)
 	If !slot
+		npc.SetLookAt(Game.GetPlayer(), False)
 		Return
 	EndIf
 	slot.ForceRefTo(npc)

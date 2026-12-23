@@ -246,12 +246,34 @@ int main(int argc, char** argv)
 		std::printf("\n");
 		CHECK(counts[(int)Behavior::Admire] + counts[(int)Behavior::FanFollow] + counts[(int)Behavior::Bow] + counts[(int)Behavior::Kneel] + counts[(int)Behavior::Wave] > 30, "heroes get admired");
 		CHECK(counts[(int)Behavior::Admire] > 5, "applause is still the most common way (%d)", counts[(int)Behavior::Admire]);
-		CHECK(counts[(int)Behavior::None] > 60, "but most people just go on");
+		CHECK(counts[(int)Behavior::None] > 30 && counts[(int)Behavior::None] < 120, "a worshipped hero turns most heads, not all (%d)", counts[(int)Behavior::None]);
 		BehaviorContext busy = ctx; busy.npcInDialogue = true;
 		auto jj = c.Judge(Npc(0x3000, Hold::WR), {}, {}, 20.0);
 		CHECK(c.ChooseBehavior(jj, Npc(0x3000, Hold::WR), {}, busy) == Behavior::None, "never during dialogue");
-		BehaviorContext full = ctx; full.activeReactors = 4;
-		CHECK(c.ChooseBehavior(jj, Npc(0x3000, Hold::WR), {}, full) == Behavior::None, "limited number of reactors");
+		BehaviorContext full = ctx; full.activeReactors = 12;
+		CHECK(c.ChooseBehavior(jj, Npc(0x3000, Hold::WR), {}, full) == Behavior::None, "limited number of reactors (12)");
+		{  // a crowd: with 8 people already clapping, others still join in; but no more than 4 follow or come over
+			BehaviorContext crowd = ctx; crowd.activeReactors = 8; crowd.activeMovers = 4;
+			int standing = 0, movers = 0;
+			for (std::uint32_t i = 0; i < 300; ++i) {
+				Listener l = Npc(0x5000 + i, Hold::WR); l.boldness = (i % 10) / 10.0f;
+				auto b = c.ChooseBehavior(c.Judge(l, {}, {}, 20.0), l, {}, crowd);
+				if (b != Behavior::None) (IsMover(b) ? movers : standing)++;
+			}
+			CHECK(standing > 30 && movers == 0, "crowd: %d more join in, %d movers", standing, movers);
+		}
+		{  // quest people (essential) clap and bow too, but never follow
+			BehaviorContext ess = ctx; ess.npcEssential = true;
+			int standing = 0, movers = 0;
+			for (std::uint32_t i = 0; i < 300; ++i) {
+				Listener l = Npc(0x6000 + i, Hold::WR); l.boldness = (i % 10) / 10.0f;
+				auto b = c.ChooseBehavior(c.Judge(l, {}, {}, 20.0), l, {}, ess);
+				if (b != Behavior::None) (IsMover(b) ? movers : standing)++;
+			}
+			CHECK(standing > 100 && movers == 0, "quest people: %d react standing, %d movers", standing, movers);
+			BehaviorContext scene = ctx; scene.npcInScene = true;
+			CHECK(c.ChooseBehavior(jj, Npc(0x3000, Hold::WR), {}, scene) == Behavior::None, "never while a scene runs");
+		}
 		Listener kid = Npc(0x3001, Hold::WR); kid.isChild = true; kid.role = Role::Child;
 		auto bk = c.ChooseBehavior(c.Judge(kid, {}, {}, 20.0), kid, {}, ctx);
 		CHECK(bk == Behavior::ChildFollow || bk == Behavior::Curious || bk == Behavior::None, "children only harmless (%s)", BehaviorName(bk));

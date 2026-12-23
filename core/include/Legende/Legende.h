@@ -295,13 +295,17 @@ namespace Legende
 	enum class Behavior : std::uint8_t { None, Admire, FanFollow, ChildFollow, Curious, Whisper, Mock, Contempt, ThrowRotten, Fear, StepAside, Suspicion, Hostile, Mob, Worry,
 	                              Bow, Kneel, Wave, Salute, Pray, Beg, Bless, Count };
 	const char* BehaviorName(Behavior b);
+	inline bool IsMover(Behavior b) { return b == Behavior::FanFollow || b == Behavior::ChildFollow || b == Behavior::Mob || b == Behavior::Hostile || b == Behavior::Worry; }
 
 	struct BehaviorContext
 	{
 		bool  playerInCombat = false, npcInCombat = false, npcInDialogue = false, npcInScene = false, npcQuestBusy = false;
+		bool  npcEssential = false;  // quest people: they may clap, bow or whisper, but never follow, flee or attack
 		bool  playerBadlyHurt = false;
 		int   activeReactors = 0;     // NPCs currently running a reaction package nearby
-		int   maxReactors = 4;
+		int   maxReactors = 12;   // standing reactions at once (Skyrim Reputation let up to 14-15 react together; user 23.12.)
+		int   activeMovers = 0;   // of them: following, coming over, attacking
+		int   maxMovers = 4;
 		double now = 0;
 		double npcLastReaction = -1;  // day of this NPC's last reaction
 		float cooldownHours = 6;

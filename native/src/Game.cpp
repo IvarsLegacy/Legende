@@ -390,9 +390,9 @@ namespace LGD
 		auto mtm = RE::MenuTopicManager::GetSingleton();
 		auto speaker = mtm ? mtm->speaker.get() : nullptr;
 
-		int active = 0;
+		int active = 0, movers = 0;
 		for (auto& [id, r] : g_react)
-			if (r.b != Behavior::None && (now - r.since) * 24.0 < 0.5) ++active;
+			if (r.b != Behavior::None && (now - r.since) * 24.0 < 0.5) { ++active; if (Legende::IsMover(r.b)) ++movers; }
 
 		// rumour attacks: strongest dark story per hold (computed once), at most one attack a day per place, never in an inn
 		std::array<float, kHolds + 1> darkCache; darkCache.fill(-1.0f);
@@ -428,9 +428,13 @@ namespace LGD
 			c.playerInCombat = pc->IsInCombat();
 			c.npcInCombat = a->IsInCombat();
 			c.npcInDialogue = speaker && speaker.get() == a;
-			c.npcQuestBusy = a->IsEssential();  // conservative until scene/alias checks are verified in game
+			// quest people (essential) used to be left out entirely - in a city that is most named people, so a crowd stayed
+			// small (user 23.12.). Now: not while a scene runs with them; standing gestures only (Core: npcEssential)
+			c.npcInScene = a->GetCurrentScene() != nullptr;
+			c.npcEssential = a->IsEssential();
 			c.playerBadlyHurt = hpMax > 0 && hp / hpMax < 0.3f;
 			c.activeReactors = active;
+			c.activeMovers = movers;
 			c.npcLastReaction = R.last;
 			c.playerOutcast = g_core.state.outcast;
 			c.playerThaneHere = IsThaneOf(L.hold);
@@ -438,6 +442,8 @@ namespace LGD
 			c.darkRumour = darkIn(L.hold);
 			c.rumourAttackOk = rumourOk;
 			auto b = g_core.ChooseBehavior(J, L, ap, c);
+			// quest people never run off, step away or attack - that would pull them out of their packages
+			if (c.npcEssential && (Legende::IsMover(b) || b == Behavior::Fear || b == Behavior::StepAside || b == Behavior::Mob)) b = Behavior::None;
 			if (c.darkRumour >= 0.4f && L.boldness > 0.7f && L.goodness > 0)
 				spdlog::debug("rumour check: {} level {} busy {} ok {} -> {}", a->GetDisplayFullName(), static_cast<int>(J.level), c.npcQuestBusy, c.rumourAttackOk, BehaviorName(b));
 			if (b == Behavior::Mob && !c.playerOutcast) {  // a rumour attack: one a day per place
@@ -451,6 +457,7 @@ namespace LGD
 			if (b != Behavior::None) {
 				R = { now, now, b };
 				++active;
+				if (Legende::IsMover(b)) ++movers;
 				SetRank(a, fBehave, static_cast<int>(b));
 				SendEvent("LGD_React", static_cast<float>(b), a);
 				Gestures::Start(a, b, L, dist);

@@ -894,22 +894,23 @@ namespace Legende
 		if (c.playerInCombat || c.npcInCombat || c.npcInDialogue || c.npcInScene || c.npcQuestBusy) return Behavior::None;
 		if (c.npcLastReaction >= 0 && (c.now - c.npcLastReaction) * 24.0 < c.cooldownHours) return Behavior::None;
 		bool  crowdFull = c.activeReactors >= c.maxReactors;
+		const bool moversFull = crowdFull || c.npcEssential || c.activeMovers >= c.maxMovers;  // following / coming over / attacking: at most 4
 		double roll = Unit(l.formId, static_cast<std::uint64_t>(c.now * 24.0));
 		float famous = std::min(1.0f, j.familiarity / 12.0f);
 
-		if (c.playerBadlyHurt && j.score > 0.3f && !l.isChild) return crowdFull ? Behavior::None : Behavior::Worry;
+		if (c.playerBadlyHurt && j.score > 0.3f && !l.isChild) return moversFull ? Behavior::None : Behavior::Worry;
 		if (a.beastForm) return Behavior::Fear;
 		if (l.isChild) {
-			if (j.level == Level::Admired || j.level == Level::Worshipped) return roll < 0.6 && !crowdFull ? Behavior::ChildFollow : Behavior::Curious;
+			if (j.level == Level::Admired || j.level == Level::Worshipped) return roll < 0.6 && !moversFull ? Behavior::ChildFollow : Behavior::Curious;
 			if (j.level == Level::Feared || j.level == Level::Hated || a.horns) return Behavior::Fear;
 			if (j.level == Level::Liked && roll < 0.3) return Behavior::Curious;
 			return Behavior::None;
 		}
 		if (c.playerOutcast && l.role == Role::Guard) return Behavior::Hostile;
-		if (c.playerOutcast && l.goodness > 0 && l.boldness > 0.7f && !crowdFull) return Behavior::Mob;
+		if (c.playerOutcast && l.goodness > 0 && l.boldness > 0.7f && !moversFull) return Behavior::Mob;
 		// dark rumours (vampire, werewolf, murder ...): now and then a bold, decent person takes matters into their own hands.
 		// Never guards (they have the law), traders, nobles, priests or beggars; never someone who admires the player.
-		if (c.darkRumour >= 0.4f && c.rumourAttackOk && !crowdFull && l.goodness > 0 && l.boldness > 0.7f &&
+		if (c.darkRumour >= 0.4f && c.rumourAttackOk && !moversFull && l.goodness > 0 && l.boldness > 0.7f &&
 			l.role != Role::Guard && l.role != Role::Merchant && l.role != Role::Innkeeper && l.role != Role::Jarl && l.role != Role::Courtier &&
 			l.role != Role::Priest && l.role != Role::Beggar && l.role != Role::Bard && j.level != Level::Admired && j.level != Level::Worshipped &&
 			Unit(l.formId ^ 0x51EDu, static_cast<std::uint64_t>(c.now * 24.0)) < 0.15 * c.darkRumour)
@@ -917,7 +918,7 @@ namespace Legende
 		if (crowdFull) return Behavior::None;
 		// a very evil soul frightens people (Effects fleeChance, moral -300 .. -500: up to 60 %; user 23.12.): whoever knows what
 		// you are, or sees the dark marks on you, runs. Not guards, not bold people, not those who like you.
-		if (settings.gameEffects && l.role != Role::Guard && l.boldness <= 0.7f && j.level != Level::Liked && j.level != Level::Admired &&
+		if (settings.gameEffects && !c.npcEssential && l.role != Role::Guard && l.boldness <= 0.7f && j.level != Level::Liked && j.level != Level::Admired &&
 			j.level != Level::Worshipped) {
 			const float m = Moral();
 			const bool knows = j.level != Level::Unknown && j.level != Level::Newcomer;
@@ -925,7 +926,13 @@ namespace Legende
 			const float flee = m <= -300 ? std::min(0.6f, (-m - 300.0f) / 200.0f * 0.6f) : 0.0f;
 			if (flee > 0 && (knows || sees) && Unit(l.formId ^ 0xF1EEu, static_cast<std::uint64_t>(c.now * 24.0)) < flee) return Behavior::Fear;
 		}
-		if (roll > 0.2 + 0.3 * famous) return Behavior::None;  // most people just go on with their day
+		// how many react at all: most people go on with their day, but a hero or a monster turns heads (user 23.12.: a crowd must
+		// visibly react; Skyrim Reputation let up to 14-15 people react together)
+		double share = 0.2 + 0.3 * famous;
+		if (j.level == Level::Worshipped || j.level == Level::Feared) share = std::max(share, 0.8);
+		else if (j.level == Level::Admired || j.level == Level::Hated) share = std::max(share, 0.65);
+		else if (j.level == Level::Liked || j.level == Level::Disliked) share = std::max(share, 0.4);
+		if (roll > share) return Behavior::None;
 		const double pick = Unit(l.formId ^ 0x9E3779B9u, static_cast<std::uint64_t>(c.now * 24.0) + 17);  // which reaction
 		const bool   positive = j.level == Level::Admired || j.level == Level::Worshipped;
 		const float  moral = Moral();
@@ -941,7 +948,7 @@ namespace Legende
 
 		switch (j.level) {
 		case Level::Worshipped:
-			if (l.boldness > 0.5f && pick < 0.4) return Behavior::FanFollow;
+			if (l.boldness > 0.5f && pick < 0.4 && !moversFull) return Behavior::FanFollow;
 			if (pick < 0.55) return Behavior::Admire;
 			if (pick < 0.7) return l.goodness > 0 && moral > 0 ? Behavior::Kneel : Behavior::Bow;
 			return Behavior::Bow;

@@ -6,7 +6,7 @@
 //   0x801 LGD_BehaviorFaction    rank = Legende::Behavior of a running reaction (0 none)
 //   0x803..0x807 globals         moral, fame, outcast, standing here, overlay phase (mirrored by the DLL)
 //   0x810 LGD_MainQuest          script LGD_Main (MCM, menus)
-//   0x811 LGD_ReactQuest         6 reactor aliases with the reaction packages; script LGD_React assigns them
+//   0x811 LGD_ReactQuest        14 reactor aliases with the reaction packages; script LGD_React assigns them
 //   0x820.. packages
 //   0x8A0 LGD_SkinFix            emergency repair of empty skin texture overrides (console: bat lgdskinfix)
 using Mutagen.Bethesda;
@@ -353,7 +353,7 @@ var react = new Quest(new FormKey(key, 0x811), SkyrimRelease.SkyrimSE)
 };
 var aliasFlags = QuestAlias.Flag.Optional | QuestAlias.Flag.AllowReserved | QuestAlias.Flag.AllowReuseInQuest;
 var reactors = new List<QuestAlias>();
-for (uint i = 0; i < 6; i++)
+for (uint i = 0; i < 14; i++)  // 12 reactions at once (user 23.12.) + 2 spare while one is being cleared
 {
     var a = new QuestAlias { ID = i, Name = $"Reactor{i}", Flags = aliasFlags };
     react.Aliases.Add(a);

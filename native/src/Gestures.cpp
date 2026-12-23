@@ -200,6 +200,7 @@ namespace LGD::Gestures
 
 		// plays a short gesture once more after 'gap' seconds, 'left' times; dropped when a save was loaded meanwhile,
 		// or when the NPC is busy now (combat, furniture, walking)
+		void TurnToPlayer(RE::Actor* a);
 		void PlayAgain(RE::ActorHandle h, std::string ev, int left, float gap)
 		{
 			const std::uint32_t gen = g_gen.load();
@@ -211,6 +212,7 @@ namespace LGD::Gestures
 					auto p = h.get();
 					auto a = p.get();
 					if (!a || !CanGesture(a) || a->IsMoving()) return;
+					TurnToPlayer(a);  // the package may have turned them away meanwhile (in-game 23.12.: applause with the back to you)
 					const char* how = "";
 					const bool  ok = PlayIdleOrEvent(a, ev, how);
 					spdlog::info("gesture {} -> {} again ({}, {})", a->GetDisplayFullName(), ev, ok ? "ok" : "not accepted", how);
