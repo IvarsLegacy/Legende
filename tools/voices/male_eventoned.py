@@ -4,6 +4,8 @@ user deletes again after this render, 23.12.2026). Same pipeline as herald.py: e
 
   python -I tools/voices/male_eventoned.py cost            lines and characters (no API call)
   python -I tools/voices/male_eventoned.py render <voice>  renders every line not rendered yet
+  python -I tools/voices/male_eventoned.py render <voice> <folder>   another voice (23.12.: FemaleNord, FemaleCommoner,
+                                                           FemaleCondescending, FemaleCommander; voices/<folder lower case>)
 
 Lines with {he}/{him}/... exist twice, for a male (_m) and a female (_f) player. Lines with {title} or {partner}
 are skipped (spoken names change at runtime); the titles get their own greetings instead.
@@ -88,12 +90,14 @@ def lines():
     return out
 
 
-def render(voice):
+def render(voice, folder="MaleEvenToned"):
+    global OUT
+    OUT = ROOT / "voices" / folder.lower()
     raw, wav, xwm = OUT / "_mp3", OUT / "wav", OUT / "xwm"
     for d in (raw, wav, xwm):
         d.mkdir(parents=True, exist_ok=True)
-    L = lines()
-    (OUT / "lines.json").write_text(json.dumps({"voice": "Heartbound maleeventoned", "voiceTypes": ["MaleEvenToned", "MaleEvenTonedAccented"],
+    L = [x for x in lines() if folder == "MaleEvenToned" or x["key"] != "ChildFollow"]  # adults never speak the children's lines
+    (OUT / "lines.json").write_text(json.dumps({"voice": voice, "folder": folder,
                                                 "lines": L}, indent=1, ensure_ascii=False), encoding="utf-8")
     herald.OUT = wav.parent  # to_xwm writes <OUT>/<stem>.wav and <OUT>/xwm/<stem>.xwm
     done = 0
@@ -112,9 +116,29 @@ def render(voice):
     print("done", done, "new,", len(L), "lines in all")
 
 
+# vanilla voice types (Skyrim.esm) per recorded folder
+TYPES = {"MaleEvenToned": ["0x013AD2", "0x0EA267"], "FemaleNord": ["0x013AE7"], "FemaleCommoner": ["0x013ADE"],
+         "FemaleCondescending": ["0x013AE4"], "FemaleCommander": ["0x013AE3"]}
+
+
+def manifest():
+    """data/voices.json from every voices/<folder>/lines.json that has recordings"""
+    v = json.loads((ROOT / "data" / "voices.json").read_text(encoding="utf-8"))
+    v["voices"] = []
+    for folder, types in TYPES.items():
+        f = ROOT / "voices" / folder.lower() / "lines.json"
+        if f.exists():
+            L = json.loads(f.read_text(encoding="utf-8"))["lines"]
+            v["voices"].append({"folder": folder, "voiceTypes": types, "lines": {x["id"]: x["text"] for x in L}})
+            print(folder, len(L))
+    (ROOT / "data" / "voices.json").write_text(json.dumps(v, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["manifest"]:
+        manifest(); sys.exit()
     if len(sys.argv) > 2 and sys.argv[1] == "render":
-        render(sys.argv[2])
+        render(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else "MaleEvenToned")
     else:
         L = lines()
         print(f"{len(L)} lines, {sum(len(x['text']) for x in L)} characters")
