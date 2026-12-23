@@ -241,6 +241,18 @@ namespace
 			});
 			return;
 		}
+		if (c.starts_with("hear:")) {  // hear:<hex npc>[:<deed id>] - this NPC now knows the deed (default: the newest) as a witness
+			const auto colon = c.find(':', 5);
+			const auto npc = static_cast<std::uint32_t>(std::strtoul(c.substr(5, colon == std::string::npos ? std::string::npos : colon - 5).c_str(), nullptr, 16));
+			const auto deed = colon == std::string::npos ? 0u : static_cast<std::uint32_t>(std::strtoul(c.c_str() + colon + 1, nullptr, 10));
+			std::scoped_lock l(Lock());
+			auto& ds = Engine().state.deeds;
+			auto it = deed ? std::find_if(ds.begin(), ds.end(), [&](const Legende::Deed& d) { return d.id == deed; }) : (ds.empty() ? ds.end() : ds.end() - 1);
+			if (it == ds.end() || !npc) { spdlog::info("debug hear: no such deed"); return; }
+			if (std::find(it->witnesses.begin(), it->witnesses.end(), npc) == it->witnesses.end()) it->witnesses.push_back(npc);
+			spdlog::info("debug hear: {:08X} knows deed {} ({})", npc, it->id, it->key);
+			return;
+		}
 		if (c.starts_with("about:")) {
 			const auto colon = c.find(':', 6);
 			if (colon == std::string::npos) return;
