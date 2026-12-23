@@ -5,9 +5,12 @@
 // Migration: while Real Estate is still active, the deeds in its central safe are read once and become Legende property.
 #include "Plugin.h"
 
+#include "Legende/Econ.h"
+
 #include <nlohmann/json.hpp>
 
 #include <fstream>
+#include <random>
 
 namespace LGD::Estates
 {
@@ -40,6 +43,37 @@ namespace LGD::Estates
 		{
 			auto dh = RE::TESDataHandler::GetSingleton();
 			return dh && r.id && !r.plugin.empty() ? dh->LookupForm(r.id, r.plugin) : nullptr;
+		}
+
+		int Stat(const std::string& k, int def = 0) { return St().contains(k) ? St()[k] : def; }
+		int Day() { return static_cast<int>(Now()); }
+		bool RaidsOn() { return Engine().settings.estateRaids; }
+
+		int OwnedInHold(Hold h)
+		{
+			int n = 0;
+			for (auto& p : g_props) if (p.hold == h && p.type != "special" && Level(p) > 0) ++n;
+			return n;
+		}
+		bool DragonBoom(Hold h, double day) { return Stat(std::string("estate_boom:") + HoldCode(h)) > static_cast<int>(day * 100.0); }
+		int  Clears(Hold h) { return Stat(std::string("estate_clears:") + HoldCode(h)); }
+
+		// income of one day, every modifier included (Tick books it, WeekNow shows 7 of them)
+		double DayIncome(const Property& p, int day, Econ::Event ev)
+		{
+			const int lvl = Level(p);
+			if (!lvl || p.type == "special") return 0.0;
+			double v = IncomeWeek(p, lvl) / g_periodDays;
+			v *= 1.0 + HoldBonus(p.hold);
+			v *= Econ::EventIncome(ev, p.type);
+			v *= 1.0 - Econ::BountyCut(Bounty(p.hold));
+			if (Stat(K("_dmg", p.id)) > day) v *= 0.5;
+			return v;
+		}
+		double DayWages(const Property& p, Econ::Event ev)
+		{
+			if (!Level(p)) return 0.0;
+			return WagesWeek(p) * Econ::EventUpkeep(ev) / g_periodDays;
 		}
 
 		float SpecialBonus()
@@ -89,7 +123,8 @@ namespace LGD::Estates
 		if (p.type == "special") return 0;
 		const int rent = std::clamp(lvl - 1, 0, 4);
 		const float mult = (p.type == "farm" || p.type == "mine") ? 1.0f : g_rentMult[rent];
-		return static_cast<int>(std::lround(p.incomeWeek * mult * (1.0f + SpecialBonus())));
+		const float tier = Level(p) > 0 ? Econ::TierIncome(Tier(p)) : 1.0f;
+		return static_cast<int>(std::lround(p.incomeWeek * mult * tier * (1.0f + SpecialBonus())));
 	}
 	int IncomeWeek(const Property& p) { return Level(p) > 0 ? IncomeWeek(p, Level(p)) : 0; }
 
@@ -174,6 +209,7 @@ namespace LGD::Estates
 			St().erase(K("", p.id));
 			St().erase(K("_paid", p.id));
 			St().erase(K("_since", p.id));
+			for (auto k : { "_tier", "_guard", "_dmg", "_crate" }) St().erase(K(k, p.id));
 			Recount();
 			if (p.type == "mine") ApplyMine(p, false);
 			Engine().RecordAct("property_sold", Now(), p.hold, {}, static_cast<float>(p.sellPrice));
@@ -216,27 +252,195 @@ namespace LGD::Estates
 	{
 		if (g_props.empty()) return;
 		auto& s = St();
-		const int today = static_cast<int>(Now());
+		const int today = Day();
 		if (!s.contains("estate_day")) { s["estate_day"] = today; return; }
 		const int last = s["estate_day"];
 		if (today < last) { s["estate_day"] = today; return; }  // the clock went back (console): start counting from here
 		const int days = std::min(60, today - last);
 		if (days <= 0) return;
 		s["estate_day"] = today;
-		int perWeek = 0;
-		for (auto& p : g_props) perWeek += IncomeWeek(p);
-		perWeek -= UpkeepWeek();  // miners' wages, as Real Estate charged them every period
-		if (perWeek == 0) return;
-		// keep the fraction so small incomes are not lost; wages the income cannot cover stay owed (estate_gold < 0 is
-		// not allowed: the rest goes to estate_debt and is paid from the next income)
-		std::int64_t total100 = s["estate_frac"] + std::llround(perWeek * 100.0 * days / g_periodDays) - s["estate_debt"] * 100LL;
+		if (!s.contains("estate_seed")) s["estate_seed"] = static_cast<std::int32_t>(std::random_device{}() & 0x7fffffff);
+		const auto seed = static_cast<std::uint64_t>(s["estate_seed"]);
+		// day by day (1.1): every day has its trade event, its raids and its supply crates
+		double total = 0.0;
+		std::vector<std::string> news;
+		int raided = 0, repelled = 0, lost = 0;
+		for (int d = today - days + 1; d <= today; ++d) {
+			const auto ev = Econ::EventOn(d);
+			for (std::size_t i = 0; i < g_props.size(); ++i) {
+				const auto& p = g_props[i];
+				if (!Level(p) || p.type == "special") continue;
+				total += DayIncome(p, d, ev) - DayWages(p, ev);
+				if (Econ::HasCrates(p.type)) {
+					const int c = Stat(K("_crate", p.id)) + static_cast<int>(std::lround(100.0 / Econ::kCrateDays));
+					s[K("_crate", p.id)] = std::min(Econ::kMaxCrates * 100, c);
+				}
+				if (!RaidsOn()) continue;
+				const float chance = Econ::RaidChance(p.type, Guard(p), ev, DragonBoom(p.hold, d), Clears(p.hold));
+				std::mt19937 rng(static_cast<std::uint32_t>(Econ::Hash(seed ^ (static_cast<std::uint64_t>(d) << 12) ^ i)));
+				std::uniform_real_distribution<float> u(0.0f, 1.0f);
+				if (u(rng) >= chance) continue;
+				const char* who = Econ::Raiders(HoldCode(p.hold));
+				if (Guard(p) >= Econ::kMaxGuard && u(rng) < Econ::kRepelChance) {
+					const int loot = std::max(25, IncomeWeek(p) / 10);
+					total += loot;
+					++repelled;
+					news.push_back(fmt::format("{} attacked {}. Your mercenaries drove them off and took {} gold from them.", who, p.name, loot));
+					continue;
+				}
+				const int loss = Econ::RaidLoss(IncomeWeek(p), Guard(p));
+				total -= loss;
+				lost += loss;
+				++raided;
+				s[K("_dmg", p.id)] = d + Econ::kDamageDays;
+				news.push_back(fmt::format("{} raided {}: {} gold lost, it earns half for {} days.", who, p.name, loss, Econ::kDamageDays));
+			}
+		}
+		if (raided) s["estates_raids"] += raided;
+		if (repelled) s["estates_repelled"] += repelled;
+		// keep the fraction so small incomes are not lost; what the income cannot cover stays owed (estate_debt)
+		std::int64_t total100 = s["estate_frac"] + std::llround(total * 100.0) - s["estate_debt"] * 100LL;
 		s["estate_debt"] = 0;
 		std::int64_t gold100 = s["estate_gold"] * 100LL + total100;
 		if (gold100 < 0) { s["estate_debt"] = static_cast<std::int32_t>((-gold100 + 99) / 100); gold100 = 0; }
 		s["estate_gold"] = static_cast<std::int32_t>(gold100 / 100);
 		s["estate_frac"] = static_cast<std::int32_t>(gold100 % 100);
-		spdlog::info("estates: {} day(s) settled, {} per week, {} gold waiting", days, perWeek, static_cast<int>(s["estate_gold"]));
+		spdlog::info("estates: {} day(s) settled, {:.0f} net, {} raids ({} gold lost), {} repelled, {} gold waiting", days, total, raided, lost, repelled,
+			static_cast<int>(s["estate_gold"]));
+		for (std::size_t i = 0; i < news.size() && i < 2; ++i) Notify(news[i]);
+		if (news.size() > 2) Notify(fmt::format("{} more attacks on your property.", news.size() - 2));
+		if (!news.empty()) s["estate_lastnews"] = today;
 	}
+
+	// ----------------------------------------------------------------------------------------------- 1.1 economy
+	int Tier(const Property& p) { return std::clamp(Stat(K("_tier", p.id), 1), 1, Econ::kMaxTier); }
+	int Guard(const Property& p) { return std::clamp(Stat(K("_guard", p.id), 0), 0, Econ::kMaxGuard); }
+	int DamagedDays(const Property& p) { return std::max(0, Stat(K("_dmg", p.id)) - Day()); }
+	int Crates(const Property& p) { return Level(p) && Econ::HasCrates(p.type) ? Stat(K("_crate", p.id)) / 100 : 0; }
+	int CratesAll() { int n = 0; for (auto& p : g_props) n += Crates(p); return n; }
+
+	int Bounty(Hold h)
+	{
+		static const char* fac[kHolds] = { "CrimeFactionWhiterun", "CrimeFactionFalkreath", "CrimeFactionReach", "CrimeFactionHaafingar", "CrimeFactionHjaalmarch",
+			"CrimeFactionPale", "CrimeFactionWinterhold", "CrimeFactionEastmarch", "CrimeFactionRift", "DLC2CrimeRavenRockFaction" };
+		static std::array<RE::TESFaction*, kHolds> cached{};
+		static bool resolved = false;
+		if (!resolved) { for (std::size_t i = 0; i < kHolds; ++i) cached[i] = FormAs<RE::TESFaction>(fac[i]); resolved = true; }
+		const auto i = static_cast<std::size_t>(h);
+		return i < kHolds && cached[i] ? std::max(0, static_cast<int>(cached[i]->GetCrimeGold())) : 0;
+	}
+
+	float HoldBonus(Hold h)
+	{
+		float b = Econ::Synergy(OwnedInHold(h)) + Econ::ClearBonus(Clears(h));
+		if (DragonBoom(h, Now())) b += 0.18f;
+		return b;
+	}
+
+	int WagesWeek(const Property& p)
+	{
+		if (!Level(p)) return 0;
+		return static_cast<int>(std::lround(p.upkeepWeek * Econ::TierUpkeep(Tier(p)))) + Econ::GuardWageWeek(IncomeWeek(p), Guard(p));
+	}
+
+	int WeekNow(const Property& p)
+	{
+		const int d = Day();
+		const auto ev = Econ::EventOn(d);
+		return static_cast<int>(std::lround((DayIncome(p, d, ev) - DayWages(p, ev)) * g_periodDays));
+	}
+
+	float RaidChanceNow(const Property& p)
+	{
+		if (!RaidsOn() || p.type == "special") return 0.0f;
+		return Econ::RaidChance(p.type, Guard(p), Econ::EventOn(Day()), DragonBoom(p.hold, Now()), Clears(p.hold));
+	}
+
+	namespace
+	{
+		bool Pay(int cost)
+		{
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			auto gold = RE::TESForm::LookupByID<RE::TESBoundObject>(0xF);
+			if (!pc || !gold || pc->GetItemCount(gold) < cost) return false;
+			pc->RemoveItem(gold, cost, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+			return true;
+		}
+	}
+
+	std::string Upgrade(const std::string& id)
+	{
+		Tick();
+		for (auto& p : g_props) {
+			if (p.id != id) continue;
+			if (!Level(p)) return "You don't own this.";
+			if (!Econ::Upgradable(p.type)) return "This property cannot be expanded.";
+			const int next = Tier(p) + 1;
+			if (next > Econ::kMaxTier) return "It is already a Grand Monopoly.";
+			const int cost = Econ::UpgradeCost(p.price, next);
+			if (!Pay(cost)) return "You don't have enough gold for that.";
+			St()[K("_tier", p.id)] = next;
+			St()["estates_spent"] += cost;
+			St()["estates_upgrades"] += 1;
+			Engine().RecordAct("property_upgraded", Now(), p.hold, Witnesses(RE::PlayerCharacter::GetSingleton(), 1500.0f), static_cast<float>(cost));
+			spdlog::info("estate upgraded: {} to tier {} for {}", p.id, next, cost);
+			return fmt::format("{} is now: {}.", p.name, Econ::kTierName[next]);
+		}
+		return "Unknown property.";
+	}
+
+	std::string HireGuard(const std::string& id)
+	{
+		Tick();
+		for (auto& p : g_props) {
+			if (p.id != id) continue;
+			if (!Level(p) || p.type == "special") return "You don't own this.";
+			const int next = Guard(p) + 1;
+			if (next > Econ::kMaxGuard) return "The best guards are already there.";
+			const int cost = Econ::GuardCost(p.price, next);
+			if (!Pay(cost)) return "You don't have enough gold for that.";
+			St()[K("_guard", p.id)] = next;
+			St()["estates_spent"] += cost;
+			spdlog::info("estate guards: {} level {} for {}", p.id, next, cost);
+			return fmt::format("{} guard {} now.", Econ::kGuardName[next], p.name);
+		}
+		return "Unknown property.";
+	}
+
+	std::string ClaimCrates()
+	{
+		Tick();
+		auto pc = RE::PlayerCharacter::GetSingleton();
+		if (!pc) return "";
+		int crates = 0;
+		for (auto& p : g_props) {
+			const int n = Crates(p);
+			if (n <= 0) continue;
+			const auto c = Econ::CrateFor(p.type);
+			for (auto it : { c.a, c.b })
+				if (auto obj = RE::TESForm::LookupByID<RE::TESBoundObject>(it.form))
+					pc->AddObjectToContainer(obj, nullptr, n * Econ::CrateCount(it.count, Tier(p)), nullptr);
+			St()[K("_crate", p.id)] = Stat(K("_crate", p.id)) % 100;
+			crates += n;
+		}
+		return crates ? fmt::format("{} supply crates unloaded into your pack.", crates) : "No supply crates are waiting.";
+	}
+
+	void OnDragonSlain(Hold h)
+	{
+		if (h == Hold::None || h == Hold::All || !OwnedInHold(h)) return;
+		St()[std::string("estate_boom:") + HoldCode(h)] = static_cast<std::int32_t>((Now() + Econ::kDragonBoomDays) * 100.0);
+		Notify(fmt::format("A dragon fell in {}: your property there earns 18 % more for 5 days, and raiders keep away.", UI::HoldLabel(h)));
+	}
+
+	void OnCleared(Hold h)
+	{
+		if (h == Hold::None || h == Hold::All) return;
+		const auto k = std::string("estate_clears:") + HoldCode(h);
+		if (Stat(k) < Econ::kMaxClears) St()[k] = Stat(k) + 1;
+	}
+
+	bool TamrielEstatesLoaded() { return GetModuleHandleW(L"TamrielEstates.dll") != nullptr; }
 
 	void RecountOwned() { Recount(); }
 
@@ -249,7 +453,7 @@ namespace LGD::Estates
 	int UpkeepWeek()
 	{
 		int w = 0;
-		for (auto& p : g_props) if (Level(p) > 0) w += p.upkeepWeek;
+		for (auto& p : g_props) w += WagesWeek(p);
 		return w;
 	}
 
@@ -299,5 +503,11 @@ namespace LGD::Estates
 			if (p.type == "mine") ApplyMine(p, Level(p) > 0);
 		}
 		Recount();
+		static bool warned = false;
+		if (!warned && TamrielEstatesLoaded()) {
+			warned = true;
+			spdlog::info("Tamriel Estates is loaded alongside Legende");
+			Notify("Tamriel Estates is installed. Legende 1.1 has its own expansions, guards, raids and trade events: use only one of the two.");
+		}
 	}
 }

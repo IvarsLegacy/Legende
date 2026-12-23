@@ -209,7 +209,8 @@ namespace Legende
 		bool moral = true, transformation = true, outcast = true, news = true, standing = true, greetings = true,
 		     titles = true, gameEffects = true, factionsLetters = true, vampireWerewolf = true, npcBehavior = true, rumourAttacks = true,
 		     relationships = true, rewards = true, notifications = true,
-		     remarks = true;  // unvoiced remarks as a subtitle line
+		     remarks = true,  // unvoiced remarks as a subtitle line
+		     estateRaids = true;  // 1.1: raiders hit unguarded property
 		bool statistics = true;     // ETHOS statistics (MCM switch; switching off clears them, like ETHOS)
 		float axisToMoral = 4.0f;   // one axis point = 4 moral points
 		float fameScale = 1.0f;

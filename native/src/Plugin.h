@@ -156,6 +156,23 @@ namespace LGD
 		std::string Sell(const std::string& id);
 		std::string SetRent(const std::string& id, int rentLevel);
 		int  Collect();
+		// 1.1 economy (Legende/Econ.h, after Tamriel Estates): tiers, guards, raids, trade events, crates
+		int  Tier(const Property& p);               // 1..4
+		int  Guard(const Property& p);              // 0..3
+		int  WeekNow(const Property& p);            // this week's expected income with every modifier
+		int  WagesWeek(const Property& p);          // upkeep x tier + guard wages
+		float RaidChanceNow(const Property& p);     // per day
+		int  DamagedDays(const Property& p);        // raided: earns half for this many more days
+		int  Crates(const Property& p);             // supply crates waiting
+		int  CratesAll();
+		float HoldBonus(Legende::Hold h);          // synergy + cleared dungeons + dragon boom
+		int  Bounty(Legende::Hold h);
+		std::string Upgrade(const std::string& id);
+		std::string HireGuard(const std::string& id);
+		std::string ClaimCrates();
+		void OnDragonSlain(Legende::Hold h);
+		void OnCleared(Legende::Hold h);
+		bool TamrielEstatesLoaded();
 	}
 	void ApplyEffects();
 	namespace Letters { void Load(const std::string& dataFolder); void Tick(); void Init(); }

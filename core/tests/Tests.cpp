@@ -1,4 +1,5 @@
 // Scenario tests for the Legende core. Run: LegendeTests.exe <data folder>
+#include "Legende/Econ.h"
 #include "Legende/Legende.h"
 
 #include <algorithm>
@@ -610,6 +611,37 @@ int main(int argc, char** argv)
 		auto ft = e.Relationship(jt, thief, {}).friendliness, fp = e.Relationship(jp, priest, {}).friendliness;
 		std::printf("    friendliness: Dieb %.1f (score %.2f), Priester %.1f (score %.2f)\n", ft, jt.score, fp, jp.score);
 		CHECK(ft > fp, "a thief likes the rogue more than a priest does");
+	}
+
+	// [E] property economy 1.1 (after Tamriel Estates)
+	{
+		using namespace Legende::Econ;
+		std::printf("[E] Besitz 1.1\n");
+		CHECK(UpgradeCost(53000, 2) == 47700 && UpgradeCost(53000, 4) == 159000 && UpgradeCost(53000, 5) == 0, "upgrade costs %d %d", UpgradeCost(53000, 2), UpgradeCost(53000, 4));
+		CHECK(GuardCost(10000, 1) == 1800 && GuardCost(10000, 3) == 7200 && GuardCost(10000, 4) == 0, "guard costs");
+		CHECK(GuardWageWeek(300, 1) == 24 && GuardWageWeek(5300, 3) == 1325 && GuardWageWeek(5300, 0) == 0, "wages %d", GuardWageWeek(5300, 3));
+		// events: deterministic, all kinds appear, steady about a third
+		int seen[(int)Event::Count]{}, changes = 0;
+		for (int d = 0; d < 4000; ++d) { ++seen[(int)EventOn(d)]; if (d && EventOn(d) != EventOn(d - 1)) { ++changes; CHECK(d % kEventDays == 0, "event changes only every 4 days (day %d)", d); } }
+		bool all = true; for (int i = 0; i < (int)Event::Count; ++i) all = all && seen[i] > 0;
+		std::printf("    steady %d/4000, festival %d, bandits %d, changes %d\n", seen[0], seen[1], seen[6], changes);
+		CHECK(all && seen[0] > 900 && seen[0] < 2000, "event mix");
+		CHECK(EventOn(17) == EventOn(17) && EventDaysLeft(16) == 4 && EventDaysLeft(19) == 1, "event days");
+		CHECK(EventIncome(Event::OreBonanza, "mine") > 1.2f && EventIncome(Event::OreBonanza, "inn") == 1.0f, "event income by type");
+		// raids: guards cut the risk, a dragon and cleared dungeons too, never above 45 %
+		const float r0 = RaidChance("mine", 0, Event::Steady, false, 0), r3 = RaidChance("mine", 3, Event::Steady, false, 0);
+		CHECK(r0 > 0.06f && r3 < 0.006f, "mine risk %.3f -> %.4f", r0, r3);
+		CHECK(RaidChance("mine", 0, Event::BanditSurge, false, 0) > r0 && RaidChance("mine", 0, Event::Steady, true, 6) < r0 * 0.5f, "surge up, dragon + clears down");
+		CHECK(RaidChance("special", 0, Event::BanditSurge, false, 0) == 0.0f && RaidChance("house", 0, Event::Steady, false, 0) < r0, "special never, house rarely");
+		CHECK(RaidLoss(1000, 0) == 600 && RaidLoss(1000, 3) == 90, "raid loss");
+		// guards pay off for a mine: expected weekly loss + wage, as a share of income
+		auto cost = [&](int g) { const float raids = RaidChance("mine", g, Event::Steady, false, 0) * 7; return kGuardWage[g] + raids * (0.6f * kGuardLoss[g] + 0.5f * kDamageDays / 7.0f) * (g == 3 ? 1 - kRepelChance : 1); };
+		std::printf("    mine weekly cost share: none %.2f, watch %.2f, garrison %.2f, elite %.2f\n", cost(0), cost(1), cost(2), cost(3));
+		CHECK(cost(1) < cost(0) && cost(2) < cost(0), "guards worth it on a mine");
+		CHECK(Synergy(1) == 0.0f && Synergy(2) > 0.07f && Synergy(9) <= 0.24f, "hold synergy");
+		CHECK(BountyCut(50) == 0.0f && BountyCut(100) > 0.07f && BountyCut(5000) <= 0.35f, "bounty cut");
+		CHECK(CrateCount(3, 1) == 3 && CrateCount(3, 4) == 9 && HasCrates("farm") && !HasCrates("house"), "crates");
+		CHECK(std::string(Raiders("RE")) == "Forsworn" && std::string(Raiders("HJ")) == "Vampires", "raiders by hold");
 	}
 
 	std::printf("\n%d bestanden, %d fehlgeschlagen\n", g_pass, g_fail);

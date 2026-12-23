@@ -253,6 +253,23 @@ namespace
 			spdlog::info("debug hear: {:08X} knows deed {} ({})", npc, it->id, it->key);
 			return;
 		}
+		if (c.starts_with("estdays:")) {  // estdays:<n> - settle n property days now (the game clock stays; test of raids, events, crates)
+			const int n = std::clamp(std::atoi(c.c_str() + 8), 1, 60);
+			SKSE::GetTaskInterface()->AddTask([n] {
+				std::scoped_lock l(Lock());
+				auto& s = Engine().state.stats;
+				s["estate_day"] = static_cast<std::int32_t>(Now()) - n;
+				Estates::Tick();
+			});
+			return;
+		}
+		if (c == "estdragon") {
+			SKSE::GetTaskInterface()->AddTask([] {
+				std::scoped_lock l(Lock());
+				if (auto pc = RE::PlayerCharacter::GetSingleton()) Estates::OnDragonSlain(HoldOfRef(pc));
+			});
+			return;
+		}
 		if (c.starts_with("about:")) {
 			const auto colon = c.find(':', 6);
 			if (colon == std::string::npos) return;
@@ -664,7 +681,7 @@ using namespace std::literals;
 // one DLL for SE 1.5.97 and AE 1.6.x: all game addresses come from the Address Library (no fixed offsets),
 // version-dependent structs go through CommonLibSSE-NG's runtime accessors. VR is not supported.
 SKSEPluginInfo(
-	.Version = { 1, 0, 0, 0 },
+	.Version = { 1, 1, 0, 0 },
 	.Name = "LegendeCore"sv,
 	.Author = "LencevioX"sv,
 	.SupportEmail = ""sv,
@@ -693,6 +710,6 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 			LGD::Drunk::GiveDrink(RE::TESForm::LookupByID<RE::Actor>(g.giver), RE::TESForm::LookupByID<RE::Actor>(g.receiver), g.drink);
 		});
 	});
-	spdlog::info("Legende {} loaded (game {})", kVersion, REL::Module::get().version().string());
+	spdlog::info("Legende 1.1.0 loaded (API {}, game {})", kVersion, REL::Module::get().version().string());
 	return true;
 }

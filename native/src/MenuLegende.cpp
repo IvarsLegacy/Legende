@@ -40,7 +40,7 @@ namespace LGD::UI
 				{ "beggar_gift", "Gave to a beggar" }, { "bard_song", "Paid a bard for a song" }, { "bought_reputation", "Bought reputation" },
 				{ "shout_in_town", "Shouted in town" }, { "transformed_seen", "Seen transforming" }, { "vampire_feeding_seen", "Seen feeding" },
 				{ "cannibalism_seen", "Seen eating the dead" }, { "marriage", "Wedding" }, { "affair_discovered", "Affair discovered" },
-				{ "divorce_or_breakup", "Breakup" }, { "kill", "Killing" }, { "property_bought", "Bought property" }, { "property_sold", "Sold property" },
+				{ "divorce_or_breakup", "Breakup" }, { "kill", "Killing" }, { "property_bought", "Bought property" }, { "property_upgraded", "Expanded property" }, { "property_sold", "Sold property" },
 				{ "rent_gouging", "Charged extortionate rent" }, { "thalmor", "Killed Thalmor" }, { "affair_married", "Affair with a married person" }, { "infidelity", "Infidelity" },
 				{ "partner_mistreated", "Mistreated a partner" }, { "heart_broken", "Broke someone's heart" }, { "devoted_partner", "Devoted partner" },
 				{ "best_friend", "A best friend speaks for you" }, { "friend_praise", "Friends speak well of you" }, { "friendship_ended", "Ended a friendship" },
@@ -237,6 +237,7 @@ namespace LGD::UI
 			ModuleBox("Reactions and gestures of people", "NPCBehavior", s.npcBehavior, "");
 			ModuleBox("Attacks over dark rumours", "RumourAttacks", s.rumourAttacks, "(vampire, werewolf, murder ...)");
 			ModuleBox("Remarks as subtitles", "Remarks", s.remarks, "(what people say as you pass, not voiced)");
+			ModuleBox("Raids on your property", "EstateRaids", s.estateRaids, "(guards protect it)");
 			ModuleBox("Gameplay effects (prices, fleeing, guards)", "GameEffects", s.gameEffects, "");
 			ModuleBox("Factions and courier letters", "FactionsLetters", s.factionsLetters, "");
 			ModuleBox("Relationships (Heartbound)", "Relationships", s.relationships, "");

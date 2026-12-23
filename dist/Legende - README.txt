@@ -17,6 +17,7 @@ Do not use together with (Legende replaces them):
 - Skyrim Reputation, Skyrim Reputation Improved, Skyrim Reputation - Fixed and Patched
 - Tamriel Renown
 - RE - Real Estate / Real Estate Continued
+- Tamriel Estates (Legende 1.1 has its own expansions, guards, raids and trade events; a notice appears if both run)
 
 Installation
 - Install with Vortex or Mod Organizer 2. You can add it to an existing save.
@@ -26,6 +27,10 @@ How to use
 - Settings and modules: SKSE Menu Framework (F1), entry "Legende". There is no MCM.
 - What people say as you pass is shown as a subtitle line (not voiced yet). Switch: module "Remarks as subtitles"
   or Legende.ini [Modules] Remarks = 0. The lines are in SKSE\Plugins\Legende\data\remarks.json.
+- Property (1.1): expand each property up to "Grand Monopoly" (more income), hire guards, collect supply crates in the
+  Book of Legend. Bandits, Forsworn or vampires raid unguarded property now and then; switch: module "Raids on your
+  property" or Legende.ini [Modules] EstateRaids = 0. Trade events change every 4 days, a slain dragon or cleared
+  dungeons help your property in that hold, an unpaid bounty lets the jarl seize part of the income.
 - Settings file: SKSE\Plugins\Legende\Legende.ini. Log: Documents\My Games\Skyrim Special Edition\SKSE\Legende.log
 
 Troubleshooting
@@ -53,13 +58,13 @@ Good to know
 
 License
 - Code (LegendeCore.dll, scripts, tools): GPL-3.0-or-later, see "Legende - LICENSE.txt". Legende uses code from
-  Tamriel Renown (GPL-3.0). Source code: https://github.com/IvarsLegacy/Legende
+  Tamriel Renown (GPL-3.0) and design and numbers from Tamriel Estates by P3LAY (GPL-3.0). Source code: https://github.com/IvarsLegacy/Legende
 - Own assets (herald voice, overlays, aura, data files) are released under GPL-3.0 together with the code.
 - Assets from other mods follow the permissions of their authors (see the credits on the mod page).
 
 Credits
 - See the mod page for the full list: Skyrim Reputation (dcyren), Skyrim Reputation Improved (kieranjohn1),
-  Real Estate (Habalak), Angelic Halos and Demonic Horns (volvaga0), Tamriel Renown contributors,
+  Real Estate (Habalak), Tamriel Estates (P3LAY), Angelic Halos and Demonic Horns (volvaga0), Tamriel Renown contributors,
   CommonLibSSE-NG, Magelight UI API header (Severause, MIT), nlohmann/json, spdlog, fmt.
 - The herald's voice was made with ElevenLabs. Legende was written with AI assistance (Claude by Anthropic).
 

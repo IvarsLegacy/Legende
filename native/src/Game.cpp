@@ -100,7 +100,7 @@ namespace LGD
 		B("Moral", s.moral); B("Transformation", s.transformation); B("Outcast", s.outcast); B("News", s.news);
 		B("Standing", s.standing); B("Greetings", s.greetings); B("Titles", s.titles); B("GameEffects", s.gameEffects);
 		B("FactionsLetters", s.factionsLetters); B("VampireWerewolf", s.vampireWerewolf); B("NPCBehavior", s.npcBehavior); B("RumourAttacks", s.rumourAttacks);
-		B("Remarks", s.remarks);
+		B("Remarks", s.remarks); B("EstateRaids", s.estateRaids);
 		B("Relationships", s.relationships); B("Rewards", s.rewards); B("Notifications", s.notifications);
 		g_ignoreDeaths = ini.GetBoolValue("Debug", "IgnoreDeaths", false);
 		if (ini.GetBoolValue("Debug", "Verbose", false)) {  // test runs: why people react or not (Game.cpp nearby counters)

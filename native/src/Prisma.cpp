@@ -6,6 +6,7 @@
 // the other pages keep one topic each. Controller first (gamepad forwarded below). All texts English (the game is English).
 // The page sends lgSend("close" | "back" | "tab:<id>" | "act:<action>"); actions run on the game thread, then the page is redrawn.
 #include "Plugin.h"
+#include "Legende/Econ.h"
 #include "PrismaUI_API.h"
 #include "MagelightUI_API.h"
 
@@ -592,9 +593,22 @@ namespace LGD::Book
 				return;
 			}
 			int owned = 0, week = 0, forSale = 0;
-			for (auto& p : all) { if (Estates::Level(p) > 0) { ++owned; week += Estates::IncomeWeek(p); } else ++forSale; }
-			d["summary"] = json::array({ Card("properties", std::to_string(owned)), Card("income per week", Gold(week)),
-				Card("miners' wages per week", Gold(Estates::UpkeepWeek())), Card("ready to collect", Gold(Estates::GoldWaiting())) });
+			for (auto& p : all) { if (Estates::Level(p) > 0) { ++owned; week += Estates::WeekNow(p); } else ++forSale; }
+			d["summary"] = json::array({ Card("properties", std::to_string(owned)), Card("net per week", Gold(week)),
+				Card("wages per week", Gold(Estates::UpkeepWeek())), Card("ready to collect", Gold(Estates::GoldWaiting())) });
+			{
+				const int day = static_cast<int>(Now());
+				const auto ev = Legende::Econ::EventOn(day);
+				const int left = Legende::Econ::EventDaysLeft(day);
+				auto r = Row("Trade", Legende::Econ::EventName(ev), left == 1 ? "until tomorrow" : fmt::format("{} more days", left), "", "");
+				r["detail"] = std::string(Legende::Econ::EventText(ev)) + " Trade changes every 4 days.";
+				rows.push_back(r);
+			}
+			if (const int crates = Estates::CratesAll(); crates > 0) {
+				auto r = Row("Steward", "Collect supply crates", "", "", std::to_string(crates));
+				r["action"] = "crates"; r["detail"] = "Your mines, farms, inns and shops send part of their goods: ingots, wheat, mead, leather.";
+				rows.push_back(r);
+			}
 			if (Estates::GoldWaiting() > 0) {
 				auto r = Row("Steward", "Collect income", "", "", Gold(Estates::GoldWaiting()));
 				r["action"] = "collect"; r["detail"] = "Your steward pays out what your properties have earned.";
@@ -603,11 +617,14 @@ namespace LGD::Book
 			for (auto& p : all) {
 				const int lvl = Estates::Level(p);
 				if (!lvl) continue;
-				auto r = Row("Your property", p.name, TypeLabel(p.type), p.city.empty() ? UI::HoldLabel(p.hold) : p.city, Gold(Estates::IncomeWeek(p)) + " / week");
+				auto r = Row("Your property", p.name, TypeLabel(p.type), p.city.empty() ? UI::HoldLabel(p.hold) : p.city, Gold(Estates::WeekNow(p)) + " / week");
 				r["action"] = "estate:" + p.id;
 				r["go"] = true;
 				r["icon"] = TypeIcon(p.type);
-				r["detail"] = p.type == "farm" || p.type == "mine" || p.type == "special" ? "Sell." : std::string(RentLabel(lvl - 1)) + ". Change the rent or sell.";
+				std::string det = p.type == "special" ? "" : fmt::format("{}, {}. ", Legende::Econ::kTierName[Estates::Tier(p)], Legende::Econ::kGuardName[Estates::Guard(p)]);
+				if (const int dmg = Estates::DamagedDays(p)) det += fmt::format("Raided: earns half for {} more day{}. ", dmg, dmg == 1 ? "" : "s");
+				det += p.type == "farm" || p.type == "mine" || p.type == "special" ? "Expand, guard or sell." : std::string(RentLabel(lvl - 1)) + ". Rent, expand, guard or sell.";
+				r["detail"] = det;
 				rows.push_back(r);
 			}
 			rows.push_back(GoRow("More", "For sale", "sub:market", "All properties still for sale, by hold.", std::to_string(forSale)));
@@ -636,7 +653,7 @@ namespace LGD::Book
 			// a mine's ore pays the miners first: show what is left for the owner, the wages go into the hint
 			const int gross = lvl ? Estates::IncomeWeek(*p) : Estates::IncomeWeek(*p, 3);
 			d["summary"] = json::array({ Card(lvl ? "yours" : "price", lvl ? "yes" : Gold(p->price)),
-				Card(p->upkeepWeek ? "net per week" : "income per week", Gold(gross - p->upkeepWeek)), Card("your gold", Gold(gold)) });
+				Card(lvl || p->upkeepWeek ? "net per week" : "income per week", Gold(lvl ? Estates::WeekNow(*p) : gross - p->upkeepWeek)), Card("your gold", Gold(gold)) });
 			auto& rows = d["rows"];
 			const bool rent = p->type != "farm" && p->type != "mine" && p->type != "special";
 			const std::string earnings = p->upkeepWeek ?
@@ -663,6 +680,39 @@ namespace LGD::Book
 						x["action"] = fmt::format("rent:{}:{}", p->id, r);
 						rows.push_back(x);
 					}
+				using namespace Legende;
+				const int tier = Estates::Tier(*p), guard = Estates::Guard(*p);
+				if (p->type != "special") {
+					auto st = Row("Status", Econ::kTierName[tier], Econ::kGuardName[guard], "",
+						Estates::RaidChanceNow(*p) > 0 ? fmt::format("{:.1f} % raid risk", Estates::RaidChanceNow(*p) * 100.0f) : "");
+					std::string det = fmt::format("Income {} a week, wages {}.", Gold(Estates::IncomeWeek(*p)), Gold(Estates::WagesWeek(*p)));
+					if (const float hb = Estates::HoldBonus(p->hold); hb > 0.001f) det += fmt::format(" Bonus in this hold: +{:.0f} % (more property here, cleared dungeons, slain dragons).", hb * 100.0f);
+					if (const float cut = Econ::BountyCut(Estates::Bounty(p->hold)); cut > 0.001f) det += fmt::format(" Your unpaid bounty here: the jarl seizes {:.0f} %.", cut * 100.0f);
+					if (const int dmg = Estates::DamagedDays(*p)) det += fmt::format(" Raided: earns half for {} more day{}.", dmg, dmg == 1 ? "" : "s");
+					if (Econ::HasCrates(p->type)) det += fmt::format(" Supply crate every 3 days: {} ({} waiting).", Econ::CrateFor(p->type).label, Estates::Crates(*p));
+					st["detail"] = det;
+					rows.push_back(st);
+				}
+				if (Econ::Upgradable(p->type) && tier < Econ::kMaxTier) {
+					const int cost = Econ::UpgradeCost(p->price, tier + 1);
+					const int after = static_cast<int>(std::lround(Estates::IncomeWeek(*p) * Econ::TierIncome(tier + 1) / Econ::TierIncome(tier)));
+					auto x = Row("Expand", std::string("Expand: ") + Econ::kTierName[tier + 1], Gold(after) + " / week", "", Gold(cost));
+					x["action"] = "upgrade:" + p->id;
+					x["dim"] = gold < cost;
+					x["detail"] = fmt::format("Income x{:.2f} instead of x{:.2f}.{}", Econ::TierIncome(tier + 1), Econ::TierIncome(tier),
+						p->upkeepWeek ? " The miners' wages rise too." : Econ::HasCrates(p->type) ? " Bigger supply crates." : "");
+					rows.push_back(x);
+				}
+				if (p->type != "special" && guard < Econ::kMaxGuard) {
+					const int cost = Econ::GuardCost(p->price, guard + 1);
+					auto x = Row("Guards", std::string("Hire: ") + Econ::kGuardName[guard + 1], Gold(Econ::GuardWageWeek(Estates::IncomeWeek(*p), guard + 1)) + " / week", "", Gold(cost));
+					x["action"] = "guard:" + p->id;
+					x["dim"] = gold < cost;
+					x["detail"] = guard + 1 == Econ::kMaxGuard ?
+						"Raids become rare, and most raiders are driven off with their loot taken from them." :
+						fmt::format("Raids {:.0f} % less likely, and they carry off less.", (1.0f - Econ::kGuardRisk[guard + 1]) * 100.0f);
+					rows.push_back(x);
+				}
 				auto s = Row("Sell", "Sell", "", "", Gold(p->sellPrice));
 				s["action"] = "sell:" + p->id;
 				s["detail"] = "The selling price is lower than the buying price.";
@@ -746,6 +796,7 @@ namespace LGD::Book
 				{ "World", "Reactions and gestures", s.npcBehavior, "NPCBehavior", "Applause, fleeing, mockery, stepping aside." },
 				{ "World", "Attacks over dark rumours", s.rumourAttacks, "RumourAttacks", "While people say you are a vampire, werewolf or murderer, a bold one may attack. At most once a day per place, never in an inn." },
 				{ "World", "Remarks as subtitles", s.remarks, "Remarks", "What people say about you as you pass, shown as a subtitle line (not voiced yet). Whispered stories, your title, praise and insults." },
+				{ "World", "Raids on your property", s.estateRaids, "EstateRaids", "Bandits, Forsworn and vampires raid your property now and then and carry off part of the income. Guards protect it." },
 				{ "World", "Gameplay effects", s.gameEffects, "GameEffects", "Prices, bonuses, fleeing and guards depending on your standing." },
 				{ "World", "Factions and courier letters", s.factionsLetters, "FactionsLetters", "Guilds react, letters arrive." },
 				{ "World", "Relationships (Heartbound)", s.relationships, "Relationships", "Your reputation affects Heartbound." },
@@ -826,6 +877,9 @@ namespace LGD::Book
 			const auto p = split(a);
 			if (p.empty()) return;
 			if (p[0] == "collect") { const int g = Estates::Collect(); message = g ? "Paid out: " + Gold(g) + "." : "Nothing is waiting."; }
+			else if (p[0] == "crates") message = Estates::ClaimCrates();
+			else if (p[0] == "upgrade" && p.size() > 1) message = Estates::Upgrade(p[1]);
+			else if (p[0] == "guard" && p.size() > 1) message = Estates::HireGuard(p[1]);
 			else if (p[0] == "estate" && p.size() > 1) { estate = p[1]; atSign = false; }
 			else if (p[0] == "sub") sub = a.size() > 4 ? a.substr(4) : "";
 			else if (p[0] == "rumours") { tab = "effects"; estate.clear(); sub = p.size() > 1 ? "rumours:" + p[1] : "rumours"; }
@@ -851,7 +905,7 @@ namespace LGD::Book
 			} else if (p[0] == "mod" && p.size() > 1) {
 				auto& s = Engine().settings;
 				const std::pair<const char*, bool*> keys[] = { { "Moral", &s.moral }, { "News", &s.news }, { "Standing", &s.standing }, { "Titles", &s.titles },
-					{ "VampireWerewolf", &s.vampireWerewolf }, { "Greetings", &s.greetings }, { "NPCBehavior", &s.npcBehavior }, { "RumourAttacks", &s.rumourAttacks }, { "Remarks", &s.remarks }, { "GameEffects", &s.gameEffects },
+					{ "VampireWerewolf", &s.vampireWerewolf }, { "Greetings", &s.greetings }, { "NPCBehavior", &s.npcBehavior }, { "RumourAttacks", &s.rumourAttacks }, { "Remarks", &s.remarks }, { "EstateRaids", &s.estateRaids }, { "GameEffects", &s.gameEffects },
 					{ "FactionsLetters", &s.factionsLetters }, { "Relationships", &s.relationships }, { "Notifications", &s.notifications },
 					{ "Transformation", &s.transformation }, { "Outcast", &s.outcast } };
 				for (auto& [k, v] : keys)  // the test entry (DebugBook) hands the command over in lower case

@@ -2,7 +2,7 @@
 # format-5 Address Library), in its own build17 folder so the normal SE/AE build stays untouched, then packs
 # <release>\Legende-<version>-Skyrim-1.7-beta.zip (the normal archive with the 1.7 DLL and a note). Run Package.ps1 first.
 #   COMMONLIB17_PATH   CommonLibSSE-NG checkout (default C:/SkyrimMods/lib/commonlibsse-ng-alandtse)
-param([string]$Zip = "$PSScriptRoot\..\..\Legende-Release\Legende-1.0.0-SE-AE.zip", [switch]$BuildOnly)
+param([string]$Zip = "$PSScriptRoot\..\..\Legende-Release\Legende-1.1.0-SE-AE.zip", [switch]$BuildOnly)
 $ErrorActionPreference = 'Stop'
 $proj = (Resolve-Path "$PSScriptRoot\..").Path
 $lib = if ($env:COMMONLIB17_PATH) { $env:COMMONLIB17_PATH } else { 'C:/SkyrimMods/lib/commonlibsse-ng-alandtse' }

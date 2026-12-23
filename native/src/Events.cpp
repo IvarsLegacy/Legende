@@ -253,6 +253,7 @@ namespace LGD
 				if (!ev) return Ctl::kContinue;
 				std::scoped_lock l(Lock());
 				Engine().AddGameStat("Dungeons Cleared", Now());
+				if (auto pc = RE::PlayerCharacter::GetSingleton()) Estates::OnCleared(HoldOfRef(pc));  // safer roads for your property there
 				return Ctl::kContinue;
 			}
 		} g_cleared;
@@ -266,6 +267,10 @@ namespace LGD
 				           daedra = HasActorType(ev->victim, "ActorTypeDaedra");
 				g_playerKillAt = Clock::now();
 				g_playerKillNpc = npc;
+				if (HasActorType(ev->victim, "ActorTypeDragon")) {  // a dragon boom for your property in this hold (1.1)
+					std::scoped_lock l(Lock());
+					if (auto pc = RE::PlayerCharacter::GetSingleton()) Estates::OnDragonSlain(HoldOfRef(pc));
+				}
 				if (!npc && !undead && !daedra) return Ctl::kContinue;
 				std::scoped_lock l(Lock());
 				const double now = Now();
