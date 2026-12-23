@@ -15,6 +15,9 @@ namespace LGD
 	{
 		using Ctl = RE::BSEventNotifyControl;
 		std::unordered_map<RE::FormID, double> g_aggressors;  // actors that attacked the player first (day)
+		// the game stands still while the console is open: a death typed there ("kill") is only reported once it closes
+		std::atomic<std::int64_t> g_consoleClosedMs{ 0 };
+		std::int64_t SteadyMs() { return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
 		std::unordered_map<RE::FormID, std::int32_t> g_guardBountyAtFight;  // a guard's hold bounty when he started fighting you or a follower
 
 		std::int32_t CrimeGold(RE::Actor* a)
@@ -135,8 +138,9 @@ namespace LGD
 			{
 				// only remember who died and who killed, then leave the event at once
 				if (!ev || !ev->dead || !ev->actorDying || g_ignoreDeaths) return Ctl::kContinue;
-				// a kill typed into the console ("kill" to end a stuck fight or a bug) is no deed: the console is open while it runs
-				if (auto ui = RE::UI::GetSingleton(); ui && ui->IsMenuOpen(RE::Console::MENU_NAME)) {
+				// a kill typed into the console ("kill" to end a stuck fight or a bug) is no deed. The game is paused while the
+				// console is open, so its deaths arrive right after it closes (in-game 23.12.: up to 2 s later).
+				if (auto ui = RE::UI::GetSingleton(); (ui && ui->IsMenuOpen(RE::Console::MENU_NAME)) || SteadyMs() - g_consoleClosedMs.load() < 5000) {
 					spdlog::info("death of {:08X} by console command: ignored", ev->actorDying->GetFormID());
 					return Ctl::kContinue;
 				}
@@ -455,6 +459,7 @@ namespace LGD
 			Ctl ProcessEvent(const RE::MenuOpenCloseEvent* ev, RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override
 			{
 				if (!ev) return Ctl::kContinue;
+				if (!ev->opening && ev->menuName == RE::Console::MENU_NAME) g_consoleClosedMs = SteadyMs();
 				if (ev->opening && ev->menuName == RE::ContainerMenu::MENU_NAME &&
 					RE::ContainerMenu::GetContainerMode() == RE::ContainerMenu::ContainerMode::kPickpocket) g_pickpocketAt = Clock::now();
 				if (ev->opening) {
