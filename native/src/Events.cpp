@@ -135,6 +135,11 @@ namespace LGD
 			{
 				// only remember who died and who killed, then leave the event at once
 				if (!ev || !ev->dead || !ev->actorDying || g_ignoreDeaths) return Ctl::kContinue;
+				// a kill typed into the console ("kill" to end a stuck fight or a bug) is no deed: the console is open while it runs
+				if (auto ui = RE::UI::GetSingleton(); ui && ui->IsMenuOpen(RE::Console::MENU_NAME)) {
+					spdlog::info("death of {:08X} by console command: ignored", ev->actorDying->GetFormID());
+					return Ctl::kContinue;
+				}
 				WatchCrime();
 				const auto victim = ev->actorDying->GetHandle();
 				const auto killer = ev->actorKiller ? ev->actorKiller->GetHandle() : RE::ObjectRefHandle();
