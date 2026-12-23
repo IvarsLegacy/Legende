@@ -38,7 +38,18 @@ Troubleshooting
 
 Uninstall
 - Not recommended in the middle of a playthrough. First switch off "Show transformation, halo and horns"
-  (SKSE Menu Framework: Legende, Morality, Settings), save, then uninstall.
+  (SKSE Menu Framework: Legende, Morality, Settings) and the module "Gameplay effects" (price perks and skill
+  bonuses), wait a few seconds, save, then uninstall.
+
+Good to know
+- Morality counts every deed, even unseen. Fame and standing only count what people know.
+- Kills by your followers and summons count as yours.
+- Some courier letters have consequences (a cursed hagraven letter, a bounty in the Reach, guild suspensions).
+- Paying for a rumour spends the gold even if nobody believes it. Dark rumours can make a bold citizen attack you
+  (never in an inn); switch "Attacks over dark rumours" off if you do not want that.
+- At morality -400 you become an outcast: guards everywhere attack you. Forgiven above -350.
+- Love and friendship stories only spread once you are known (fame 80+, other holds from 250).
+- The full feature list and an FAQ are on the Nexus page.
 
 License
 - Code (LegendeCore.dll, scripts, tools): GPL-3.0-or-later, see "Legende - LICENSE.txt". Legende uses code from
