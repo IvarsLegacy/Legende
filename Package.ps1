@@ -59,6 +59,9 @@ New-Item -ItemType Directory -Force "$out\Sound\Voice" | Out-Null
 Copy-Item (Join-Path $P 'esp\voices\Voice\*') "$out\Sound\Voice\" -Recurse
 Copy-Item (Join-Path $W 'LegendeWelt.esp') $out
 Copy-Item (Join-Path $W 'Sound\Voice\LegendeWelt.esp') "$out\Sound\Voice\" -Recurse -Force
+# voiced remarks (data\voices.json, tools\voices\male_eventoned.py): played by the DLL, not by dialogue records
+New-Item -ItemType Directory -Force "$out\Sound\Legende\Voice\MaleEvenToned" | Out-Null
+Copy-Item (Join-Path $P 'voices\maleeventoned\xwm\*.xwm') "$out\Sound\Legende\Voice\MaleEvenToned\"
 foreach ($d in 'meshes', 'textures') { Copy-Item (Join-Path $W "$d\actors") "$out\$d\" -Recurse -Force }   # FaceGen of the herald (000008A0.nif / .dds)
 foreach ($d in 'meshes', 'textures') { Copy-Item (Join-Path $W "$d\Legende") "$out\$d\" -Recurse -Force }   # estate sign (meshes\Legende\EstateSign.nif, textures\Legende\EstateSign\*.dds)
 Copy-Item (Join-Path $P 'build\scripts\*.pex') "$out\Scripts\"

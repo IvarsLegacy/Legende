@@ -1,15 +1,19 @@
 // Unvoiced remarks: what people say about the player, shown as a subtitle line on the HUD (Speaker: text).
 // Lines come from data/remarks.json. Reactions (Game.cpp) and passers-by call in here; rate limits keep it rare.
-// Voicing follows in January (ROADMAP phase 11); until then the text is the remark.
+// Voiced where a voice exists (data/voices.json): a speaker of a listed voice type also says the line out loud
+// (Sound\Legende\Voice\<folder>\<id>.xwm, played at the speaker, quieter with distance). Everyone else: subtitle only.
 #include "Plugin.h"
 
 #include <nlohmann/json.hpp>
 
+#include <array>
 #include <atomic>
 #include <chrono>
+#include <filesystem>
 #include <fstream>
 #include <random>
 #include <thread>
+#include <unordered_set>
 
 using json = nlohmann::json;
 using namespace Legende;
@@ -19,7 +23,18 @@ namespace LGD::Remarks
 	namespace
 	{
 		using Lines = std::vector<std::string>;
-		std::map<std::string, Lines> g_behavior, g_passing, g_title, g_stories, g_dark;
+		std::map<std::string, Lines> g_behavior, g_passing, g_title, g_stories, g_dark, g_new;
+		struct Picked { std::string text, voice; };  // voice: id of the recorded line ("" = none)
+		struct VoiceSet
+		{
+			std::string                                  folder;
+			std::vector<RE::FormID>                      types;
+			std::unordered_map<std::string, std::string> lines;  // id -> text
+			std::unordered_set<std::string>              files;  // ids with a sound file
+		};
+		std::vector<VoiceSet>               g_voices;
+		std::array<RE::BSSoundHandle, 4>    g_sounds{};
+		std::size_t                         g_nextSound = 0;
 		float  g_near = 700.0f, g_every = 9.0f, g_perNpc = 240.0f, g_passChance = 0.45f, g_storyChance = 0.55f;
 		double g_lastAny = -1000.0;
 		std::unordered_map<RE::FormID, double> g_lastNpc;
@@ -44,10 +59,22 @@ namespace LGD::Remarks
 			for (std::size_t p = s.find(from); p != std::string::npos; p = s.find(from, p + to.size())) s.replace(p, from.size(), to);
 		}
 
-		std::string Fill(std::string s, const std::string& title, const std::string& partner)
+		bool PlayerFemale()
 		{
 			auto pc = RE::PlayerCharacter::GetSingleton();
-			const bool f = pc && pc->GetActorBase() && pc->GetActorBase()->IsFemale();
+			return pc && pc->GetActorBase() && pc->GetActorBase()->IsFemale();
+		}
+
+		bool NamesPlayer(const std::string& l)
+		{
+			for (auto k : { "{he}", "{his}", "{him}", "{He}", "{His}", "{man}", "{lad}" })
+				if (l.find(k) != std::string::npos) return true;
+			return false;
+		}
+
+		std::string Fill(std::string s, const std::string& title, const std::string& partner)
+		{
+			const bool f = PlayerFemale();
 			Replace(s, "{He}", f ? "She" : "He");
 			Replace(s, "{His}", f ? "Her" : "His");
 			Replace(s, "{he}", f ? "she" : "he");
@@ -61,16 +88,70 @@ namespace LGD::Remarks
 			return s;
 		}
 
-		// a line from the set; lines naming {partner} or {title} only when there is one
-		std::optional<std::string> PickLine(const std::map<std::string, Lines>& m, const std::string& key, const std::string& title = {}, const std::string& partner = {})
+		// a line from the set; lines naming {partner} or {title} only when there is one. The voice id is the line's place
+		// in remarks.json (tools/voices/male_eventoned.py names the recordings the same way); names said at runtime have none.
+		std::optional<Picked> PickLine(const char* group, const std::map<std::string, Lines>& m, const std::string& key, const std::string& title = {},
+			const std::string& partner = {})
 		{
 			auto it = m.find(key);
 			if (it == m.end()) return std::nullopt;
-			Lines ok;
-			for (auto& l : it->second)
-				if ((partner.empty() ? l.find("{partner}") == std::string::npos : true) && (title.empty() ? l.find("{title}") == std::string::npos : true)) ok.push_back(l);
+			std::vector<std::size_t> ok;
+			for (std::size_t i = 0; i < it->second.size(); ++i) {
+				auto& l = it->second[i];
+				if ((partner.empty() ? l.find("{partner}") == std::string::npos : true) && (title.empty() ? l.find("{title}") == std::string::npos : true)) ok.push_back(i);
+			}
 			if (ok.empty()) return std::nullopt;
-			return Fill(ok[std::uniform_int_distribution<std::size_t>(0, ok.size() - 1)(g_rng)], title, partner);
+			const std::size_t i = ok[std::uniform_int_distribution<std::size_t>(0, ok.size() - 1)(g_rng)];
+			const std::string& l = it->second[i];
+			Picked p{ Fill(l, title, partner), {} };
+			if (l.find("{title}") == std::string::npos && l.find("{partner}") == std::string::npos) {
+				std::string k = key;
+				std::erase(k, ' ');
+				p.voice = std::format("{}_{}_{}", group, k, i + 1);
+				if (NamesPlayer(l)) p.voice += PlayerFemale() ? "_f" : "_m";
+			}
+			return p;
+		}
+
+		const VoiceSet* VoiceOf(RE::Actor* a)
+		{
+			auto base = a ? a->GetActorBase() : nullptr;
+			auto vt = base ? base->voiceType : nullptr;
+			if (!vt) return nullptr;
+			for (auto& v : g_voices)
+				if (std::ranges::find(v.types, vt->GetFormID()) != v.types.end()) return &v;
+			return nullptr;
+		}
+
+		// a recorded greeting of the worn title (titlegreet_<id>_<n>[_m|_f]), for speakers with a voice
+		std::optional<Picked> TitleGreet(RE::Actor* a, Core& c)
+		{
+			auto v = VoiceOf(a);
+			if (!v || !c.settings.titles || c.state.activeTitle.empty()) return std::nullopt;
+			const int n = std::uniform_int_distribution<int>(1, 2)(g_rng);
+			for (auto id : { std::format("titlegreet_{}_{}_{}", c.state.activeTitle, n, PlayerFemale() ? "f" : "m"), std::format("titlegreet_{}_{}", c.state.activeTitle, n) })
+				if (auto it = v->lines.find(id); it != v->lines.end() && v->files.contains(id)) return Picked{ it->second, id };
+			return std::nullopt;
+		}
+
+		void Speak(RE::Actor* a, const std::string& id, float dist, bool whisper)
+		{
+			auto v = VoiceOf(a);
+			auto am = RE::BSAudioManager::GetSingleton();
+			if (!v || id.empty() || !v->files.contains(id) || !am) return;
+			auto& h = g_sounds[g_nextSound++ % g_sounds.size()];
+			if (h.IsValid()) h.Stop();
+			RE::BSResource::ID rid;
+			const std::string path = std::format("Sound\\Legende\\Voice\\{}\\{}.xwm", v->folder, id);
+			rid.GenerateFromPath(path.c_str());
+			am->GetSoundHandleByFile(h, rid, 26u, 1u);  // = BuildSoundDataFromFile (66402, 67664); flags and priority as Delicious' voices
+			if (!h.IsValid()) { spdlog::warn("remarks: sound {} could not be built", path); return; }
+			// the engine's 3D falloff is hardly audible for these sounds (Delicious, 11.12.): set the volume by distance
+			float vol = std::clamp(1.0f - dist / 1400.0f, 0.35f, 1.0f) * (whisper ? 0.7f : 1.0f);
+			h.SetVolume(vol);
+			if (auto n = a->Get3D()) h.SetObjectToFollow(n);
+			h.Play();
+			spdlog::info("remarks: {} says {} (volume {:.2f})", a->GetDisplayFullName() ? a->GetDisplayFullName() : "?", id, vol);
 		}
 
 		std::string NameOf(std::uint32_t id)
@@ -114,12 +195,12 @@ namespace LGD::Remarks
 		}
 
 		// relationship story or dark rumour this person knows: whispered
-		std::optional<std::string> StoryLine(RE::Actor* a, const Listener& l, double now, float minStrength)
+		std::optional<Picked> StoryLine(RE::Actor* a, const Listener& l, double now, float minStrength)
 		{
 			auto& c = Engine();
 			for (auto& s : c.StoriesHeard(l, now)) {
 				if (s.strength < minStrength || s.about == l.formId) continue;  // she does not gossip about herself
-				if (auto line = PickLine(g_stories, s.act, {}, NameOf(s.about))) return line;
+				if (auto line = PickLine("stories", g_stories, s.act, {}, NameOf(s.about))) return line;
 			}
 			for (auto& r : AllDarkRumours(l.hold, now)) {
 				if (r.strength < minStrength) break;
@@ -127,7 +208,7 @@ namespace LGD::Remarks
 					auto it = std::find_if(c.state.deeds.begin(), c.state.deeds.end(), [&](const Deed& d) { return d.id == r.deedId; });
 					if (it == c.state.deeds.end() || !c.HasHeard(*it, l, now)) continue;
 				}
-				if (auto line = PickLine(g_dark, r.kind)) return line;
+				if (auto line = PickLine("dark", g_dark, r.kind)) return line;
 			}
 			(void)a;
 			return std::nullopt;
@@ -150,7 +231,27 @@ namespace LGD::Remarks
 		ReadMap(j, "title", g_title);
 		ReadMap(j, "stories", g_stories);
 		ReadMap(j, "dark", g_dark);
+		ReadMap(j, "new", g_new);
 		spdlog::info("remarks: {} reaction sets, {} passing, {} title tones, {} stories, {} dark", g_behavior.size(), g_passing.size(), g_title.size(), g_stories.size(), g_dark.size());
+		// recorded lines: data/voices.json names them, Data\Sound\Legende\Voice\<folder> holds the files
+		g_voices.clear();
+		std::ifstream vf(dataFolder + "/voices.json");
+		auto vj = vf ? json::parse(vf, nullptr, false) : json();
+		if (vj.is_object() && vj.contains("voices") && vj["voices"].is_array())
+			for (auto& e : vj["voices"]) {
+				VoiceSet v;
+				v.folder = e.value("folder", std::string());
+				for (auto& s : e.value("voiceTypes", json::array()))
+					if (s.is_string()) v.types.push_back(static_cast<RE::FormID>(std::stoul(s.get<std::string>(), nullptr, 16)));
+				if (e.contains("lines") && e["lines"].is_object())
+					for (auto& [id, txt] : e["lines"].items())
+						if (txt.is_string()) v.lines[id] = txt.get<std::string>();
+				std::error_code ec;
+				for (auto& fe : std::filesystem::directory_iterator(std::filesystem::path("Data/Sound/Legende/Voice") / v.folder, ec))
+					if (fe.path().extension() == ".xwm") v.files.insert(fe.path().stem().string());
+				spdlog::info("remarks: voice {} - {} lines, {} sound files", v.folder, v.lines.size(), v.files.size());
+				if (!v.folder.empty()) g_voices.push_back(std::move(v));
+			}
 	}
 
 	void Show(const std::string& speaker, const std::string& text, bool whisper)
@@ -185,7 +286,7 @@ namespace LGD::Remarks
 		if (!Ready(a, dist)) return;
 		g_force = false;
 		const double now = Now();
-		std::optional<std::string> line;
+		std::optional<Picked> line;
 		bool whisper = false;
 		if (b == Behavior::Whisper || b == Behavior::Suspicion || b == Behavior::Mock) {
 			line = StoryLine(a, l, now, 0.15f);
@@ -195,14 +296,16 @@ namespace LGD::Remarks
 		const std::string title = WornTitle(c);
 		if (!line && !title.empty() && (b == Behavior::Admire || b == Behavior::Bow || b == Behavior::Salute || b == Behavior::Wave || b == Behavior::Kneel) &&
 			std::uniform_real_distribution<float>(0, 1)(g_rng) < 0.5f) {
-			line = PickLine(g_title, WornTone(c), title);
-			if (!line) line = PickLine(g_title, "*", title);
+			line = TitleGreet(a, c);
+			if (!line) line = PickLine("title", g_title, WornTone(c), title);
+			if (!line) line = PickLine("title", g_title, "*", title);
 		}
-		if (!line) line = PickLine(g_behavior, BehaviorName(b));
+		if (!line) line = PickLine("behavior", g_behavior, BehaviorName(b));
 		if (!line) return;
 		g_lastAny = Seconds();
 		g_lastNpc[a->GetFormID()] = g_lastAny;
-		Show(a->GetDisplayFullName() ? a->GetDisplayFullName() : "", *line, whisper || b == Behavior::Whisper);
+		Show(a->GetDisplayFullName() ? a->GetDisplayFullName() : "", line->text, whisper || b == Behavior::Whisper);
+		Speak(a, line->voice, dist, whisper || b == Behavior::Whisper);
 		(void)j;
 	}
 
@@ -217,7 +320,7 @@ namespace LGD::Remarks
 		}
 		const double now = Now();
 		auto& c = Engine();
-		std::optional<std::string> line;
+		std::optional<Picked> line;
 		bool whisper = false;
 		if (force || std::uniform_real_distribution<float>(0, 1)(g_rng) < g_storyChance) {
 			line = StoryLine(a, l, now, force ? 0.05f : 0.3f);
@@ -226,14 +329,25 @@ namespace LGD::Remarks
 		const std::string title = WornTitle(c);
 		const bool knows = j.familiarity > 2.0f || j.level == Level::Liked || j.level == Level::Admired || j.level == Level::Worshipped;
 		if (!line && !title.empty() && knows && j.level != Level::Hated && std::uniform_real_distribution<float>(0, 1)(g_rng) < 0.5f) {
-			line = PickLine(g_title, WornTone(c), title);
-			if (!line) line = PickLine(g_title, "*", title);
+			line = TitleGreet(a, c);
+			if (!line) line = PickLine("title", g_title, WornTone(c), title);
+			if (!line) line = PickLine("title", g_title, "*", title);
 		}
-		if (!line) line = PickLine(g_passing, Gestures::LevelKey(j.level));
+		// what the player has done lately: property, contracts, the masked outlaw (remarks.json "new")
+		if (!line && knows && j.level != Level::Hated && std::uniform_real_distribution<float>(0, 1)(g_rng) < 0.3f) {
+			std::vector<std::string> keys;
+			if (Estates::OwnedIn(Hold::All) > 0) keys.emplace_back("property");
+			if (c.Stat("contracts_done") > 0) keys.emplace_back("contract");
+			if (c.Stat("act:outlaw_unmasked") > 0) keys.emplace_back("outlaw");
+			keys.emplace_back("everyday");
+			line = PickLine("new", g_new, keys[std::uniform_int_distribution<std::size_t>(0, keys.size() - 1)(g_rng)]);
+		}
+		if (!line) line = PickLine("passing", g_passing, Gestures::LevelKey(j.level));
 		g_lastNpc[a->GetFormID()] = Seconds();
 		if (!line) return;
 		g_lastAny = Seconds();
-		Show(a->GetDisplayFullName() ? a->GetDisplayFullName() : "", *line, whisper);
+		Show(a->GetDisplayFullName() ? a->GetDisplayFullName() : "", line->text, whisper);
+		Speak(a, line->voice, dist, whisper);
 	}
 
 	void Force() { g_force = true; }

@@ -1,72 +1,289 @@
 {
  "version": 1,
- "_doc": "Unvoiced remarks, shown as a subtitle line (Speaker: text) when people react to the player or pass by. Not voiced yet (ROADMAP phase 11). Placeholders: {he} {his} {him} {He} {His} {man} (man/woman) {lad} (lad/lass) {title} (worn title) {partner} (name of the person a story is about; lines with it are only used when that name is known). near = max distance in game units, every = seconds between two remarks anywhere, perNpc = seconds before the same person speaks again, passChance = chance that a passer-by says something, storyChance = chance that someone who knows a story about you whispers it instead.",
+ "_doc": "Unvoiced remarks, shown as a subtitle line (Speaker: text) when people react to the player or pass by. Not voiced yet (ROADMAP phase 11). Placeholders: {he} {his} {him} {He} {His} {man} (man/woman) {lad} (lad/lass) {title} (worn title) {partner} (name of the person a story is about; lines with it are only used when that name is known). near = max distance in game units, every = seconds between two remarks anywhere, perNpc = seconds before the same person speaks again, passChance = chance that a passer-by says something, storyChance = chance that someone who knows a story about you whispers it instead. new = extra lines by what the player has done: property (owns property), contract (fulfilled a contract), outlaw (unmasked as the masked outlaw), everyday (liked or better). Voiced lines: data/voices.json.",
  "near": 700,
  "every": 9,
  "perNpc": 240,
  "passChance": 0.45,
  "storyChance": 0.55,
  "behavior": {
-  "Admire": ["By the gods, it's really {him}.", "That's {him}. I'd know {him} anywhere.", "Look at that. A living legend, right here.", "I told you {he} would come through here."],
-  "FanFollow": ["Wait! Is it true what they say about you?", "Can I walk with you a bit? Just a bit.", "I've heard every story about you. Every one!"],
-  "ChildFollow": ["Are you really the one from the stories?", "Can you teach me to fight like you?", "Mama says you're a hero!"],
-  "Curious": ["Hm. Haven't seen that one around before.", "Who's that, then?", "New face. Wonder what {he} wants here."],
-  "Whisper": ["Don't look now. That's {him}.", "Keep your voice down, {he}'s right there.", "That's the one they talk about.", "I heard things about that one. Bad things."],
-  "Mock": ["Oh look, the great hero. Ha!", "Is that supposed to be impressive?", "Mind your purse, everyone."],
-  "Contempt": ["Disgusting.", "People like {him} shouldn't be allowed in town.", "Don't come near me."],
-  "ThrowRotten": ["Take that, you wretch!", "Get out of our town!"],
-  "Fear": ["Stay away from me!", "Gods, don't let {him} notice me.", "Please, I don't want any trouble."],
-  "StepAside": ["Make way, make way.", "After you. Please.", "I'll just... step aside."],
-  "Suspicion": ["Something's not right about that one.", "I'm keeping my eye on you.", "Where were you last night, I wonder?"],
-  "Hostile": ["You've got some nerve showing your face here.", "Walk on, before I lose my temper."],
-  "Mob": ["I know what you are!", "Someone has to put a stop to you!"],
-  "Worry": ["I hope {he} isn't staying long.", "Trouble follows that one, mark my words."],
-  "Bow": ["My respects.", "An honour.", "Welcome, welcome."],
-  "Kneel": ["Bless you for what you've done.", "We are not worthy."],
-  "Wave": ["Hey there!", "Good to see you again!", "Over here, friend!"],
-  "Salute": ["Hail!", "At your service.", "For Skyrim!"],
-  "Pray": ["Mara keep me...", "Divines, protect us.", "Arkay, watch over us."],
-  "Beg": ["Spare a coin for the poor?", "A septim, please? Anything helps.", "You've got a kind face. Spare some coin?"],
-  "Bless": ["May the Divines watch over you.", "Go with the gods.", "Kynareth guide your steps."]
+  "Admire": [
+   "By the gods, it's really {him}.",
+   "That's {him}. I'd know {him} anywhere.",
+   "Look at that. A living legend, right here.",
+   "I told you {he} would come through here."
+  ],
+  "FanFollow": [
+   "Wait! Is it true what they say about you?",
+   "Can I walk with you a bit? Just a bit.",
+   "I've heard every story about you. Every one!"
+  ],
+  "ChildFollow": [
+   "Are you really the one from the stories?",
+   "Can you teach me to fight like you?",
+   "Mama says you're a hero!"
+  ],
+  "Curious": [
+   "Hm. Haven't seen that one around before.",
+   "Who's that, then?",
+   "New face. Wonder what {he} wants here."
+  ],
+  "Whisper": [
+   "Don't look now. That's {him}.",
+   "Keep your voice down, {he}'s right there.",
+   "That's the one they talk about.",
+   "I heard things about that one. Bad things."
+  ],
+  "Mock": [
+   "Oh look, the great hero. Ha!",
+   "Is that supposed to be impressive?",
+   "Mind your purse, everyone."
+  ],
+  "Contempt": [
+   "Disgusting.",
+   "People like {him} shouldn't be allowed in town.",
+   "Don't come near me."
+  ],
+  "ThrowRotten": [
+   "Take that, you wretch!",
+   "Get out of our town!"
+  ],
+  "Fear": [
+   "Stay away from me!",
+   "Gods, don't let {him} notice me.",
+   "Please, I don't want any trouble."
+  ],
+  "StepAside": [
+   "Make way, make way.",
+   "After you. Please.",
+   "I'll just... step aside."
+  ],
+  "Suspicion": [
+   "Something's not right about that one.",
+   "I'm keeping my eye on you.",
+   "Where were you last night, I wonder?"
+  ],
+  "Hostile": [
+   "You've got some nerve showing your face here.",
+   "Walk on, before I lose my temper."
+  ],
+  "Mob": [
+   "I know what you are!",
+   "Someone has to put a stop to you!"
+  ],
+  "Worry": [
+   "I hope {he} isn't staying long.",
+   "Trouble follows that one, mark my words."
+  ],
+  "Bow": [
+   "My respects.",
+   "An honour.",
+   "Welcome, welcome."
+  ],
+  "Kneel": [
+   "Bless you for what you've done.",
+   "We are not worthy."
+  ],
+  "Wave": [
+   "Hey there!",
+   "Good to see you again!",
+   "Over here, friend!"
+  ],
+  "Salute": [
+   "Hail!",
+   "At your service.",
+   "For Skyrim!"
+  ],
+  "Pray": [
+   "Mara keep me...",
+   "Divines, protect us.",
+   "Arkay, watch over us."
+  ],
+  "Beg": [
+   "Spare a coin for the poor?",
+   "A septim, please? Anything helps.",
+   "You've got a kind face. Spare some coin?"
+  ],
+  "Bless": [
+   "May the Divines watch over you.",
+   "Go with the gods.",
+   "Kynareth guide your steps."
+  ]
  },
  "passing": {
-  "Liked": ["Good to have you around.", "Fine day, isn't it?", "Safe travels, friend."],
-  "Admired": ["There goes the best of us.", "Skyrim needs more like {him}.", "Thank you. For everything."],
-  "Worshipped": ["Blessed be the day you came.", "They'll sing of you for a hundred years.", "I can't believe I saw {him} with my own eyes."],
-  "Disliked": ["Hmph.", "Just keep walking.", "Not you again."],
-  "Hated": ["Get out of my sight.", "You're not welcome here.", "Of all the people to see today."],
-  "Feared": ["Don't stare. Don't stare.", "Keep your head down when {he} passes.", "I'm not looking for trouble."]
+  "Liked": [
+   "Good to have you around.",
+   "Fine day, isn't it?",
+   "Safe travels, friend."
+  ],
+  "Admired": [
+   "There goes the best of us.",
+   "Skyrim needs more like {him}.",
+   "Thank you. For everything."
+  ],
+  "Worshipped": [
+   "Blessed be the day you came.",
+   "They'll sing of you for a hundred years.",
+   "I can't believe I saw {him} with my own eyes."
+  ],
+  "Disliked": [
+   "Hmph.",
+   "Just keep walking.",
+   "Not you again."
+  ],
+  "Hated": [
+   "Get out of my sight.",
+   "You're not welcome here.",
+   "Of all the people to see today."
+  ],
+  "Feared": [
+   "Don't stare. Don't stare.",
+   "Keep your head down when {he} passes.",
+   "I'm not looking for trouble."
+  ]
  },
  "title": {
-  "heroic": ["Hail, {title}!", "{title}! An honour.", "Look, it's the {title}."],
-  "noble": ["Good day, {title}.", "My respects, {title}."],
-  "holy": ["Blessings, {title}.", "The gods smile on you, {title}."],
-  "dark": ["That's the one they call {title}.", "{title}... I'd steer clear."],
-  "fearsome": ["Careful. That's the {title}.", "Don't anger the {title}."],
-  "comic": ["Ha! There goes the {title}!", "Oi, {title}! Ha!"],
-  "shady": ["Evening, {title}.", "Word gets around, {title}."],
-  "romantic": ["Well, if it isn't the {title}.", "Hello there, {title}."],
-  "*": ["Greetings, {title}.", "{title}."]
+  "heroic": [
+   "Hail, {title}!",
+   "{title}! An honour.",
+   "Look, it's the {title}."
+  ],
+  "noble": [
+   "Good day, {title}.",
+   "My respects, {title}."
+  ],
+  "holy": [
+   "Blessings, {title}.",
+   "The gods smile on you, {title}."
+  ],
+  "dark": [
+   "That's the one they call {title}.",
+   "{title}... I'd steer clear."
+  ],
+  "fearsome": [
+   "Careful. That's the {title}.",
+   "Don't anger the {title}."
+  ],
+  "comic": [
+   "Ha! There goes the {title}!",
+   "Oi, {title}! Ha!"
+  ],
+  "shady": [
+   "Evening, {title}.",
+   "Word gets around, {title}."
+  ],
+  "romantic": [
+   "Well, if it isn't the {title}.",
+   "Hello there, {title}."
+  ],
+  "*": [
+   "Greetings, {title}.",
+   "{title}."
+  ]
  },
  "stories": {
-  "affair_discovered": ["That's the one who cheated on {partner}. Caught in the act, they say.", "Poor {partner}. Imagine finding out like that.", "{He} was seen with someone else. Everyone knows by now."],
-  "affair_married": ["They say {he} wasn't alone last night. And not with {partner}.", "Married, and still... well. You didn't hear it from me."],
-  "infidelity": ["I heard {he}'s not as faithful as {he} pretends.", "Keep your sweetheart away from that one."],
-  "partner_mistreated": ["I heard how {he} treats {partner}. Shameful.", "That's the one who raised a hand to {partner}.", "Poor {partner}. Nobody deserves that."],
-  "heart_broken": ["{He} broke {partner}'s heart, you know.", "Left {partner} just like that. Cold."],
-  "devoted_partner": ["Now there's someone who stands by {partner}.", "Faithful as a hound, that one. {partner} is lucky.", "They say {he}'s devoted to {partner}. Good for them."],
-  "marriage": ["{He} married {partner}, did you hear?", "Married now. Mara bless them both."],
-  "divorce_or_breakup": ["{He} and {partner} split up, I heard.", "It's over with {partner}. Shame."],
-  "best_friend": ["{partner} swears by {him}. Says there's no better friend.", "If {partner} trusts {him}, that's good enough for me."],
-  "friend_praise": ["{partner} told me {he}'s a good sort.", "Heard good things about {him} from {partner}."],
-  "friendship_ended": ["{He} and {partner} aren't friends anymore. Wonder what happened.", "{partner} won't say a word about {him} these days."],
-  "friend_betrayed": ["{He} turned on {partner}. A friend!", "Never turn your back on that one. Ask {partner}."],
-  "partner_neglected": ["Haven't seen {him} home in days. Poor {partner}.", "{partner} waits for {him} every night, they say."],
-  "public_indecency": ["Did you see what {he} did in broad daylight? No shame at all.", "Has {he} no decency at all?"]
+  "affair_discovered": [
+   "That's the one who cheated on {partner}. Caught in the act, they say.",
+   "Poor {partner}. Imagine finding out like that.",
+   "{He} was seen with someone else. Everyone knows by now."
+  ],
+  "affair_married": [
+   "They say {he} wasn't alone last night. And not with {partner}.",
+   "Married, and still... well. You didn't hear it from me."
+  ],
+  "infidelity": [
+   "I heard {he}'s not as faithful as {he} pretends.",
+   "Keep your sweetheart away from that one."
+  ],
+  "partner_mistreated": [
+   "I heard how {he} treats {partner}. Shameful.",
+   "That's the one who raised a hand to {partner}.",
+   "Poor {partner}. Nobody deserves that."
+  ],
+  "heart_broken": [
+   "{He} broke {partner}'s heart, you know.",
+   "Left {partner} just like that. Cold."
+  ],
+  "devoted_partner": [
+   "Now there's someone who stands by {partner}.",
+   "Faithful as a hound, that one. {partner} is lucky.",
+   "They say {he}'s devoted to {partner}. Good for them."
+  ],
+  "marriage": [
+   "{He} married {partner}, did you hear?",
+   "Married now. Mara bless them both."
+  ],
+  "divorce_or_breakup": [
+   "{He} and {partner} split up, I heard.",
+   "It's over with {partner}. Shame."
+  ],
+  "best_friend": [
+   "{partner} swears by {him}. Says there's no better friend.",
+   "If {partner} trusts {him}, that's good enough for me."
+  ],
+  "friend_praise": [
+   "{partner} told me {he}'s a good sort.",
+   "Heard good things about {him} from {partner}."
+  ],
+  "friendship_ended": [
+   "{He} and {partner} aren't friends anymore. Wonder what happened.",
+   "{partner} won't say a word about {him} these days."
+  ],
+  "friend_betrayed": [
+   "{He} turned on {partner}. A friend!",
+   "Never turn your back on that one. Ask {partner}."
+  ],
+  "partner_neglected": [
+   "Haven't seen {him} home in days. Poor {partner}.",
+   "{partner} waits for {him} every night, they say."
+  ],
+  "public_indecency": [
+   "Did you see what {he} did in broad daylight? No shame at all.",
+   "Has {he} no decency at all?"
+  ]
  },
  "dark": {
-  "vampire": ["Pale as a corpse, that one. And never by day.", "Did you see {his} eyes? Something's wrong with {him}.", "I keep garlic by the door since {he} came."],
-  "werewolf": ["Folk say {he} howls at the moon.", "Funny how the wolves get bolder when {he}'s around.", "My cousin saw a beast out by the road. The same night {he} left town."],
-  "deed": ["That's the one. Blood on {his} hands, they say.", "Mind your back around that one.", "I heard what {he} did. Gods."]
+  "vampire": [
+   "Pale as a corpse, that one. And never by day.",
+   "Did you see {his} eyes? Something's wrong with {him}.",
+   "I keep garlic by the door since {he} came."
+  ],
+  "werewolf": [
+   "Folk say {he} howls at the moon.",
+   "Funny how the wolves get bolder when {he}'s around.",
+   "My cousin saw a beast out by the road. The same night {he} left town."
+  ],
+  "deed": [
+   "That's the one. Blood on {his} hands, they say.",
+   "Mind your back around that one.",
+   "I heard what {he} did. Gods."
+  ]
+ },
+ "new": {
+  "property": [
+   "{He} owns half the market, you know.",
+   "That one bought the old house by the gate.",
+   "My landlord, that one. Pays the guards better than the Jarl does.",
+   "Wish I had {his} coin. And {his} nerve."
+  ],
+  "contract": [
+   "The Jarl's steward sends {him} the hard jobs now.",
+   "Heard {he} cleared that lair for the Jarl. Alone.",
+   "Bronze, silver, gold... {he} does them all.",
+   "The Companions pay {him} in gold now, not just praise."
+  ],
+  "outlaw": [
+   "The masked outlaw. It was {him} all along!",
+   "I knew there was something about that mask.",
+   "So that's the face behind the mask. Huh."
+  ],
+  "everyday": [
+   "There goes trouble.",
+   "Coin and courage. {He} has both.",
+   "Ever seen {him} fight? I have. Once was enough.",
+   "Stay out of {his} way, friend.",
+   "Heard {he} slew another dragon.",
+   "Well met, traveler. Safe roads to you."
+  ]
  }
 }
