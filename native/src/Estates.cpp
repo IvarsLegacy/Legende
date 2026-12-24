@@ -241,6 +241,9 @@ namespace LGD::Estates
 	}
 
 	// ----------------------------------------------------------------------------------------------- actions
+	// low rent (level 1) is praised by the tenants, once a day (deeds.json "fair_rent"); farms and mines pay the same at any rent level
+	static bool FairRentCounts(const Property& p) { return p.type != "farm" && p.type != "mine"; }
+
 	std::string Buy(const std::string& id, int rentLevel)
 	{
 		Tick();  // settle the days so far at the old holdings (income is computed on demand, not on a timer)
@@ -260,6 +263,7 @@ namespace LGD::Estates
 			if (p.type == "mine") ApplyMine(p, true);
 			Engine().RecordAct("property_bought", Now(), p.hold, Witnesses(pc, 1500.0f), static_cast<float>(p.price));
 			if (rentLevel >= 4) Engine().RecordAct("rent_gouging", Now(), p.hold, {});
+			else if (rentLevel == 1 && FairRentCounts(p)) Engine().RecordAct("fair_rent", Now(), p.hold, {});
 			spdlog::info("estate bought: {} for {}", p.id, p.price);
 			return "Bought: " + p.name + ".";
 		}
@@ -295,6 +299,7 @@ namespace LGD::Estates
 			const int lvl = std::clamp(rentLevel, 0, 4);
 			St()[K("", p.id)] = lvl + 1;
 			if (lvl >= 4) Engine().RecordAct("rent_gouging", Now(), p.hold, {});
+			else if (lvl == 1 && FairRentCounts(p)) Engine().RecordAct("fair_rent", Now(), p.hold, {});
 			return "Rent changed.";
 		}
 		return "";

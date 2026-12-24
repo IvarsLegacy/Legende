@@ -41,7 +41,7 @@ namespace LGD::UI
 				{ "shout_in_town", "Shouted in town" }, { "transformed_seen", "Seen transforming" }, { "vampire_feeding_seen", "Seen feeding" },
 				{ "cannibalism_seen", "Seen eating the dead" }, { "necromancy_seen", "Seen raising the dead" }, { "marriage", "Wedding" }, { "affair_discovered", "Affair discovered" },
 				{ "divorce_or_breakup", "Breakup" }, { "kill", "Killing" }, { "property_bought", "Bought property" }, { "property_upgraded", "Expanded property" }, { "outlaw_unmasked", "Unmasked as the masked outlaw" }, { "contract_fulfilled", "Contract fulfilled" }, { "charter_granted", "Imperial charter" }, { "spy_exposed", "Caught in disguise" }, { "property_sold", "Sold property" },
-				{ "rent_gouging", "Charged extortionate rent" }, { "thalmor", "Killed Thalmor" }, { "affair_married", "Affair with a married person" }, { "infidelity", "Infidelity" },
+				{ "rent_gouging", "Charged extortionate rent" }, { "fair_rent", "Asked only a low rent" }, { "thalmor", "Killed Thalmor" }, { "affair_married", "Affair with a married person" }, { "infidelity", "Infidelity" },
 				{ "partner_mistreated", "Mistreated a partner" }, { "heart_broken", "Broke someone's heart" }, { "devoted_partner", "Devoted partner" },
 				{ "best_friend", "A best friend speaks for you" }, { "friend_praise", "Friends speak well of you" }, { "friendship_ended", "Ended a friendship" },
 				{ "friend_betrayed", "Betrayed a friend" }, { "partner_neglected", "Neglected a partner" },

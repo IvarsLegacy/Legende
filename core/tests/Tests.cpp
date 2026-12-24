@@ -426,6 +426,17 @@ int main(int argc, char** argv)
 				"band %d, halved %d/%d (standing %.1f, deeds %zu)", full.barterBand, full.barterHalved, half.barterHalved, g.HoldStanding(Hold::WR, 40.0), g.state.deeds.size());
 			CHECK(std::fabs((half.barterBuyMult - 1.0f) * 2.0f - (full.barterBuyMult - 1.0f)) < 0.001f, "buy %.3f -> %.3f (half the discount)", full.barterBuyMult, half.barterBuyMult);
 		}
+		{  // 1.2.1 fair landlord: low rent +1 morality (+1 more from dependability), praised in the hold, once a day
+			Core f = base;
+			const float m0 = f.Moral();
+			f.RecordAct("fair_rent", 5.0, Hold::WR, {});
+			f.RecordAct("fair_rent", 5.2, Hold::WR, {});
+			CHECK(std::fabs(f.Moral() - m0 - 2.0f) < 0.01f, "fair rent once a day (+1 and dependability): %.2f", f.Moral() - m0);
+			f.RecordAct("fair_rent", 6.5, Hold::WR, {});
+			CHECK(std::fabs(f.Moral() - m0 - 4.0f) < 0.01f, "next day again: %.2f", f.Moral() - m0);
+			CHECK(f.state.deeds.back().news.topics == std::vector<std::string>{ "charity" }, "the tenants tell it as charity");
+			CHECK(f.Valence(f.state.deeds.back(), Listener{}) > 0, "the story speaks well of you");
+		}
 		{  // Immersive Speechcraft deeds (ModLinks topics): mugging -8 up to 3 a day, gifts +1
 			Core d = base;
 			const float m0 = d.Moral();
