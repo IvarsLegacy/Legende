@@ -352,6 +352,15 @@ namespace LGD::Remarks
 
 	void Force() { g_force = true; }
 
+	void DebugSay(RE::Actor* a)
+	{
+		if (!a) return;
+		auto line = PickLine("passing", g_passing, "Liked");
+		if (!line) { spdlog::info("remarks test: no line"); return; }
+		if (!VoiceOf(a)) { spdlog::info("remarks test: {} has no Legende voice", a->GetDisplayFullName() ? a->GetDisplayFullName() : "?"); return; }
+		Speak(a, line->voice, 150.0f, false);
+	}
+
 	void Clear()
 	{
 		g_lastNpc.clear();

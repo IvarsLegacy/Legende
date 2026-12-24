@@ -414,6 +414,18 @@ int main(int argc, char** argv)
 		c.settings.barterShared = true;
 		CHECK(!c.Effects(Hold::WR, 1.0).barterHalved, "Economy Overhaul, normal prices: nothing to halve");
 		c.settings.barterShared = false;
+		{  // good standing in Whiterun (dungeons cleared and contracts kept there, word spread for a month): with Economy Overhaul the band is halved
+			Core g = base;
+			g.settings.gameEffects = true;
+			for (int i = 0; i < 20; ++i) { g.RecordAct("dungeon_cleared", 1.0 + i, Hold::WR, { 0x99, 0x9A }); g.RecordAct("contract_fulfilled", 1.2 + i, Hold::WR, { 0x99 }); }
+			for (auto& d : g.state.deeds) { d.moral = 25; d.news.brisanz = 80; d.news.reach = 2; }  // heroic deeds the whole hold talks about
+			const auto full = g.Effects(Hold::WR, 40.0);
+			g.settings.barterShared = true;
+			const auto half = g.Effects(Hold::WR, 40.0);
+			CHECK(full.barterBand < 3 && !full.barterHalved && half.barterHalved && half.barterBand == full.barterBand,
+				"band %d, halved %d/%d (standing %.1f, deeds %zu)", full.barterBand, full.barterHalved, half.barterHalved, g.HoldStanding(Hold::WR, 40.0), g.state.deeds.size());
+			CHECK(std::fabs((half.barterBuyMult - 1.0f) * 2.0f - (full.barterBuyMult - 1.0f)) < 0.001f, "buy %.3f -> %.3f (half the discount)", full.barterBuyMult, half.barterBuyMult);
+		}
 		{  // Immersive Speechcraft deeds (ModLinks topics): mugging -8 up to 3 a day, gifts +1
 			Core d = base;
 			const float m0 = d.Moral();

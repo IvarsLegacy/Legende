@@ -241,6 +241,11 @@ namespace
 			});
 			return;
 		}
+		if (c.starts_with("say:")) {  // say:<hex npc> - a passing remark in this person's Legende voice now (voice test)
+			const auto id = static_cast<RE::FormID>(std::strtoul(c.c_str() + 4, nullptr, 16));
+			SKSE::GetTaskInterface()->AddTask([id] { std::scoped_lock l(Lock()); Remarks::DebugSay(RE::TESForm::LookupByID<RE::Actor>(id)); });
+			return;
+		}
 		if (c.starts_with("hear:")) {  // hear:<hex npc>[:<deed id>] - this NPC now knows the deed (default: the newest) as a witness
 			const auto colon = c.find(':', 5);
 			const auto npc = static_cast<std::uint32_t>(std::strtoul(c.substr(5, colon == std::string::npos ? std::string::npos : colon - 5).c_str(), nullptr, 16));
@@ -717,7 +722,7 @@ using namespace std::literals;
 // one DLL for SE 1.5.97 and AE 1.6.x: all game addresses come from the Address Library (no fixed offsets),
 // version-dependent structs go through CommonLibSSE-NG's runtime accessors. VR is not supported.
 SKSEPluginInfo(
-	.Version = { 1, 1, 0, 0 },
+	.Version = { 1, 2, 0, 0 },
 	.Name = "LegendeCore"sv,
 	.Author = "LencevioX"sv,
 	.SupportEmail = ""sv,
@@ -761,6 +766,6 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 			LGD::Drunk::GiveDrink(RE::TESForm::LookupByID<RE::Actor>(g.giver), RE::TESForm::LookupByID<RE::Actor>(g.receiver), g.drink);
 		});
 	});
-	spdlog::info("Legende 1.1.0 loaded (API {}, game {})", kVersion, REL::Module::get().version().string());
+	spdlog::info("Legende 1.2.0 loaded (API {}, game {})", kVersion, REL::Module::get().version().string());
 	return true;
 }

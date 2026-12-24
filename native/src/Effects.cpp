@@ -78,8 +78,23 @@ namespace LGD
 			auto& stats = Engine().state.stats;
 			for (auto& [name, av] : skills) stats[std::string("skill:") + name] = static_cast<std::int32_t>(avo->GetBaseActorValue(av));
 			// the player's race for Skyrim Reputation's race scores (srstats.json "race:<Race>"); a vampire keeps the race
-			std::string race = pc->GetRace() && pc->GetRace()->GetFormEditorID() ? pc->GetRace()->GetFormEditorID() : "";
-			if (race.size() > 7 && race.ends_with("Vampire")) race.resize(race.size() - 7);
+			// Race mods give the player own copies (e.g. "Nord DZ"): the vanilla race is found by name in the editor ID or the race name
+			std::string race;
+			if (auto r = pc->GetRace()) {
+				static constexpr std::pair<const char*, const char*> kRaces[] = {
+					{ "darkelf", "DarkElfRace" }, { "dunmer", "DarkElfRace" }, { "dark elf", "DarkElfRace" }, { "highelf", "HighElfRace" }, { "altmer", "HighElfRace" },
+					{ "high elf", "HighElfRace" }, { "woodelf", "WoodElfRace" }, { "bosmer", "WoodElfRace" }, { "wood elf", "WoodElfRace" }, { "argonian", "ArgonianRace" },
+					{ "breton", "BretonRace" }, { "imperial", "ImperialRace" }, { "khajiit", "KhajiitRace" }, { "redguard", "RedguardRace" }, { "orc", "OrcRace" },
+					{ "orsimer", "OrcRace" }, { "nord", "NordRace" } };
+				for (std::string s : { std::string(r->GetFormEditorID() ? r->GetFormEditorID() : ""), std::string(r->GetFullName() ? r->GetFullName() : "") }) {
+					std::transform(s.begin(), s.end(), s.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+					for (auto& [key, vanilla] : kRaces)
+						if (s.find(key) != std::string::npos) { race = vanilla; break; }
+					if (!race.empty()) break;
+				}
+				static RE::FormID logged = 0;
+				if (logged != r->GetFormID()) { logged = r->GetFormID(); spdlog::info("player race {} ({}) -> {}", r->GetFormEditorID() ? r->GetFormEditorID() : "?", r->GetFullName() ? r->GetFullName() : "?", race.empty() ? "no race score" : race); }
+			}
 			for (auto it = stats.begin(); it != stats.end();) it = it->first.rfind("race:", 0) == 0 && it->first != "race:" + race ? stats.erase(it) : std::next(it);
 			if (!race.empty()) stats["race:" + race] = 1;
 		}
