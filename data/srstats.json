@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_doc": "Skyrim Reputation Improved 1.3.3 (sr_rqc_scr.psc SetTotal<Axis>Score + <Stat>Score) - the terms that come from engine statistics and skill levels. Recomputed from the current values (never accumulated) and added to the quest/deed axes (Core::TotalAxes). value = sum(weight * stat) / div (truncate = SR 'as Int'), if > 0: min(value, cap) * mult / nom * sign. 'game:<name>' = Game.QueryStat name (Core::GameStat, minus what was gathered under the Gray Cowl); 'skill:<AV>' = base skill level (read by the DLL). Max/Nom/Mult are SR's script property defaults (Improved, identical to SR 2.4). axisMult = SRT<Axis>Mult (Improved MCM, default 1). keptUnderCowl = stats SRTStatTracker deliberately does not subtract. Not here: SR's own counters that Legende covers with deeds.json kill rules / acts (dragons, dragon priests, bandits, wizards, witches, forsworn, spotted crimes, charity, necromancy seen) and the racial scores.",
+ "_doc": "Skyrim Reputation Improved 1.3.3 (sr_rqc_scr.psc SetTotal<Axis>Score + <Stat>Score) - the terms that come from engine statistics and skill levels. Recomputed from the current values (never accumulated) and added to the quest/deed axes (Core::TotalAxes). value = sum(weight * stat) / div (truncate = SR 'as Int'), if > 0: min(value, cap) * mult / nom * sign. 'game:<name>' = Game.QueryStat name (Core::GameStat, minus what was gathered under the Gray Cowl); 'skill:<AV>' = base skill level (read by the DLL). Max/Nom/Mult are SR's script property defaults (Improved, identical to SR 2.4). axisMult = SRT<Axis>Mult (Improved MCM, default 1). keptUnderCowl = stats SRTStatTracker deliberately does not subtract. Not here: SR's own counters that Legende covers with deeds.json kill rules / acts (dragons, dragon priests, bandits, wizards, witches, forsworn, spotted crimes, charity, necromancy seen). Not here either: SR's ConjurationSkill term (daedric from the Conjuration level) - Legende counts raising the dead only when someone sees it (deed necromancy_seen), so summoning alone does not make you daedric. Race scores: SR Improved RaceScore(); 'race:<Race>' = 1 for the player's race (vampire races count as the race); racism = scaled by Legende.ini [Tuning] RacePrejudice like SRTRacismMult (only the bad axes).",
  "axisMult": {"fame": 1.0, "aedric": 1.0, "daedric": 1.0, "law": 1.0, "crime": 1.0, "dependability": 1.0, "ambition": 1.0},
  "keptUnderCowl": ["Locations Discovered", "Stores Invested In", "Houses Owned", "Books Read"],
  "thalmor": {"_doc": "SR_Factions_Dragonborn_Scr2 (Improved): thalmor_killed * SRTThalmorKillMult + ThalmorQuestEnemy * SRTThalmorQuestMult > ThalmorEnemyThreshold -> these factions SetPlayerEnemy", "killMult": 0.1, "questMult": 1.0, "threshold": 5, "factions": ["MarkarthThalmorFaction", "WEThalmorFaction", "MS09NorthwatchFaction"]},
@@ -16,7 +16,6 @@
   {"id": "UndeadKilled",      "axis": "aedric",        "stat": "game:Undead Killed",          "cap": 1000, "nom": 100},
   {"id": "DaedraKilled",      "axis": "aedric",        "stat": "game:Daedra Killed",          "cap": 200,  "nom": 20},
 
-  {"id": "ConjurationSkill",  "axis": "daedric",       "stat": "skill:Conjuration",           "nom": 20},
   {"id": "CannibalFeed",      "axis": "daedric",       "stat": "game:CannibalFeeds",          "cap": 500,  "nom": 10},
 
   {"id": "Murders",           "axis": "crime",         "stat": "game:Murders",                "cap": 100,  "nom": 10},
@@ -45,6 +44,37 @@
   {"id": "BlackSoulTraps",    "axis": "ambition",      "stat": "game:BlackSoulTraps",         "cap": 100,  "nom": 5},
   {"id": "SoulsTrapped",      "axis": "ambition",      "stat": "game:Souls Trapped",          "cap": 500,  "nom": 50},
   {"id": "BooksRead",         "axis": "ambition",      "stat": "game:Books Read",             "cap": 250,  "nom": 50},
-  {"id": "ArcaneMastery",     "axis": "ambition",      "terms": {"skill:Illusion": 1, "skill:Destruction": 1, "skill:Alteration": 1, "skill:Conjuration": 1, "skill:Restoration": 0.5, "skill:Enchanting": 0.5}, "div": 5, "truncate": true, "nom": 5}
+  {"id": "ArcaneMastery",     "axis": "ambition",      "terms": {"skill:Illusion": 1, "skill:Destruction": 1, "skill:Alteration": 1, "skill:Conjuration": 1, "skill:Restoration": 0.5, "skill:Enchanting": 0.5}, "div": 5, "truncate": true, "nom": 5},
+
+  {"id": "RaceArgonian_daedric", "axis": "daedric", "stat": "race:ArgonianRace", "mult": 1, "racism": true},
+  {"id": "RaceDarkElf_daedric", "axis": "daedric", "stat": "race:DarkElfRace", "mult": 5, "racism": true},
+  {"id": "RaceKhajiit_daedric", "axis": "daedric", "stat": "race:KhajiitRace", "mult": 1, "racism": true},
+  {"id": "RaceOrc_daedric", "axis": "daedric", "stat": "race:OrcRace", "mult": 3, "racism": true},
+  {"id": "RaceRedguard_daedric", "axis": "daedric", "stat": "race:RedguardRace", "mult": 2, "racism": true},
+  {"id": "RaceBreton_aedric", "axis": "aedric", "stat": "race:BretonRace", "mult": 1},
+  {"id": "RaceHighElf_aedric", "axis": "aedric", "stat": "race:HighElfRace", "mult": 2},
+  {"id": "RaceImperial_aedric", "axis": "aedric", "stat": "race:ImperialRace", "mult": 2},
+  {"id": "RaceNord_aedric", "axis": "aedric", "stat": "race:NordRace", "mult": 3},
+  {"id": "RaceWoodElf_aedric", "axis": "aedric", "stat": "race:WoodElfRace", "mult": 2},
+  {"id": "RaceArgonian_crime", "axis": "crime", "stat": "race:ArgonianRace", "mult": 2, "racism": true},
+  {"id": "RaceBreton_crime", "axis": "crime", "stat": "race:BretonRace", "mult": 1, "racism": true},
+  {"id": "RaceDarkElf_crime", "axis": "crime", "stat": "race:DarkElfRace", "mult": 2, "racism": true},
+  {"id": "RaceKhajiit_crime", "axis": "crime", "stat": "race:KhajiitRace", "mult": 3, "racism": true},
+  {"id": "RaceOrc_crime", "axis": "crime", "stat": "race:OrcRace", "mult": 1, "racism": true},
+  {"id": "RaceRedguard_crime", "axis": "crime", "stat": "race:RedguardRace", "mult": 1, "racism": true},
+  {"id": "RaceWoodElf_crime", "axis": "crime", "stat": "race:WoodElfRace", "mult": 2, "racism": true},
+  {"id": "RaceHighElf_law", "axis": "law", "stat": "race:HighElfRace", "mult": 1},
+  {"id": "RaceImperial_law", "axis": "law", "stat": "race:ImperialRace", "mult": 3},
+  {"id": "RaceNord_law", "axis": "law", "stat": "race:NordRace", "mult": 2},
+  {"id": "RaceImperial_dependability", "axis": "dependability", "stat": "race:ImperialRace", "mult": 1},
+  {"id": "RaceNord_dependability", "axis": "dependability", "stat": "race:NordRace", "mult": 3},
+  {"id": "RaceOrc_dependability", "axis": "dependability", "stat": "race:OrcRace", "mult": 1},
+  {"id": "RaceRedguard_dependability", "axis": "dependability", "stat": "race:RedguardRace", "mult": 1},
+  {"id": "RaceArgonian_ambition", "axis": "ambition", "stat": "race:ArgonianRace", "mult": 2, "racism": true},
+  {"id": "RaceBreton_ambition", "axis": "ambition", "stat": "race:BretonRace", "mult": 1, "racism": true},
+  {"id": "RaceDarkElf_ambition", "axis": "ambition", "stat": "race:DarkElfRace", "mult": 3, "racism": true},
+  {"id": "RaceHighElf_ambition", "axis": "ambition", "stat": "race:HighElfRace", "mult": 3, "racism": true},
+  {"id": "RaceKhajiit_ambition", "axis": "ambition", "stat": "race:KhajiitRace", "mult": 1, "racism": true},
+  {"id": "RaceWoodElf_ambition", "axis": "ambition", "stat": "race:WoodElfRace", "mult": 1, "racism": true}
  ]
 }

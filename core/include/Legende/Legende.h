@@ -150,6 +150,7 @@ namespace Legende
 		float                                      div = 1, mult = 1, nom = 1, sign = 1;
 		int                                        cap = 0;
 		bool                                       truncate = false;
+		bool                                       racism = false;  // a race prejudice term: scaled by Settings::racism
 	};
 	struct SrStats
 	{
@@ -216,6 +217,7 @@ namespace Legende
 		bool statistics = true;     // ETHOS statistics (MCM switch; switching off clears them, like ETHOS)
 		float axisToMoral = 4.0f;   // one axis point = 4 moral points
 		float fameScale = 1.0f;
+		float racism = 1.0f;        // how strongly Skyrim judges the player's race (SR Improved SRTRacismMult; 0 = off)
 	};
 
 	struct State

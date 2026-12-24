@@ -93,6 +93,7 @@ namespace LGD
 	}
 	bool IsThaneOf(Legende::Hold h);
 	void SaveModuleSetting(const std::string& key, bool on);  // [Modules] in Legende.ini
+	void SaveRacism(float v);  // Legende.ini [Tuning] RacePrejudice
 
 	// vampire / werewolf suspicion, Skyrim Reputation rules (Suspicion.cpp)
 	struct SuspicionT { int vampire = 0, werewolf = 0, werewolfStage = 0; };

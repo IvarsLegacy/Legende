@@ -77,6 +77,11 @@ namespace LGD
 			if (!avo) return;
 			auto& stats = Engine().state.stats;
 			for (auto& [name, av] : skills) stats[std::string("skill:") + name] = static_cast<std::int32_t>(avo->GetBaseActorValue(av));
+			// the player's race for Skyrim Reputation's race scores (srstats.json "race:<Race>"); a vampire keeps the race
+			std::string race = pc->GetRace() && pc->GetRace()->GetFormEditorID() ? pc->GetRace()->GetFormEditorID() : "";
+			if (race.size() > 7 && race.ends_with("Vampire")) race.resize(race.size() - 7);
+			for (auto it = stats.begin(); it != stats.end();) it = it->first.rfind("race:", 0) == 0 && it->first != "race:" + race ? stats.erase(it) : std::next(it);
+			if (!race.empty()) stats["race:" + race] = 1;
 		}
 	}
 

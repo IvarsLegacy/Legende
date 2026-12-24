@@ -487,6 +487,20 @@ int main(int argc, char** argv)
 			c.state.stats[k] = v;
 		CHECK(near_(c.StatAxes().dependability, 10), "warrior skill 50 -> dependability 10 (%.2f)", c.StatAxes().dependability);
 		CHECK(near_(c.StatAxes().ambition, 0.6f), "arcane int(17/5)=3 -> 0.6 (%.2f)", c.StatAxes().ambition);
+		// race (SR RaceScore): a Breton starts crime +1, ambition +1, aedric +1; RacePrejudice scales only the bad part
+		{
+			Core r = base;
+			r.state.stats["race:BretonRace"] = 1;
+			CHECK(near_(r.StatAxes().crime, 1) && near_(r.StatAxes().ambition, 1) && near_(r.StatAxes().aedric, 1), "breton 1/1/1 (%.2f %.2f %.2f)", r.StatAxes().crime, r.StatAxes().ambition, r.StatAxes().aedric);
+			r.settings.racism = 0;
+			CHECK(near_(r.StatAxes().crime, 0) && near_(r.StatAxes().aedric, 1), "prejudice off: crime %.2f, aedric stays %.2f", r.StatAxes().crime, r.StatAxes().aedric);
+			r.state.stats.clear();
+			r.state.stats["race:DarkElfRace"] = 1;
+			r.settings.racism = 1.5f;
+			CHECK(near_(r.StatAxes().daedric, 7.5f), "dunmer daedric 5 x 1.5 = %.2f", r.StatAxes().daedric);
+			r.state.stats["skill:Conjuration"] = 100;
+			CHECK(near_(r.StatAxes().daedric, 7.5f), "conjuration skill alone is not daedric (%.2f)", r.StatAxes().daedric);
+		}
 		const Axes t = c.TotalAxes();
 		CHECK(near_(c.Moral(), std::clamp(c.state.ethos + t.MoralScore() * c.settings.axisToMoral, -500.0f, 500.0f)), "moral uses quest + stat axes");
 		// Gray Cowl (SRTStatTracker): what is gathered under the cowl is subtracted, Books Read is kept

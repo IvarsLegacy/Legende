@@ -340,6 +340,7 @@ namespace Legende
 				x.mult = r.value("mult", 1.0f);
 				x.nom = r.value("nom", 1.0f);
 				x.sign = r.value("sign", 1.0f);
+				x.racism = r.value("racism", false);
 				if (x.nom == 0 || x.div == 0) { err += "srstats.json: rule " + x.id + " divides by 0\n"; continue; }
 				srStats.rules.push_back(std::move(x));
 			}

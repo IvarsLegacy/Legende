@@ -39,7 +39,7 @@ namespace LGD::UI
 				{ "prison_escape", "Escaped from jail" }, { "dungeon_cleared", "Cleared a dungeon" }, { "temple_donation", "Temple donation" }, { "missive_hunt", "Notice board: hunt" }, { "missive_errand", "Notice board: errand" }, { "missive_failed", "Notice board: job failed" },
 				{ "beggar_gift", "Gave to a beggar" }, { "bard_song", "Paid a bard for a song" }, { "bought_reputation", "Bought reputation" },
 				{ "shout_in_town", "Shouted in town" }, { "transformed_seen", "Seen transforming" }, { "vampire_feeding_seen", "Seen feeding" },
-				{ "cannibalism_seen", "Seen eating the dead" }, { "marriage", "Wedding" }, { "affair_discovered", "Affair discovered" },
+				{ "cannibalism_seen", "Seen eating the dead" }, { "necromancy_seen", "Seen raising the dead" }, { "marriage", "Wedding" }, { "affair_discovered", "Affair discovered" },
 				{ "divorce_or_breakup", "Breakup" }, { "kill", "Killing" }, { "property_bought", "Bought property" }, { "property_upgraded", "Expanded property" }, { "outlaw_unmasked", "Unmasked as the masked outlaw" }, { "contract_fulfilled", "Contract fulfilled" }, { "charter_granted", "Imperial charter" }, { "spy_exposed", "Caught in disguise" }, { "property_sold", "Sold property" },
 				{ "rent_gouging", "Charged extortionate rent" }, { "thalmor", "Killed Thalmor" }, { "affair_married", "Affair with a married person" }, { "infidelity", "Infidelity" },
 				{ "partner_mistreated", "Mistreated a partner" }, { "heart_broken", "Broke someone's heart" }, { "devoted_partner", "Devoted partner" },
@@ -243,6 +243,17 @@ namespace LGD::UI
 			ModuleBox("Factions and courier letters", "FactionsLetters", s.factionsLetters, "");
 			ModuleBox("Relationships (Heartbound)", "Relationships", s.relationships, "");
 			ModuleBox("Notifications (top left)", "Notifications", s.notifications, "");
+			ImGuiMCP::SeparatorText("Judged by your race");
+			{  // Skyrim Reputation's race scores, only the bad part scaled
+				static constexpr std::pair<const char*, float> kLevels[] = { { "Normal", 1.0f }, { "Mild", 0.5f }, { "Off", 0.0f }, { "Harsh", 1.5f } };
+				const float cur = s.racism;
+				for (auto& [name, v] : kLevels) {
+					if (ImGuiMCP::RadioButton(name, cur == v))
+						SKSE::GetTaskInterface()->AddTask([v] { std::scoped_lock l(Lock()); Engine().settings.racism = v; SaveRacism(v); });
+					ImGuiMCP::SameLine();
+				}
+				ImGuiMCP::TextDisabled("(Dunmer and Orcs seem daedric, Khajiit and Argonians criminal ...)");
+			}
 			ImGuiMCP::SeparatorText("Property (for city overhauls)");
 			{
 				bool on = Estates::PropertyOn();

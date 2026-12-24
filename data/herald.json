@@ -15,7 +15,7 @@
   {"id": "hero",        "topics": ["rescue", "favor", "charity", "undead_cleansed", "bandits", "giant", "hagraven", "forsworn", "draugr", "necromancer", "adventure", "temple", "serial_killer_caught", "sun_saved", "nightmares_end", "magic_catastrophe_averted"],
    "lines": ["Hear ye! A hero has done the hold a great service. Raise a cup tonight, good people!",
              "Glad tidings! Brigands broken, the helpless saved - there is still courage in Skyrim!"]},
-  {"id": "murder",      "topics": ["murder", "priest_murder", "violence", "assassins", "arson", "cannibalism"],
+  {"id": "murder",      "topics": ["murder", "priest_murder", "violence", "assassins", "arson", "cannibalism", "necromancy"],
    "lines": ["Hear ye! Blood was spilled in cold murder. The guard seeks witnesses - lock your doors tonight!",
              "Dark news, citizens! A killer walks among us. Keep your children close!"]},
   {"id": "theft",       "topics": ["theft", "thieves_guild", "bribery", "skooma", "corruption", "black_briar"],

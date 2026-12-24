@@ -78,6 +78,7 @@ namespace Legende
 			if (r.truncate) v = std::trunc(v);
 			if (v <= 0) continue;  // SR: "Displayed > 0", else 0
 			if (r.cap > 0) v = std::min(v, static_cast<float>(r.cap));
+			if (r.racism) v *= settings.racism;
 			if (auto p = AxisRef(a, r.axis)) *p += v * r.mult / r.nom * r.sign;
 		}
 		for (auto& [axis, m] : S.axisMult)

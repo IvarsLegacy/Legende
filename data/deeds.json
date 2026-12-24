@@ -51,6 +51,7 @@
   {"id": "shout_in_town",   "moral": 0,   "axes": {"fame": 0.2}, "dailyCap": 2, "news": {"brisanz": 20, "reach": 1, "visibility": "public", "topics": ["dragonborn"], "halfLifeDays": 30, "witnessedOnly": true}},
   {"id": "transformed_seen","moral": 0,   "axes": {"daedric": 1}, "news": {"brisanz": 50, "reach": 1, "visibility": "public", "topics": ["werewolf"], "halfLifeDays": 120, "witnessedOnly": true}},
   {"id": "vampire_feeding_seen","moral": -15, "axes": {"daedric": 2, "crime": 1}, "news": {"brisanz": 45, "reach": 1, "visibility": "public", "topics": ["vampire"], "halfLifeDays": 120, "witnessedOnly": true}},
+  {"id": "necromancy_seen","moral": -10, "axes": {"daedric": 1.5}, "news": {"brisanz": 45, "reach": 1, "visibility": "public", "topics": ["necromancy"], "halfLifeDays": 120, "witnessedOnly": true}},
   {"id": "cannibalism_seen","moral": -40, "axes": {"daedric": 3, "crime": 2}, "news": {"brisanz": 70, "reach": 2, "visibility": "public", "topics": ["cannibalism"], "halfLifeDays": 365, "witnessedOnly": true}},
   {"id": "marriage",        "moral": 3,   "axes": {"dependability": 1}, "news": {"brisanz": 25, "reach": 1, "visibility": "public", "topics": ["mara", "love"], "halfLifeDays": 180}},
   {"id": "affair_discovered","moral": -5, "axes": {"ambition": 1}, "news": {"brisanz": 35, "reach": 2, "visibility": "public", "topics": ["betrayal", "love"], "halfLifeDays": 90}},

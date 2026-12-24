@@ -3,6 +3,7 @@
 
 #include <atomic>
 #include <chrono>
+#include <set>
 #include <condition_variable>
 #include <mutex>
 #include <thread>
@@ -239,6 +240,8 @@ namespace LGD
 		using Clock = std::chrono::steady_clock;
 		Clock::time_point g_pickpocketAt{};   // last pickpocket container menu (open or close)
 		Clock::time_point g_cannibalAt{};
+		Clock::time_point g_necroAt{};
+		std::set<RE::FormID> g_necroRaised;  // each corpse counts once
 		// scripted soul traps (GIST soul trap and the like) swap an empty gem for a filled one with AddItem and send no
 		// SoulsTrapped event (and no Souls Trapped stat): a filled gem out of nowhere right after the player's kill counts
 		Clock::time_point g_playerKillAt{}, g_soulEventAt{};
@@ -376,11 +379,35 @@ namespace LGD
 			}
 		} g_shout;
 
+		// the player raised a corpse (any Reanimate effect: Raise Zombie, Dead Thrall, mod spells). Casting alone is nothing;
+		// it is a deed only when someone awake sees it (Skyrim Reputation counted the necromancy people saw).
+		void OnReanimate(RE::TESObjectREFR* corpse, RE::FormID effect)
+		{
+			auto mgef = RE::TESForm::LookupByID<RE::EffectSetting>(effect);
+			if (!mgef || mgef->GetArchetype() != RE::EffectArchetypes::ArchetypeID::kReanimate) return;
+			const auto t = Clock::now();
+			if (t - g_necroAt < std::chrono::seconds(20) || g_necroRaised.contains(corpse->GetFormID())) return;
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			auto w = Witnesses(pc, 2000.0f);
+			std::erase(w, corpse->GetFormID());
+			std::erase_if(w, [](std::uint32_t id) { auto a = RE::TESForm::LookupByID<RE::Actor>(id); return !a || a->IsPlayerTeammate() || a->IsCommandedActor(); });
+			if (w.empty()) return;
+			g_necroAt = t;
+			g_necroRaised.insert(corpse->GetFormID());
+			std::scoped_lock l(Lock());
+			auto id = Engine().RecordAct("necromancy_seen", Now(), HoldOfRef(pc), w);
+			spdlog::info("necromancy seen by {} ({}) -> deed {}", w.size(), mgef->GetName(), id);
+		}
+
 		// SR Improved OnMagicEffectApplyEx(DA11AbFortifyHealRate): the player ate a corpse (Namira's ring)
 		struct MagicApplySink : RE::BSTEventSink<RE::TESMagicEffectApplyEvent>
 		{
 			Ctl ProcessEvent(const RE::TESMagicEffectApplyEvent* ev, RE::BSTEventSource<RE::TESMagicEffectApplyEvent>*) override
 			{
+				if (ev && IsPlayer(ev->caster.get()) && ev->target && !IsPlayer(ev->target.get())) {
+					OnReanimate(ev->target.get(), ev->magicEffect);
+					return Ctl::kContinue;
+				}
 				if (!ev || !IsPlayer(ev->target.get())) return Ctl::kContinue;
 				Drunk::OnEffectApplied(ev->magicEffect);  // Heartbound's drunk levels
 				static RE::FormID cannibal = [] { auto f = Form("DA11AbFortifyHealRate"); return f ? f->GetFormID() : 0u; }();

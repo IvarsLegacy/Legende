@@ -76,6 +76,17 @@ namespace LGD
 	}
 
 	// ------------------------------------------------------------------ settings & data
+	void SaveRacism(float v)
+	{
+		CSimpleIniA ini;
+		ini.SetUnicode();
+		const auto file = kDir + "Legende.ini";
+		ini.LoadFile(file.c_str());
+		ini.SetDoubleValue("Tuning", "RacePrejudice", v);
+		if (ini.SaveFile(file.c_str()) < 0) spdlog::warn("could not write {}", file);
+		else spdlog::info("race prejudice = {}", v);
+	}
+
 	void SaveModuleSetting(const std::string& key, bool on)
 	{
 		CSimpleIniA ini;
@@ -111,6 +122,7 @@ namespace LGD
 		if (g_ignoreDeaths) spdlog::warn("debug: deaths are ignored (Legende.ini [Debug] IgnoreDeaths)");
 		s.axisToMoral = static_cast<float>(ini.GetDoubleValue("Tuning", "AxisToMoral", s.axisToMoral));
 		s.fameScale = static_cast<float>(ini.GetDoubleValue("Tuning", "FameScale", s.fameScale));
+		s.racism = std::clamp(static_cast<float>(ini.GetDoubleValue("Tuning", "RacePrejudice", s.racism)), 0.0f, 3.0f);
 		spdlog::info("settings loaded (behavior={}, relationships={}, outcast={})", s.npcBehavior, s.relationships, s.outcast);
 	}
 

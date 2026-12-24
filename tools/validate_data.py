@@ -86,7 +86,7 @@ for r in sr['rules']:
     terms = ([r['stat']] if 'stat' in r else []) + list(r.get('terms', {}))
     if not terms: err.append(w + ': no stat')
     for term in terms:
-        if not (term.startswith('game:') or term.startswith('skill:')): err.append(f'{w}: stat {term} (game:/skill:)')
+        if not (term.startswith('game:') or term.startswith('skill:') or term.startswith('race:')): err.append(f'{w}: stat {term} (game:/skill:/race:)')
     if not r.get('nom', 1) or not r.get('div', 1): err.append(w + ': divides by 0')
 for k in sr.get('axisMult', {}):
     if k not in AXES: err.append('srstats axisMult: ' + k)

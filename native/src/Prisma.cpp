@@ -805,6 +805,12 @@ namespace LGD::Book
 				{ "World", "Notifications (top left)", s.notifications, "Notifications", "Short messages on important changes." },
 				{ "Morality", "Transformation", s.transformation, "Transformation", "Sigil, eyes, aura, halo or horns." },
 				{ "Morality", "Outcasts (from -400)", s.outcast, "Outcast", "From -400 morality the holds turn against you." } };
+			{  // Skyrim Reputation's race scores: how people judge the player's race before they know the deeds
+				auto r = Row("Values", "Judged by your race", "", "", s.racism <= 0 ? "Off" : s.racism < 1 ? "Mild" : s.racism > 1 ? "Harsh" : "Normal");
+				r["action"] = "race:next";
+				r["detail"] = "Skyrim has its prejudices. Dark Elves and Orcs are thought daedric, Khajiit and Argonians criminal, High Elves and Bretons self-serving; Nords and Imperials are trusted more. Your deeds can change all of it. Normal, Mild (half), Off, or Harsh (one and a half). Only the bad part changes.";
+				d["rows"].push_back(r);
+			}
 			for (auto& [g, n, on, key, why] : mods) {
 				auto r = Row(g, n);
 				r["toggle"] = on;
@@ -921,6 +927,10 @@ namespace LGD::Book
 				const auto& links = Integr::All();
 				const auto i = static_cast<std::size_t>(std::atoi(p[1].c_str()));
 				if (i < links.size() && Integr::Present(links[i])) Integr::Set(links[i].id, !Integr::Enabled(links[i].id));
+			} else if (p[0] == "race") {  // Normal -> Mild -> Off -> Harsh -> Normal
+				auto& r = Engine().settings.racism;
+				r = r >= 1.5f ? 1.0f : r >= 1.0f ? 0.5f : r > 0.0f ? 0.0f : 1.5f;
+				SaveRacism(r);
 			} else if (p[0] == "prop" && p.size() > 1) {
 				if (p[1] == "all") Estates::SetPropertyOn(!Estates::PropertyOn());
 				else if (const auto i = static_cast<std::size_t>(std::atoi(p[1].c_str())); i < Estates::Towns().size())

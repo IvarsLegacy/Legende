@@ -36,6 +36,7 @@
   "ravenrock":        {"holdRelevance": {"SO": 1.5}},
   "bards":            {"holdRelevance": {"HA": 1.5}, "roleRelevance": {"bard": 2.5}},
   "cannibalism":      {"holdRelevance": {"RE": 1.5, "*": 1.4}, "dark": true},
+  "necromancy":       {"holdRelevance": {"*": 1.2}, "dark": true},
   "framed":           {"holdRelevance": {"*": 1.2}},
   "justice":          {"factionStance": {"GuardFaction": 1}},
   "skooma":           {"holdRelevance": {"RI": 1.3}},
