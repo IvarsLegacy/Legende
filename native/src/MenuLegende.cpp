@@ -243,6 +243,21 @@ namespace LGD::UI
 			ModuleBox("Factions and courier letters", "FactionsLetters", s.factionsLetters, "");
 			ModuleBox("Relationships (Heartbound)", "Relationships", s.relationships, "");
 			ModuleBox("Notifications (top left)", "Notifications", s.notifications, "");
+			ImGuiMCP::SeparatorText("Property (for city overhauls)");
+			{
+				bool on = Estates::PropertyOn();
+				if (ImGuiMCP::Checkbox("Property for sale (signs)", &on))
+					SKSE::GetTaskInterface()->AddTask([on] { std::scoped_lock l(Lock()); Estates::SetPropertyOn(on); });
+				ImGuiMCP::SameLine();
+				ImGuiMCP::TextDisabled("(off: no signs, nothing new to buy; owned property keeps earning)");
+				if (Estates::PropertyOn())
+					for (const auto& t : Estates::Towns()) {
+						bool tv = Estates::TownEnabled(t);
+						const std::string label = (t == "Countryside" ? std::string("Farms and mines outside the towns") : t) + "##prop";
+						if (ImGuiMCP::Checkbox(label.c_str(), &tv))
+							SKSE::GetTaskInterface()->AddTask([t, tv] { std::scoped_lock l(Lock()); Estates::SetTown(t, tv); });
+					}
+			}
 			ImGuiMCP::SeparatorText("Morality");
 			ModuleBox("Transformation", "Transformation", s.transformation, "(fine tuning under Morality)");
 			ModuleBox("Outcasts", "Outcast", s.outcast, "(from -400)");

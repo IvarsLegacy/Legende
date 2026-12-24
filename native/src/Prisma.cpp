@@ -576,7 +576,7 @@ namespace LGD::Book
 					for (std::size_t i = 0; i < kHolds; ++i) {
 						const Hold h = static_cast<Hold>(i);
 						int n = 0;
-						for (auto& p : all) if (!Estates::Level(p) && p.hold == h) ++n;
+						for (auto& p : all) if (!Estates::Level(p) && p.hold == h && Estates::TownOn(p)) ++n;
 						if (n) { auto r = GoRow("", UI::HoldLabel(h), "sub:market:" + std::string(HoldCode(h)), "Properties for sale here.", std::to_string(n)); r["crest"] = Crest(h); rows.push_back(r); }
 					}
 					d["empty"] = "You already own everything.";
@@ -584,7 +584,7 @@ namespace LGD::Book
 				}
 				d["page"] = UI::HoldLabel(HoldFromCode(hold));
 				for (auto& p : all) {
-					if (Estates::Level(p) || HoldCode(p.hold) != hold) continue;
+					if (Estates::Level(p) || HoldCode(p.hold) != hold || !Estates::TownOn(p)) continue;
 					auto r = Row("", p.name, TypeLabel(p.type), p.city, Gold(p.price));
 					r["dim"] = true;
 					r["icon"] = TypeIcon(p.type);
@@ -594,7 +594,7 @@ namespace LGD::Book
 				return;
 			}
 			int owned = 0, week = 0, forSale = 0;
-			for (auto& p : all) { if (Estates::Level(p) > 0) { ++owned; week += Estates::WeekNow(p); } else ++forSale; }
+			for (auto& p : all) { if (Estates::Level(p) > 0) { ++owned; week += Estates::WeekNow(p); } else if (Estates::TownOn(p)) ++forSale; }
 			d["summary"] = json::array({ Card("properties", std::to_string(owned)), Card("net per week", Gold(week)),
 				Card("wages per week", Gold(Estates::UpkeepWeek())), Card("ready to collect", Gold(Estates::GoldWaiting())) });
 			{
@@ -812,6 +812,23 @@ namespace LGD::Book
 				r["detail"] = why;
 				d["rows"].push_back(r);
 			}
+			// property switches for city overhauls: the whole system and single towns (signs disappear, nothing to buy there)
+			{
+				auto r = Row("Property", "Property for sale (signs)");
+				r["toggle"] = Estates::PropertyOn();
+				r["action"] = "prop:all";
+				r["detail"] = "Signs at 125 houses, shops, inns, farms and mines where you can buy them. Off: no signs anywhere, nothing new to buy. Property you own keeps earning.";
+				d["rows"].push_back(r);
+				if (Estates::PropertyOn())
+					for (std::size_t i = 0; i < Estates::Towns().size(); ++i) {
+						const auto& t = Estates::Towns()[i];
+						auto tr = Row("Property", t == "Countryside" ? "Farms and mines outside the towns" : t);
+						tr["toggle"] = Estates::TownEnabled(t);
+						tr["action"] = "prop:" + std::to_string(i);
+						tr["detail"] = "Switch a town off if a city overhaul changes it: its signs disappear and nothing there can be bought. Property you own there keeps earning.";
+						d["rows"].push_back(tr);
+					}
+			}
 			// links to other mods: installed ones only (the SKSE menu also lists the missing ones), by index so a
 			// plugin name with an apostrophe never reaches the page's script
 			const auto& links = Integr::All();
@@ -904,6 +921,10 @@ namespace LGD::Book
 				const auto& links = Integr::All();
 				const auto i = static_cast<std::size_t>(std::atoi(p[1].c_str()));
 				if (i < links.size() && Integr::Present(links[i])) Integr::Set(links[i].id, !Integr::Enabled(links[i].id));
+			} else if (p[0] == "prop" && p.size() > 1) {
+				if (p[1] == "all") Estates::SetPropertyOn(!Estates::PropertyOn());
+				else if (const auto i = static_cast<std::size_t>(std::atoi(p[1].c_str())); i < Estates::Towns().size())
+					Estates::SetTown(Estates::Towns()[i], !Estates::TownEnabled(Estates::Towns()[i]));
 			} else if (p[0] == "mod" && p.size() > 1) {
 				auto& s = Engine().settings;
 				const std::pair<const char*, bool*> keys[] = { { "Moral", &s.moral }, { "News", &s.news }, { "Standing", &s.standing }, { "Titles", &s.titles },

@@ -191,6 +191,14 @@ namespace LGD
 		void OnDragonSlain(Legende::Hold h);
 		void OnCleared(Legende::Hold h);
 		bool TamrielEstatesLoaded();
+		// switches for city overhauls (Legende.ini [Property]): whole system and single towns ("Countryside" = outside the towns)
+		const std::vector<std::string>& Towns();
+		bool PropertyOn();
+		bool TownEnabled(const std::string& town);
+		bool TownOn(const Property& p);
+		void SetPropertyOn(bool on);
+		void SetTown(const std::string& town, bool on);
+		void RefreshSigns();
 	}
 	void ApplyEffects();
 	namespace Letters { void Load(const std::string& dataFolder); void Tick(); void Init(); }

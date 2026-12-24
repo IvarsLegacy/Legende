@@ -9,6 +9,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include <SimpleIni.h>
+
 #include <fstream>
 #include <random>
 
@@ -26,6 +28,38 @@ namespace LGD::Estates
 		constexpr RE::FormID  kSignBase = 0xB00;
 
 		auto& St() { return Engine().state.stats; }
+
+		// switches for city overhauls (Legende.ini [Property]): the whole system, or single towns. A town switched off
+		// shows no signs (nothing to buy there, nothing placed in the city); property already owned there keeps earning.
+		const std::string     kIniFile = "Data/SKSE/Plugins/Legende/Legende.ini";
+		const char* const     kTowns[] = { "Whiterun", "Solitude", "Riften", "Windhelm", "Markarth", "Falkreath", "Morthal", "Dawnstar",
+			"Winterhold", "Riverwood", "Rorikstead", "Karthwasten" };
+		bool                  g_propOn = true;
+		std::set<std::string> g_townOff;
+		std::string IniKey(std::string_view town) { std::string k; for (char ch : town) if (ch != ' ') k += ch; return k; }
+		std::string TownOf(const Property& p)
+		{
+			for (auto t : kTowns) if (p.city == t) return t;
+			return "Countryside";  // farms, mines and camps outside the towns
+		}
+		void LoadSwitches()
+		{
+			CSimpleIniA ini;
+			ini.SetUnicode();
+			ini.LoadFile(kIniFile.c_str());
+			g_propOn = ini.GetBoolValue("Property", "Enabled", true);
+			g_townOff.clear();
+			for (auto& t : Towns()) if (!ini.GetBoolValue("Property", IniKey(t).c_str(), true)) g_townOff.insert(t);
+		}
+		void SaveSwitch(const std::string& key, bool on)
+		{
+			CSimpleIniA ini;
+			ini.SetUnicode();
+			ini.LoadFile(kIniFile.c_str());
+			ini.SetBoolValue("Property", IniKey(key).c_str(), on);
+			if (ini.SaveFile(kIniFile.c_str()) < 0) spdlog::warn("could not write {}", kIniFile);
+			else spdlog::info("property switch {} = {}", key, on);
+		}
 		std::string K(const char* what, const std::string& id) { return std::string("estate") + what + ":" + id; }
 
 		RE::FormID Hex(const nlohmann::json& j, const char* key)
@@ -130,8 +164,42 @@ namespace LGD::Estates
 
 	int GoldWaiting() { return St().contains("estate_gold") ? St()["estate_gold"] : 0; }
 
+	const std::vector<std::string>& Towns()
+	{
+		static const std::vector<std::string> t = [] { std::vector<std::string> v(std::begin(kTowns), std::end(kTowns)); v.push_back("Countryside"); return v; }();
+		return t;
+	}
+	bool PropertyOn() { return g_propOn; }
+	bool TownEnabled(const std::string& town) { return !g_townOff.contains(town); }
+	bool TownOn(const Property& p) { return g_propOn && !g_townOff.contains(TownOf(p)); }
+	void SetPropertyOn(bool on) { g_propOn = on; SaveSwitch("Enabled", on); RefreshSigns(); }
+	void SetTown(const std::string& town, bool on)
+	{
+		if (on) g_townOff.erase(town); else g_townOff.insert(town);
+		SaveSwitch(town, on);
+		RefreshSigns();
+	}
+	// a sign stands only while Real Estate is not active (its own signs stand there then) and its town is switched on
+	void RefreshSigns()
+	{
+		auto dh = RE::TESDataHandler::GetSingleton();
+		if (!dh) return;
+		const bool re = RealEstateLoaded();
+		int hidden = 0;
+		for (auto& p : g_props) {
+			auto sign = dh->LookupForm<RE::TESObjectREFR>(p.sign, g_plugin);
+			if (!sign) continue;
+			const bool show = !re && TownOn(p);
+			if (!show) ++hidden;
+			if (!show && !sign->IsDisabled()) sign->Disable();
+			else if (show && sign->IsDisabled()) sign->Enable(false);
+		}
+		spdlog::info("property signs: {} shown, {} hidden", g_props.size() - hidden, hidden);
+	}
+
 	void Load(const std::string& dataFolder)
 	{
+		LoadSwitches();
 		std::ifstream f(dataFolder + "/estates.json");
 		auto j = nlohmann::json::parse(f, nullptr, false);
 		if (j.is_discarded() || !j.contains("properties")) { spdlog::info("estates.json missing - no property"); return; }
@@ -181,6 +249,7 @@ namespace LGD::Estates
 		for (auto& p : g_props) {
 			if (p.id != id) continue;
 			if (Level(p) > 0) return "You already own this.";
+			if (!TownOn(p)) return "Property is switched off here (Book of Legend, Settings).";
 			if (!pc || pc->GetItemCount(gold) < p.price) return "You don't have enough gold for that.";
 			pc->RemoveItem(gold, p.price, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
 			St()[K("", p.id)] = std::clamp(rentLevel, 0, 4) + 1;
@@ -507,14 +576,9 @@ namespace LGD::Estates
 			if (moved) Notify(fmt::format("Legende took over {} properties from Real Estate. You can disable Real Estate now.", moved));
 		}
 		// signs: while Real Estate is still active its own signs stand there - ours stay hidden
-		for (auto& p : g_props) {
-			auto sign = dh ? dh->LookupForm<RE::TESObjectREFR>(p.sign, g_plugin) : nullptr;
-			if (sign) {
-				if (re && !sign->IsDisabled()) sign->Disable();
-				else if (!re && sign->IsDisabled()) sign->Enable(false);
-			}
+		RefreshSigns();
+		for (auto& p : g_props)
 			if (p.type == "mine") ApplyMine(p, Level(p) > 0);
-		}
 		Recount();
 		static bool warned = false;
 		if (!warned && TamrielEstatesLoaded()) {
