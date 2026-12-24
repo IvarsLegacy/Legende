@@ -121,7 +121,8 @@ TYPES = {"MaleEvenToned": ["0x013AD2", "0x0EA267"], "FemaleNord": ["0x013AE7"], 
          "FemaleCondescending": ["0x013AE4"], "FemaleCommander": ["0x013AE3"],
          "FemaleShrill": ["0x013BC3"], "FemaleCoward": ["0x013AE5"], "FemaleElfHaughty": ["0x013AF1"], "FemaleSoldier": ["0x01B560"],
          "MaleNord": ["0x013AE6"],
-         "MaleCommoner": ["0x013AD3", "0x0EA266"]}
+         "MaleCommoner": ["0x013AD3", "0x0EA266"],
+         "MaleYoungEager": ["0x013AD1"]}
 
 
 def manifest():
