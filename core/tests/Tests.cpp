@@ -411,6 +411,20 @@ int main(int argc, char** argv)
 		c.settings.gameEffects = true;
 		auto e = c.Effects(Hold::WR, 1.0);
 		CHECK(e.speechBonus == 0 && e.sneakBonus == 0 && e.shoutCooldownMult == 1.0f && e.barterBand == 3, "unknown: no aura");
+		c.settings.barterShared = true;
+		CHECK(!c.Effects(Hold::WR, 1.0).barterHalved, "Economy Overhaul, normal prices: nothing to halve");
+		c.settings.barterShared = false;
+		{  // Immersive Speechcraft deeds (ModLinks topics): mugging -8 up to 3 a day, gifts +1
+			Core d = base;
+			const float m0 = d.Moral();
+			for (int i = 0; i < 3; ++i) d.RecordAct("mugging", 1.0 + i * 0.001, Hold::WR, { 0x99 });
+			const float m3 = d.Moral();
+			d.RecordAct("mugging", 1.01, Hold::WR, { 0x99 });
+			CHECK(m3 < m0 - 20.0f && d.Moral() == m3, "mugging: 3 a day count, the 4th not (%.1f, %.1f)", m3 - m0, d.Moral() - m3);
+			const float m1 = d.Moral();
+			d.RecordAct("gift_given", 1.1, Hold::WR, { 0x99 });
+			CHECK(d.Moral() > m1, "gift: a little better (%.1f)", d.Moral() - m1);
+		}
 		c.state.fame = 260; c.state.axes.crime = 210; c.state.stats["dragons"] = 2;
 		e = c.Effects(Hold::WR, 1.0);
 		CHECK(e.speechBonus == 4 && e.sneakBonus == 12 && e.pickpocketBonus == 10, "fame 260 / infamy 210: speech %.0f sneak %.0f", e.speechBonus, e.sneakBonus);

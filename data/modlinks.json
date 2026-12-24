@@ -1,6 +1,6 @@
 {
  "version": 1,
- "_doc": "built by tools/build_mod_links.py; read by native/src/ModLinks.cpp. when: stage [plugin|id, n], item plugin|id (in the inventory), global [plugin|id, min], perk plugin|id - all must hold; fires once per save.",
+ "_doc": "built by tools/build_mod_links.py; read by native/src/ModLinks.cpp. when: stage [plugin|id, n], item plugin|id (in the inventory), global [plugin|id, min], perk plugin|id - all must hold; fires once per save. topics: line plugin|INFO id spoken by an NPC -> act in the speaker's hold, each time.",
  "links": [
   {
    "id": "vanilla_house_0A7B37",
@@ -305,6 +305,38 @@
    "stat": {
     "st_whispered": 1
    }
+  }
+ ],
+ "topics": [
+  {
+   "id": "is_mugging",
+   "line": "Immersive Speechcraft.esp|0012D8",
+   "act": "mugging"
+  },
+  {
+   "id": "is_beg",
+   "line": "Immersive Speechcraft.esp|008F05",
+   "act": "begging"
+  },
+  {
+   "id": "is_gift",
+   "line": "Immersive Speechcraft.esp|008F0D",
+   "act": "gift_given"
+  },
+  {
+   "id": "is_provoke",
+   "line": "Immersive Speechcraft.esp|009482",
+   "act": "provoking"
+  },
+  {
+   "id": "is_trick",
+   "line": "Immersive Speechcraft.esp|008F18",
+   "act": "trickery"
+  },
+  {
+   "id": "is_bee",
+   "line": "Immersive Speechcraft.esp|008F14",
+   "act": "trickery"
   }
  ]
 }

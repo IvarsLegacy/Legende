@@ -1014,6 +1014,11 @@ namespace Legende
 		static constexpr float kBuy[7] = { 0.85f, 0.90f, 0.95f, 1.0f, 1.10f, 1.25f, 1.40f };
 		e.barterBuyMult = kBuy[e.barterBand];
 		e.barterSellMult = std::clamp(2.0f - e.barterBuyMult, 0.6f, 1.15f);
+		if (settings.barterShared && e.barterBand != 3) {  // Economy Overhaul's haggling perks already work on prices: half of ours
+			e.barterHalved = true;
+			e.barterBuyMult = 1.0f + (e.barterBuyMult - 1.0f) * 0.5f;
+			e.barterSellMult = 1.0f + (e.barterSellMult - 1.0f) * 0.5f;
+		}
 		float m = Moral();
 		if (m <= -300) e.fleeChance = std::min(0.6f, (-m - 300.0f) / 200.0f * 0.6f);
 		e.guardsHostile = state.outcast && settings.outcast;

@@ -19,16 +19,18 @@ namespace LGD
 			stats[std::string("fx:") + key] = static_cast<std::int32_t>(std::lround(want * 1000.0f));
 		}
 
-		void SetBarterBand(RE::PlayerCharacter* pc, int band)
+		// halved: LGD_BarterBandHalf<n> (0x8B0 + n), half the effect, when Economy Overhaul moves prices as well
+		void SetBarterBand(RE::PlayerCharacter* pc, int band, bool halved)
 		{
 			auto dh = RE::TESDataHandler::GetSingleton();
-			for (int b = 0; b < 7; ++b) {
-				auto perk = dh ? dh->LookupForm<RE::BGSPerk>(0x880 + b, kEsp) : nullptr;
-				if (!perk) continue;
-				const bool want = b == band && b != 3;
-				if (want && !pc->HasPerk(perk)) pc->AddPerk(perk);
-				else if (!want && pc->HasPerk(perk)) pc->RemovePerk(perk);
-			}
+			for (int b = 0; b < 7; ++b)
+				for (RE::FormID base : { 0x880u, 0x8B0u }) {
+					auto perk = dh ? dh->LookupForm<RE::BGSPerk>(base + b, kEsp) : nullptr;
+					if (!perk) continue;
+					const bool want = b == band && b != 3 && (base == 0x8B0u) == halved;
+					if (want && !pc->HasPerk(perk)) pc->AddPerk(perk);
+					else if (!want && pc->HasPerk(perk)) pc->RemovePerk(perk);
+				}
 		}
 
 		void UpdateSides(RE::PlayerCharacter* pc)
@@ -101,12 +103,13 @@ namespace LGD
 		UpdateSkills(pc);
 		UpdateSides(pc);
 		CheckDungeonCleared(pc);
+		c.settings.barterShared = Integr::PluginOn("EconomyOverhaulandSpeechcraftImprovements.esp");
 		const auto e = c.Effects(HoldOfRef(pc), Now());   // all neutral when the module is off
 		const bool on = c.settings.gameEffects;
 		ApplyAV(pc, RE::ActorValue::kSpeech, "speech", on ? e.speechBonus + (hooded ? 0.0f : e.speechPenalty) : 0.0f);
 		ApplyAV(pc, RE::ActorValue::kSneak, "sneak", on ? e.sneakBonus : 0.0f);
 		ApplyAV(pc, RE::ActorValue::kPickpocket, "pickpocket", on ? e.pickpocketBonus : 0.0f);
 		ApplyAV(pc, RE::ActorValue::kShoutRecoveryMult, "shout", on ? e.shoutCooldownMult - 1.0f : 0.0f);
-		SetBarterBand(pc, on ? e.barterBand : 3);
+		SetBarterBand(pc, on ? e.barterBand : 3, e.barterHalved);
 	}
 }

@@ -299,6 +299,15 @@ for (uint b = 0; b < 7; b++)
         perk.Effects.Add(new PerkEntryPointModifyValue { EntryPoint = APerkEntryPointEffect.EntryType.ModSellPrices, Modification = PerkEntryPointModifyValue.ModificationType.Multiply, Value = sell, PerkConditionTabCount = 3, Rank = 0, Priority = 0 });
     }
     mod.Perks.Add(perk);
+    // 0x8B0 + band: the same at half strength, used while Economy Overhaul's haggling perks move prices too (Effects.cpp)
+    var half = new Perk(new FormKey(key, 0x8B0 + b), SkyrimRelease.SkyrimSE) { EditorID = $"LGD_BarterBandHalf{b}", Name = "Legende Reputation", Playable = false, Hidden = true, NumRanks = 1 };
+    if (b != 3)
+    {
+        float buyH = 1.0f + (buyBand[b] - 1.0f) * 0.5f, sellH = 1.0f + (Math.Clamp(2.0f - buyBand[b], 0.6f, 1.15f) - 1.0f) * 0.5f;
+        half.Effects.Add(new PerkEntryPointModifyValue { EntryPoint = APerkEntryPointEffect.EntryType.ModBuyPrices, Modification = PerkEntryPointModifyValue.ModificationType.Multiply, Value = buyH, PerkConditionTabCount = 3, Rank = 0, Priority = 0 });
+        half.Effects.Add(new PerkEntryPointModifyValue { EntryPoint = APerkEntryPointEffect.EntryType.ModSellPrices, Modification = PerkEntryPointModifyValue.ModificationType.Multiply, Value = sellH, PerkConditionTabCount = 3, Rank = 0, Priority = 0 });
+    }
+    mod.Perks.Add(half);
 }
 
 // ---------------------------------------------------------------- lesser power "Legende" (opens the Prisma book; LegendeCore.dll listens for the cast)

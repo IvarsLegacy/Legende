@@ -211,6 +211,7 @@ namespace Legende
 		     relationships = true, rewards = true, notifications = true,
 		     remarks = true,  // unvoiced remarks as a subtitle line
 		     estateRaids = true,  // 1.1: raiders hit unguarded property
+		     barterShared = false,  // not in the INI: set by the DLL when Economy Overhaul is loaded and its link is on
 		     contracts = true;    // 1.2: contracts from the Jarl and the guilds, by courier
 		bool statistics = true;     // ETHOS statistics (MCM switch; switching off clears them, like ETHOS)
 		float axisToMoral = 4.0f;   // one axis point = 4 moral points
@@ -337,6 +338,7 @@ namespace Legende
 	{
 		float barterBuyMult = 1, barterSellMult = 1;
 		int   barterBand = 3;      // 0 best .. 6 worst, perk LGD_BarterBand<n> in Legende.esp
+		bool  barterHalved = false; // another economy mod moves prices too (Economy Overhaul): perk LGD_BarterBandHalf<n>, half the effect
 		float speechPenalty = 0;   // part of speechBonus a hood hides (Tamriel Renown)
 		float fleeChance = 0;      // non-combatants fleeing on sight
 		bool  guardsHostile = false;

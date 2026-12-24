@@ -6,6 +6,8 @@
 //   then: act (deeds.json id, recorded in "hold"), estate (type: house shop inn farm mine special -> estates_owned),
 //         stat {key: add}
 // A link whose plugin is not loaded never fires.
+// topics: {id, line "plugin|INFO id", act}: an NPC speaks that dialogue line (TESTopicInfoEvent) -> the act, in the speaker's
+// hold, each time (the act's dailyCap limits farming). Immersive Speechcraft: mugging, begging, gifts, provoking, tricks.
 #include "Plugin.h"
 
 #include <nlohmann/json.hpp>
@@ -20,6 +22,8 @@ namespace LGD::ModLinks
 		struct Link { std::string id, act, estate, hold; nlohmann::json when, stat; };
 		std::vector<Link> g_links;
 		std::set<std::string> g_plugins;  // every plugin a link refers to (one switch per mod)
+		struct TopicLink { std::string id, line, act; RE::FormID form = 0; bool looked = false; };
+		std::vector<TopicLink> g_topics;
 
 		void Collect(const nlohmann::json& j)
 		{
@@ -81,7 +85,34 @@ namespace LGD::ModLinks
 			Collect(x.when);
 			if (!x.id.empty()) g_links.push_back(std::move(x));
 		}
-		spdlog::info("mod links: {}", g_links.size());
+		for (auto& t : j.value("topics", nlohmann::json::array())) {
+			TopicLink x{ t.value("id", ""), t.value("line", ""), t.value("act", "") };
+			Collect(t["line"]);
+			if (!x.id.empty() && !x.line.empty() && !x.act.empty()) g_topics.push_back(std::move(x));
+		}
+		spdlog::info("mod links: {}, dialogue links: {}", g_links.size(), g_topics.size());
+	}
+
+	// game thread (TESTopicInfoEvent, Events.cpp): an NPC just began a dialogue line
+	void OnTopic(RE::FormID info, RE::TESObjectREFR* speaker)
+	{
+		if (g_topics.empty() || !speaker) return;
+		for (auto& x : g_topics) {
+			if (!x.looked) {  // resolve once; the switch is checked each time below
+				x.looked = true;
+				const auto bar = x.line.find('|');
+				if (auto f = RE::TESDataHandler::GetSingleton()->LookupForm(static_cast<RE::FormID>(std::stoul(x.line.substr(bar + 1), nullptr, 16)), x.line.substr(0, bar)))
+					x.form = f->GetFormID();
+			}
+			if (!x.form || x.form != info || !Integr::PluginOn(x.line.substr(0, x.line.find('|')))) continue;
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			std::scoped_lock l(Lock());
+			auto& c = Engine();
+			c.RecordAct(x.act, Now(), HoldOfRef(speaker), Witnesses(pc, 1500.0f));
+			c.AddStat("modtopic:" + x.id, Now());
+			spdlog::info("dialogue link {}: {} -> act {}", x.id, speaker->GetDisplayFullName() ? speaker->GetDisplayFullName() : "?", x.act);
+			return;
+		}
 	}
 
 	std::vector<std::string> Plugins() { return { g_plugins.begin(), g_plugins.end() }; }

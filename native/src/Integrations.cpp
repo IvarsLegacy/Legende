@@ -51,6 +51,8 @@ namespace LGD::Integr
 			Add("RealEstate", "Real Estate", "RE_RealEstate_Core.esp", "Properties bought with Real Estate are taken over once when a save loads.");
 			Add("Missives", "Missives", "Missives.esp", "Finished notice board jobs earn fame, law and dependability in their hold.");
 			Add("ETHOS", "ETHOS (conflict warning)", "ETHOS.esp", "Legende has its own morality system: you are told to disable ETHOS, or morality counts twice.");
+			Add("ImmersiveSpeechcraft", "Immersive Speechcraft", "Immersive Speechcraft.esp", "Robbing, begging, gifts, insults and tricks in its dialogue count as deeds.");
+			Add("EconomyOverhaul", "Economy Overhaul", "EconomyOverhaulandSpeechcraftImprovements.esp", "Its haggling perks already move prices: Legende's price band is halved and the total kept within limits.");
 			// one switch per other mod that data/modlinks.json and data/quests_mods.json know
 			auto plugins = ModLinks::Plugins();
 			{ std::scoped_lock l(Lock()); for (auto& q : Engine().data.quests) if (!q.plugin.empty()) plugins.push_back(q.plugin); }
@@ -59,7 +61,7 @@ namespace LGD::Integr
 					auto name = plugin.substr(0, plugin.find_last_of('.'));
 					Add(plugin, name, plugin, "Houses, shops, inns and quests of this mod count for Legende.");
 				}
-			std::sort(g_defs.begin() + 6, g_defs.end(), [](const Def& a, const Def& b) { return Lower(a.name) < Lower(b.name); });
+			std::sort(g_defs.begin() + 8, g_defs.end(), [](const Def& a, const Def& b) { return Lower(a.name) < Lower(b.name); });
 		}
 	}
 

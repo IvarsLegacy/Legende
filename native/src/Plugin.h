@@ -198,7 +198,7 @@ namespace LGD
 	namespace Forsworn { void Tick(); void OnLoad(); bool Active(); void SetTempEnemy(const char* why); void LetterReceived();
 		void OnPlayerAttacked(RE::Actor* victim, bool killed); }
 	// other mods' quests / items that count for Legende (ModLinks.cpp, data/modlinks.json)
-	namespace ModLinks { void Load(const std::string& dataFolder); void Tick(); std::vector<std::string> Plugins(); }
+	namespace ModLinks { void Load(const std::string& dataFolder); void Tick(); std::vector<std::string> Plugins(); void OnTopic(RE::FormID info, RE::TESObjectREFR* speaker); }
 	// links to other mods (Integrations.cpp): each works only with its mod loaded AND switched on (Legende.ini [Integrations])
 	namespace Integr
 	{

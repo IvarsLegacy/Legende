@@ -555,6 +555,7 @@ namespace LGD
 			{
 				if (ev && ev->type == RE::TESTopicInfoEvent::TopicInfoEventType::kTopicBegin && ev->speakerRef && !IsPlayer(ev->speakerRef.get())) {
 					RequestActor(ev->speakerRef->GetFormID());
+					ModLinks::OnTopic(ev->topicInfoFormID, ev->speakerRef.get());  // Immersive Speechcraft: mugging, begging, gifts ...
 					// one of Legende's voiced reputation lines (LegendeStimmen*.esp, SR's greetings): note who said which
 					if (auto info = RE::TESForm::LookupByID(ev->topicInfoFormID); info && info->GetFile(0)) {
 						const std::string_view file = info->GetFile(0)->GetFilename();

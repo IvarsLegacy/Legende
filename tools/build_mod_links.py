@@ -121,7 +121,18 @@ link('st_whispered_reputation', {'perk': ST + '|0F6CA8'}, None, stat={'st_whispe
 
 json.dump({'version': 1, '_doc': 'built by tools/build_mod_links.py from docs/Modliste-Kandidaten.md', 'quests': quests},
           open(OUT('quests_mods.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+# --- acts said in dialogue: an NPC speaks this line (TESTopicInfoEvent) -> act, every time (the act's dailyCap limits) --------
+IS = 'Immersive Speechcraft.esp'   # 23.12. Auftrag-Legende-Handel-Test.md; success lines read from the ESP
+topics = [
+    {'id': 'is_mugging', 'line': IS + '|0012D8', 'act': 'mugging'},       # "Don't hurt me! You win."
+    {'id': 'is_beg', 'line': IS + '|008F05', 'act': 'begging'},           # "Okay. Just this once."
+    {'id': 'is_gift', 'line': IS + '|008F0D', 'act': 'gift_given'},       # "How can I argue with that?"
+    {'id': 'is_provoke', 'line': IS + '|009482', 'act': 'provoking'},     # "This what you want? Huh?"
+    {'id': 'is_trick', 'line': IS + '|008F18', 'act': 'trickery'},        # "Hmm?" (boots untied)
+    {'id': 'is_bee', 'line': IS + '|008F14', 'act': 'trickery'},          # "Someone do something!" (bee in the armor)
+]
 json.dump({'version': 1, '_doc': 'built by tools/build_mod_links.py; read by native/src/ModLinks.cpp. when: stage [plugin|id, n], '
-                                 'item plugin|id (in the inventory), global [plugin|id, min], perk plugin|id - all must hold; fires once per save.',
-           'links': links}, open(OUT('modlinks.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+                                 'item plugin|id (in the inventory), global [plugin|id, min], perk plugin|id - all must hold; fires once per save. '
+                                 'topics: line plugin|INFO id spoken by an NPC -> act in the speaker\'s hold, each time.',
+           'links': links, 'topics': topics}, open(OUT('modlinks.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print('quests_mods: %d quests, modlinks: %d links' % (len(quests), len(links)))
