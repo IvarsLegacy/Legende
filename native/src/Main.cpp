@@ -553,16 +553,34 @@ namespace
 
 	// Nothing of Legende runs before the first save is loaded or a new game starts: no game event sinks, no ticker, no book
 	// view (Prisma UI / Magelight UI). The start phase up to the main menu stays untouched (ILS reports, 24.12.).
-	void StartOnFirstGame()
+	bool StartOnFirstGame()
 	{
 		static bool started = false;
-		if (started) return;
+		if (started) return false;
 		started = true;
 		RegisterEvents();
 		StartTicker();
 		Book::Init();
 		spdlog::info("Legende started (first game load)");
+		return true;
 	}
+
+	// "coc" from the main menu sends neither kPostLoadGame nor kNewGame: the first closing loading screen with the player
+	// placed in a cell starts Legende then (before the main menu the player has no cell, so nothing happens there)
+	struct FirstGameSink : RE::BSTEventSink<RE::MenuOpenCloseEvent>
+	{
+		RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* ev, RE::BSTEventSource<RE::MenuOpenCloseEvent>* src) override
+		{
+			if (ev && !ev->opening && ev->menuName == RE::LoadingMenu::MENU_NAME) {
+				auto pc = RE::PlayerCharacter::GetSingleton();
+				if (pc && pc->GetParentCell()) {
+					if (src) src->RemoveEventSink(this);
+					if (StartOnFirstGame()) SettleAfterLoad();
+				}
+			}
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	} g_firstGame;
 
 	void OnMessage(SKSE::MessagingInterface::Message* m)
 	{
@@ -574,6 +592,7 @@ namespace
 			Drunk::Init();
 			Letters::Init();
 			Intimacy::Init();
+			if (auto ui = RE::UI::GetSingleton()) ui->AddEventSink<RE::MenuOpenCloseEvent>(&g_firstGame);
 			spdlog::info("Legende ready");
 		} else if (m->type == SKSE::MessagingInterface::kPostLoadGame) {
 			StartOnFirstGame();
