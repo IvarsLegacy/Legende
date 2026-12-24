@@ -4,7 +4,7 @@ set_xmakever('3.0.1')
 includes(os.getenv('COMMONLIB_PATH'))
 
 set_project('LegendeCore')
-set_version('1.0.0')
+set_version('1.1.2')
 set_languages('c++23')
 set_toolset('msvc', 'ninja')
 add_rules('mode.release')
