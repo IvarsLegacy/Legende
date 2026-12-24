@@ -33,6 +33,8 @@ How to use
   Book of Legend. Bandits, Forsworn or vampires raid unguarded property now and then; switch: module "Raids on your
   property" or Legende.ini [Modules] EstateRaids = 0. Trade events change every 4 days, a slain dragon or cleared
   dungeons help your property in that hold, an unpaid bounty lets the jarl seize part of the income.
+- Rent: extortionate rent costs morality and makes your tenants talk; a low rent on a house, shop or inn (1.2.1) gains a
+  little morality and a good word in that hold (once a day). Farms and mines pay the same at any rent.
 - Contracts (1.1): once you own property, the Jarl's steward, the Companions and the Thieves Guild (members only)
   send contracts by courier (Bronze, Silver, Gold): clear a lair, slay a dragon, deliver crates, expand. Do it in the
   world; pay and a letter of thanks come by courier. A Gold contract for a Jarl brings an Imperial Charter (+10 %

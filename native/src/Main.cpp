@@ -722,7 +722,7 @@ using namespace std::literals;
 // one DLL for SE 1.5.97 and AE 1.6.x: all game addresses come from the Address Library (no fixed offsets),
 // version-dependent structs go through CommonLibSSE-NG's runtime accessors. VR is not supported.
 SKSEPluginInfo(
-	.Version = { 1, 2, 0, 0 },
+	.Version = { 1, 2, 1, 0 },
 	.Name = "LegendeCore"sv,
 	.Author = "LencevioX"sv,
 	.SupportEmail = ""sv,
@@ -766,6 +766,6 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 			LGD::Drunk::GiveDrink(RE::TESForm::LookupByID<RE::Actor>(g.giver), RE::TESForm::LookupByID<RE::Actor>(g.receiver), g.drink);
 		});
 	});
-	spdlog::info("Legende 1.2.0 loaded (API {}, game {})", kVersion, REL::Module::get().version().string());
+	spdlog::info("Legende 1.2.1 loaded (API {}, game {})", kVersion, REL::Module::get().version().string());
 	return true;
 }

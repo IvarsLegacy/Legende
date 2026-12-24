@@ -18,6 +18,7 @@
 #include <chrono>
 #include <filesystem>
 #include <memory>
+#include <thread>
 
 namespace LGD::Book
 {
@@ -37,6 +38,9 @@ namespace LGD::Book
 		bool                        open = false;
 		std::string                 tab = "overview", estate, sub, message;  // sub: a sub page of the tab ("unearned", "market:WR" ...)
 		bool                        atSign = false;  // opened at a property sign: a small window for this one property, back closes it
+		// Esc / B safety net: the page answers every key with lgSend; if it stays silent (page script broken, listener not
+		// registered), the player would be stuck in a focused window. Nexus report 24.12. (1.6.640): no way out at a sign.
+		std::atomic<std::uint32_t>  g_escGen = 0, g_answered = 0;
 
 		// --- the two hosts behind one small set of calls ---
 		bool UiValid()
@@ -948,6 +952,7 @@ namespace LGD::Book
 
 		void OnCommand(const char* arg)
 		{
+			g_answered = g_escGen.load();  // the page is alive: any message answers the last Esc / B
 			std::string c = arg ? arg : "";
 			SKSE::GetTaskInterface()->AddTask([c] {
 				if (c == "close") { SKSE::GetTaskInterface()->AddUITask([] { Close(); }); return; }
@@ -1007,6 +1012,20 @@ namespace LGD::Book
 		// Prisma UI hands the page keyboard and mouse, but not the controller: while the book is open we forward the
 		// gamepad ourselves (same way as Heartbound's UI.cpp). D-pad / left stick move (held = repeat), LB / RB and
 		// stick left / right turn the page, A picks, B / Start / Back go back or close.
+		// Esc or B pressed while the book is open: give the page 0.8 s to answer, then close it from here
+		void ArmEscape()
+		{
+			const std::uint32_t gen = ++g_escGen;
+			std::thread([gen] {
+				std::this_thread::sleep_for(std::chrono::milliseconds(800));
+				if (g_answered.load() >= gen || !open) return;
+				SKSE::GetTaskInterface()->AddUITask([gen] {
+					if (g_answered.load() >= gen || !open) return;
+					spdlog::warn("book page did not answer Esc / B - closed by the DLL (page script not running?)");
+					Close();
+				});
+			}).detach();
+		}
 		void Pad(const char* act)
 		{
 			const std::string a = act;
@@ -1020,6 +1039,15 @@ namespace LGD::Book
 			{
 				if (!ev || !open) return RE::BSEventNotifyControl::kContinue;
 				for (auto e = *ev; e; e = e->next) {
+					if (e->GetDevice() == RE::INPUT_DEVICE::kKeyboard) {
+						// Prisma UI never hands Escape to the page (arrows and Enter it does; handbook 22.12., same fix as Heartbound):
+						// read it here and send it as B. Magelight takes the keyboard in UI mode, Esc does not come this way there.
+						if (auto b = e->AsButtonEvent(); b && b->IsDown() && b->GetIDCode() == 0x01) {
+							if (prisma) { spdlog::info("escape key -> back (Prisma keeps it from the page)"); Pad("b"); }
+							ArmEscape();
+						}
+						continue;
+					}
 					if (e->GetDevice() != RE::INPUT_DEVICE::kGamepad) continue;
 					const char* act = nullptr;
 					const auto now = std::chrono::steady_clock::now();
@@ -1049,7 +1077,10 @@ namespace LGD::Book
 							padLast = now;
 						}
 					}
-					if (act) Pad(act);
+					if (act) {
+						Pad(act);
+						if (std::strcmp(act, "b") == 0) ArmEscape();
+					}
 				}
 				return RE::BSEventNotifyControl::kContinue;
 			}
@@ -1179,6 +1210,7 @@ namespace LGD::Book
 		else if (c.starts_with("cmd:")) OnCommand(c.substr(4).c_str());
 		else if (c.starts_with("pad:")) Pad(c.substr(4).c_str());
 		else if (c == "close") SKSE::GetTaskInterface()->AddUITask([] { Close(); });
+		else if (c == "breakpage") SKSE::GetTaskInterface()->AddUITask([] { UiInvoke("window.lgSend=function(){};"); });  // test: a page that never answers
 		else if (c == "dump") { const std::string d = Build(); spdlog::info("book dump open={} {}", open, d); }
 	}
 }
