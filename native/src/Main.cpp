@@ -700,6 +700,21 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 	if (skse->IsEditor() || REL::Module::IsVR()) return false;
 	SKSE::Init(skse);
 	SetupLog();
+	// each DLL only on the game it was built for: the 1.7 beta build is untested on 1.5.97/1.6, the normal one on 1.7
+	{
+		const auto ver = REL::Module::get().version();
+#ifdef LEGENDE_BUILD17
+		if (ver < REL::Version(1, 7, 0, 0)) {
+			spdlog::error("This is the Skyrim 1.7 beta DLL, but the game is {}. Install the normal SE/AE file of Legende instead. Legende stays off.", ver.string());
+			return false;
+		}
+#else
+		if (ver >= REL::Version(1, 7, 0, 0)) {
+			spdlog::error("This DLL is for Skyrim 1.5.97 and 1.6.x, but the game is {}. Install the Skyrim 1.7 beta file of Legende instead. Legende stays off.", ver.string());
+			return false;
+		}
+#endif
+	}
 	auto serial = SKSE::GetSerializationInterface();
 	serial->SetUniqueID('LGND');
 	serial->SetSaveCallback(OnSave);
