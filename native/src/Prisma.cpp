@@ -796,7 +796,7 @@ namespace LGD::Book
 				{ "World", "Greetings", s.greetings, "Greetings", "Voiced greetings from Skyrim Reputation, depending on your reputation." },
 				{ "World", "Reactions and gestures", s.npcBehavior, "NPCBehavior", "Applause, fleeing, mockery, stepping aside." },
 				{ "World", "Attacks over dark rumours", s.rumourAttacks, "RumourAttacks", "While people say you are a vampire, werewolf or murderer, a bold one may attack. At most once a day per place, never in an inn." },
-				{ "World", "Remarks as subtitles", s.remarks, "Remarks", "What people say about you as you pass, shown as a subtitle line (not voiced yet). Whispered stories, your title, praise and insults." },
+				{ "World", "Remarks as you pass", s.remarks, "Remarks", "What people say about you as you pass: a subtitle line, spoken aloud in 21 voice types (other voices show the line only). Whispered stories, your title, praise and insults." },
 				{ "World", "Raids on your property", s.estateRaids, "EstateRaids", "Bandits, Forsworn and vampires raid your property now and then and carry off part of the income. Guards protect it." },
 				{ "World", "Contracts from the Jarl and the guilds", s.contracts, "Contracts", "A courier brings contracts from the Jarl of a hold where you own property, from the Companions and from the Thieves Guild. Real deeds fulfil them; the courier brings the pay." },
 				{ "World", "Gameplay effects", s.gameEffects, "GameEffects", "Prices, bonuses, fleeing and guards depending on your standing." },

@@ -236,7 +236,7 @@ namespace LGD::UI
 			ModuleBox("Greetings (Skyrim Reputation voices)", "Greetings", s.greetings, "");
 			ModuleBox("Reactions and gestures of people", "NPCBehavior", s.npcBehavior, "");
 			ModuleBox("Attacks over dark rumours", "RumourAttacks", s.rumourAttacks, "(vampire, werewolf, murder ...)");
-			ModuleBox("Remarks as subtitles", "Remarks", s.remarks, "(what people say as you pass, not voiced)");
+			ModuleBox("Remarks as you pass", "Remarks", s.remarks, "(what people say as you pass: a subtitle line, spoken aloud in 21 voice types)");
 			ModuleBox("Raids on your property", "EstateRaids", s.estateRaids, "(guards protect it)");
 			ModuleBox("Contracts by courier", "Contracts", s.contracts, "(Jarl, Companions, Thieves Guild)");
 			ModuleBox("Gameplay effects (prices, fleeing, guards)", "GameEffects", s.gameEffects, "");

@@ -18,7 +18,7 @@ Do not use together with (Legende replaces them):
 - Tamriel Renown
 - RE - Real Estate / Real Estate Continued
 - Tamriel Estates (Legende 1.1 has its own expansions, guards, raids, trade events and contracts; a notice appears if both run)
-- Shadowmask - Dynamic Faction Disguises and Bounties: optional, works together (see above)
+- ETHOS (Legende contains its morality; a warning appears if both run)
 
 Installation
 - Install with Vortex or Mod Organizer 2. You can add it to an existing save.
@@ -26,8 +26,9 @@ Installation
 How to use
 - The lesser power "Book of Legend" opens the book (Prisma UI or Magelight UI). Fully playable with a controller.
 - Settings and modules: SKSE Menu Framework (F1), entry "Legende". There is no MCM.
-- What people say as you pass is shown as a subtitle line (not voiced yet). Switch: module "Remarks as subtitles"
-  or Legende.ini [Modules] Remarks = 0. The lines are in SKSE\Plugins\Legende\data\remarks.json.
+- What people say as you pass is shown as a subtitle line and, since 1.2, spoken aloud in 21 voice types (guards,
+  commoners, Nords, soldiers, nobles ...; other voices show the line only). Switch: module "Remarks as you pass" or
+  Legende.ini [Modules] Remarks = 0. The lines are in SKSE\Plugins\Legende\data\remarks.json.
 - Property (1.1): expand each property up to "Grand Monopoly" (more income), hire guards, collect supply crates in the
   Book of Legend. Bandits, Forsworn or vampires raid unguarded property now and then; switch: module "Raids on your
   property" or Legende.ini [Modules] EstateRaids = 0. Trade events change every 4 days, a slain dragon or cleared
@@ -36,6 +37,15 @@ How to use
   send contracts by courier (Bronze, Silver, Gold): clear a lair, slay a dragon, deliver crates, expand. Do it in the
   world; pay and a letter of thanks come by courier. A Gold contract for a Jarl brings an Imperial Charter (+10 %
   income in that hold). Switch: module "Contracts by courier" or Legende.ini [Modules] Contracts = 0.
+- Judged by your race (1.2): as in Skyrim Reputation, people start with a prejudice about your race (a Breton is
+  thought a bit shady and self-serving, a Dunmer gets the worst of it). Book of Legend > Settings > Values or
+  Legende.ini [Tuning] RacePrejudice = 1 (Normal), 0.5 (Mild), 0 (Off), 1.5 (Harsh). Race mods count as their base race.
+- Necromancy (1.2): raising the dead only counts when someone sees it (followers and your thralls do not count).
+- Property for city overhauls (1.2): switch the whole property system or single towns off (Book of Legend > Settings,
+  SKSE menu or Legende.ini [Property]). A town switched off shows no signs and sells nothing; what you own keeps earning.
+- Immersive Speechcraft and Economy Overhaul (optional, 1.2): robbing, begging, gifts, provoking and tricks from
+  Immersive Speechcraft count as deeds. With Economy Overhaul, Legende's price bonus or penalty is halved, because its
+  haggling perks move prices too. Both can be switched off under "Other mods".
 - Shadowmask (optional): behind its mask or a faction disguise your deeds are not yours. Unmasked in front of a
   guard, the masked outlaw's deeds become yours. Legende only reads Shadowmask's status file.
 - A guard who started a fight with you or your follower while you had no bounty costs only -10 and is no murder
@@ -75,7 +85,7 @@ Credits
 - See the mod page for the full list: Skyrim Reputation (dcyren), Skyrim Reputation Improved (kieranjohn1),
   Real Estate (Habalak), Tamriel Estates (P3LAY), Angelic Halos and Demonic Horns (volvaga0), Tamriel Renown contributors,
   CommonLibSSE-NG, Magelight UI API header (Severause, MIT), nlohmann/json, spdlog, fmt.
-- The herald's voice was made with ElevenLabs. Legende was written with AI assistance (Claude by Anthropic).
+- The herald's voice and the voiced remarks were made with ElevenLabs (designed voices). Legende was written with AI assistance (Claude by Anthropic).
 
 Third-party notice: Magelight UI API header
 MIT License

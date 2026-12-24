@@ -1,4 +1,5 @@
-// Unvoiced remarks: what people say about the player, shown as a subtitle line on the HUD (Speaker: text).
+// Remarks: what people say about the player, shown as a subtitle line on the HUD (Speaker: text) and spoken in the
+// speaker's voice where data/voices.json has one.
 // Lines come from data/remarks.json. Reactions (Game.cpp) and passers-by call in here; rate limits keep it rare.
 // Voiced where a voice exists (data/voices.json): a speaker of a listed voice type also says the line out loud
 // (Sound\Legende\Voice\<folder>\<id>.xwm, played at the speaker, quieter with distance). Everyone else: subtitle only.
