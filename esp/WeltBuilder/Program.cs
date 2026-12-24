@@ -318,6 +318,7 @@ foreach (var rec in mod.EnumerateMajorRecords())
     foreach (var l in rec.EnumerateFormLinks().Where(l => !l.IsNull && l.FormKey.ModKey == sr.ModKey))
     { leftSr++; report.Add($"ERROR {rec.EditorID} links to Skyrim Reputation {l.FormKey}"); }
 mod.ModHeader.Stats.NextFormID = next;
+mod.ModHeader.Stats.Version = 1.7f;  // header 1.70: 1.5.97-1.6.640 skip (or crash on) 1.71 plugins without BEES; all ids are >= 0x800
 var order = new[] { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm" }.Select(n => ModKey.FromNameAndExtension(n)).ToList();
 var espPath = Path.Combine(outDir, "LegendeWelt.esp");
 mod.WriteToBinary(espPath, new BinaryWriteParameters { MastersListOrdering = new MastersListOrderingByLoadOrder(order) });
