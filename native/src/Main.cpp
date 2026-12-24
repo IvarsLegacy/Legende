@@ -551,21 +551,32 @@ namespace
 		return true;
 	}
 
+	// Nothing of Legende runs before the first save is loaded or a new game starts: no game event sinks, no ticker, no book
+	// view (Prisma UI / Magelight UI). The start phase up to the main menu stays untouched (ILS reports, 24.12.).
+	void StartOnFirstGame()
+	{
+		static bool started = false;
+		if (started) return;
+		started = true;
+		RegisterEvents();
+		StartTicker();
+		Book::Init();
+		spdlog::info("Legende started (first game load)");
+	}
+
 	void OnMessage(SKSE::MessagingInterface::Message* m)
 	{
 		if (m->type == SKSE::MessagingInterface::kDataLoaded) {
 			LoadSettings();
 			LoadData();
 			Integr::Init();
-			RegisterEvents();
 			Ethos::Init();
-			StartTicker();
-			Book::Init();
 			Drunk::Init();
 			Letters::Init();
 			Intimacy::Init();
 			spdlog::info("Legende ready");
 		} else if (m->type == SKSE::MessagingInterface::kPostLoadGame) {
+			StartOnFirstGame();
 			SettleAfterLoad();
 			ResetTransient();
 			SweepQuests(true);  // quests finished before installing Legende
@@ -575,6 +586,7 @@ namespace
 			Drunk::OnLoad();
 			Forsworn::OnLoad();
 		} else if (m->type == SKSE::MessagingInterface::kNewGame) {
+			StartOnFirstGame();
 			SettleAfterLoad();
 			ResetTransient();
 			Ethos::OnGameStart();
