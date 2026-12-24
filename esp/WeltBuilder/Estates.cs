@@ -214,6 +214,7 @@ static class Estates
             var wsSrc = upd ?? src;
             w = wsSrc.DeepCopy(new Worldspace.TranslationMask(true) { SubCells = false, TopCell = false });
             w.SubCells.Clear();
+            w.OffsetData = null;  // OFST holds cell offsets of the source file (Update.esm): stale in an override, xEdit removes it too
             var cellSrc = upd?.TopCell ?? src.TopCell ?? throw new Exception($"{src.EditorID} has no persistent cell");
             var cell = cellSrc.DeepCopy(new Cell.TranslationMask(true) { Persistent = false, Temporary = false, Landscape = false, NavigationMeshes = false });
             cell.Persistent.Clear();
