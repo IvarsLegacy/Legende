@@ -576,6 +576,7 @@ static class Voices
         if (!esl) { report.Add($"ERROR {plugin}: {count} records do not fit into an ESL"); left++; }
         mod.ModHeader.Flags |= SkyrimModHeader.HeaderFlag.Small;
         mod.ModHeader.Stats.NextFormID = next;
+        mod.ModHeader.Stats.Version = 1.7f;  // header 1.70: 1.5.97-1.6.640 skip (or crash on) 1.71 plugins without BEES; all ids are >= 0x800
         Console.WriteLine($"{plugin}: next 0x{next:X}; topics by quest: " + string.Join(", ", topics.GroupBy(t => Ed(t.Quest.FormKey)).Select(g => $"{g.Key} {g.Count()}t/{g.Sum(x => x.Responses.Count)}i")));
         var order = new[] { "Skyrim.esm", "Update.esm", "Dawnguard.esm", "HearthFires.esm", "Dragonborn.esm", "Legende.esp" }
             .Concat(Parts.Take(index).Select(p => p.plugin)).Select(n => ModKey.FromNameAndExtension(n)).ToList();

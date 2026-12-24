@@ -498,6 +498,7 @@ using (var ethos = SkyrimMod.CreateFromBinaryOverlay(ethosPath, SkyrimRelease.Sk
 }
 
 mod.ModHeader.Stats.NextFormID = 0x870;
+mod.ModHeader.Stats.Version = 1.7f;  // header 1.70: 1.5.97-1.6.640 skip (or crash on) 1.71 plugins without BEES; all ids are >= 0x800
 var outPath = Path.Combine(outDir, "Legende.esp");
 mod.WriteToBinary(outPath);
 File.WriteAllLines(Path.Combine(outDir, "Legende.esp.report.txt"), report);
