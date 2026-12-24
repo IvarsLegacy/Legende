@@ -5787,7 +5787,7 @@
   {
    "folder": "MaleCommander",
    "voiceTypes": [
-    "0x013AE0"
+    "0x013AD8"
    ],
    "lines": {
     "behavior_Admire_1_m": "By the gods, it's really him.",
@@ -6172,7 +6172,7 @@
   {
    "folder": "MaleSoldier",
    "voiceTypes": [
-    "0x013ADB"
+    "0x01B55F"
    ],
    "lines": {
     "behavior_Admire_1_m": "By the gods, it's really him.",
