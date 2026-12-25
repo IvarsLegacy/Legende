@@ -30,6 +30,8 @@ How to use
   commoners, Nords, soldiers, nobles ...; other voices show the line only). Switch: module "Remarks as you pass" or
   Legende.ini [Modules] Remarks = 0. The lines are in SKSE\Plugins\Legende\data\remarks.json.
   Only people within about 5 metres speak (1.2.1), at full volume only close by; the range is "near" in remarks.json.
+  Too loud? Book of Legend > Settings > "Volume of remarks" (100/75/50/25 %, Legende.ini [Tuning] RemarkVolume);
+  whispered gossip is always half as loud.
 - Property (1.1): expand each property up to "Grand Monopoly" (more income), hire guards, collect supply crates in the
   Book of Legend. Bandits, Forsworn or vampires raid unguarded property now and then; switch: module "Raids on your
   property" or Legende.ini [Modules] EstateRaids = 0. Trade events change every 4 days, a slain dragon or cleared

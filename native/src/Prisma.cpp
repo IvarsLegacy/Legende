@@ -815,6 +815,12 @@ namespace LGD::Book
 				r["detail"] = "Skyrim has its prejudices. Dark Elves and Orcs are thought daedric, Khajiit and Argonians criminal, High Elves and Bretons self-serving; Nords and Imperials are trusted more. Your deeds can change all of it. Normal, Mild (half), Off, or Harsh (one and a half). Only the bad part changes.";
 				d["rows"].push_back(r);
 			}
+			{  // 1.2.1: volume of the voiced remarks (whispers are half of it)
+				auto r = Row("World", "Volume of remarks", "", "", std::to_string(std::lround(s.remarkVolume * 100.0f)) + " %");
+				r["action"] = "remvol:next";
+				r["detail"] = "How loud people say their remarks as you pass: 100, 75, 50 or 25 %. Whispered gossip is always half as loud. To hear none, switch \"Remarks as you pass\" off.";
+				d["rows"].push_back(r);
+			}
 			for (auto& [g, n, on, key, why] : mods) {
 				auto r = Row(g, n);
 				r["toggle"] = on;
@@ -932,6 +938,10 @@ namespace LGD::Book
 				const auto& links = Integr::All();
 				const auto i = static_cast<std::size_t>(std::atoi(p[1].c_str()));
 				if (i < links.size() && Integr::Present(links[i])) Integr::Set(links[i].id, !Integr::Enabled(links[i].id));
+			} else if (p[0] == "remvol") {  // 100 -> 75 -> 50 -> 25 -> 100 %
+				auto& v = Engine().settings.remarkVolume;
+				v = v > 0.8f ? 0.75f : v > 0.6f ? 0.5f : v > 0.3f ? 0.25f : 1.0f;
+				SaveRemarkVolume(v);
 			} else if (p[0] == "race") {  // Normal -> Mild -> Off -> Harsh -> Normal
 				auto& r = Engine().settings.racism;
 				r = r >= 1.5f ? 1.0f : r >= 1.0f ? 0.5f : r > 0.0f ? 0.0f : 1.5f;

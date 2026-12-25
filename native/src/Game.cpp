@@ -87,6 +87,17 @@ namespace LGD
 		else spdlog::info("race prejudice = {}", v);
 	}
 
+	void SaveRemarkVolume(float v)
+	{
+		CSimpleIniA ini;
+		ini.SetUnicode();
+		const auto file = kDir + "Legende.ini";
+		ini.LoadFile(file.c_str());
+		ini.SetLongValue("Tuning", "RemarkVolume", std::lround(v * 100.0f));
+		if (ini.SaveFile(file.c_str()) < 0) spdlog::warn("could not write {}", file);
+		else spdlog::info("remark volume = {:.0f} %", v * 100.0f);
+	}
+
 	void SaveModuleSetting(const std::string& key, bool on)
 	{
 		CSimpleIniA ini;
@@ -123,6 +134,7 @@ namespace LGD
 		s.axisToMoral = static_cast<float>(ini.GetDoubleValue("Tuning", "AxisToMoral", s.axisToMoral));
 		s.fameScale = static_cast<float>(ini.GetDoubleValue("Tuning", "FameScale", s.fameScale));
 		s.racism = std::clamp(static_cast<float>(ini.GetDoubleValue("Tuning", "RacePrejudice", s.racism)), 0.0f, 3.0f);
+		s.remarkVolume = std::clamp(static_cast<float>(ini.GetDoubleValue("Tuning", "RemarkVolume", 100.0)) / 100.0f, 0.0f, 1.0f);
 		spdlog::info("settings loaded (behavior={}, relationships={}, outcast={})", s.npcBehavior, s.relationships, s.outcast);
 	}
 

@@ -157,7 +157,10 @@ namespace LGD::Remarks
 			// the engine's 3D falloff is hardly audible for these sounds (Delicious, 11.12.): set the volume by distance.
 			// 1.2.1 (Nexus 25.12., "NPCs talk to me from meters away"): full only up to greeting distance, then down to
 			// a fifth at the edge (near, 400 units); before it was 700 units and never under a third.
-			float vol = VolumeAt(dist) * (whisper ? 0.7f : 1.0f);
+			// 1.2.1 (Nexus 25.12., "the whispered gossip is louder than people talking in the room"): our lines are mastered
+			// 1.5 to 3 LU louder than Bethesda's (measured), so 0.7 overall; a whisper is half of that; the player's setting on top
+			float vol = VolumeAt(dist) * 0.7f * (whisper ? 0.5f : 1.0f) * std::clamp(Engine().settings.remarkVolume, 0.0f, 1.0f);
+			if (vol < 0.01f) return;
 			h.SetVolume(vol);
 			if (auto n = a->Get3D()) h.SetObjectToFollow(n);
 			h.Play();
@@ -362,14 +365,14 @@ namespace LGD::Remarks
 
 	void Force() { g_force = true; }
 
-	void DebugSay(RE::Actor* a, float dist)
+	void DebugSay(RE::Actor* a, float dist, bool whisper)
 	{
 		if (!a) return;
 		if (dist > g_near) { spdlog::info("remarks test: too far ({:.0f} > {:.0f}), nobody speaks", dist, g_near); return; }
 		auto line = PickLine("passing", g_passing, "Liked");
 		if (!line) { spdlog::info("remarks test: no line"); return; }
 		if (!VoiceOf(a)) { spdlog::info("remarks test: {} has no Legende voice", a->GetDisplayFullName() ? a->GetDisplayFullName() : "?"); return; }
-		Speak(a, line->voice, dist, false);
+		Speak(a, line->voice, dist, whisper);
 	}
 
 	void Clear()

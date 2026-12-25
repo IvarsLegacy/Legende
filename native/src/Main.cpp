@@ -241,11 +241,12 @@ namespace
 			});
 			return;
 		}
-		if (c.starts_with("say:")) {  // say:<hex npc>[:<distance>] - a passing remark in this person's Legende voice now (voice test)
+		if (c.starts_with("say:")) {  // say:<hex npc>[:<distance>[:w]] - a passing remark in this person's Legende voice now (voice test)
 			char* end = nullptr;
 			const auto id = static_cast<RE::FormID>(std::strtoul(c.c_str() + 4, &end, 16));
 			const float dist = end && *end == ':' ? std::strtof(end + 1, nullptr) : 150.0f;
-			SKSE::GetTaskInterface()->AddTask([id, dist] { std::scoped_lock l(Lock()); Remarks::DebugSay(RE::TESForm::LookupByID<RE::Actor>(id), dist); });
+			const bool whisper = c.ends_with(":w");  // say:<npc>:<distance>:w - as a whisper
+			SKSE::GetTaskInterface()->AddTask([id, dist, whisper] { std::scoped_lock l(Lock()); Remarks::DebugSay(RE::TESForm::LookupByID<RE::Actor>(id), dist, whisper); });
 			return;
 		}
 		if (c.starts_with("hear:")) {  // hear:<hex npc>[:<deed id>] - this NPC now knows the deed (default: the newest) as a witness

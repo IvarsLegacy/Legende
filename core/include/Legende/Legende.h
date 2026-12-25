@@ -217,6 +217,7 @@ namespace Legende
 		bool statistics = true;     // ETHOS statistics (MCM switch; switching off clears them, like ETHOS)
 		float axisToMoral = 4.0f;   // one axis point = 4 moral points
 		float fameScale = 1.0f;
+		float remarkVolume = 1.0f;  // 1.2.1: volume of the voiced remarks as you pass (Legende.ini [Tuning] RemarkVolume, percent)
 		float racism = 1.0f;        // how strongly Skyrim judges the player's race (SR Improved SRTRacismMult; 0 = off)
 	};
 
