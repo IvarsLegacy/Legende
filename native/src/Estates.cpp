@@ -382,7 +382,7 @@ namespace LGD::Estates
 		spdlog::info("estates: {} day(s) settled, {:.0f} net, {} raids ({} gold lost), {} repelled, {} gold waiting", days, total, raided, lost, repelled,
 			static_cast<int>(s["estate_gold"]));
 		for (std::size_t i = 0; i < news.size() && i < 2; ++i) Notify(news[i]);
-		if (news.size() > 2) Notify(fmt::format("{} more attacks on your property.", news.size() - 2));
+		if (news.size() > 2) Notify(TrF("{} more attacks on your property.", news.size() - 2));
 		if (!news.empty()) s["estate_lastnews"] = today;
 	}
 
@@ -508,7 +508,7 @@ namespace LGD::Estates
 		Contracts::On(1, h, 1);
 		if (h == Hold::None || h == Hold::All || !OwnedInHold(h)) return;
 		St()[std::string("estate_boom:") + HoldCode(h)] = static_cast<std::int32_t>((Now() + Econ::kDragonBoomDays) * 100.0);
-		Notify(fmt::format("A dragon fell in {}: your property there earns 18 % more for 5 days, and raiders keep away.", UI::HoldLabel(h)));
+		Notify(TrF("A dragon fell in {}: your property there earns 18 % more for 5 days, and raiders keep away.", UI::HoldLabel(h)));
 	}
 
 	void OnCleared(Hold h)
@@ -578,7 +578,7 @@ namespace LGD::Estates
 			St()["re_migrated"] = 1;
 			Recount();
 			spdlog::info("Real Estate migration: {} properties taken over", moved);
-			if (moved) Notify(fmt::format("Legende took over {} properties from Real Estate. You can disable Real Estate now.", moved));
+			if (moved) Notify(TrF("Legende took over {} properties from Real Estate. You can disable Real Estate now.", moved));
 		}
 		// signs: while Real Estate is still active its own signs stand there - ours stay hidden
 		RefreshSigns();

@@ -72,7 +72,7 @@ namespace LGD
 		// the vanilla notification queue (same path as Debug.Notification), never a direct HUD message
 		using Fn = void(const char*, const char*, bool);
 		static REL::Relocation<Fn> debugNotification{ RELOCATION_ID(52050, 52933) };  // DebugNotification (SE, AE)
-		debugNotification(text.c_str(), nullptr, false);
+		debugNotification(Tr(text.c_str()), nullptr, false);
 	}
 
 	// ------------------------------------------------------------------ settings & data
@@ -463,7 +463,7 @@ namespace LGD
 				rumourOk = false;
 				g_core.state.stats[attackKey] = static_cast<std::int32_t>(std::floor(now)) + 1;
 				g_core.AddStat("rumour_attacks", now);
-				Notify(fmt::format("{} has heard what people say about you, and believes it.", a->GetDisplayFullName()));
+				Notify(TrF("{} has heard what people say about you, and believes it.", a->GetDisplayFullName()));
 				spdlog::info("rumour attack: {} (rumour strength {:.2f})", a->GetDisplayFullName(), c.darkRumour);
 			}
 			(b != Behavior::None ? nAct : nNone)++;

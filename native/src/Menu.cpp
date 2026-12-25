@@ -6,6 +6,7 @@
 #include <filesystem>
 
 #include "ui/SKSEMenuFramework.h"
+#include "ui/ImGuiTr.h"
 
 namespace LGD::Ethos
 {
@@ -72,9 +73,9 @@ namespace LGD::Ethos
 			if (!ImGuiMCP::BeginTable(id, 2)) return;
 			for (auto& l : lines) {
 				ImGuiMCP::TableNextColumn();
-				ImGuiMCP::TextUnformatted(l.label);
+				ImGuiT::TextUnformatted(l.label);
 				ImGuiMCP::TableNextColumn();
-				ImGuiMCP::Text("%d", S(l.id));
+				ImGuiT::Text("%d", S(l.id));
 			}
 			ImGuiMCP::EndTable();
 		}
@@ -90,41 +91,41 @@ namespace LGD::Ethos
 				outcast = Engine().state.outcast;
 				fame = Engine().Fame();
 			}
-			ImGuiMCP::Text("Morality: %+d", v);
+			ImGuiT::Text("Morality: %+d", v);
 			float frac = std::clamp((v + 500.0f) / 1000.0f, 0.0f, 1.0f);
-			ImGuiMCP::ProgressBar(frac, ImGuiMCP::ImVec2{ 460.0f, 0.0f }, "");
-			ImGuiMCP::TextDisabled("-500 evil                                                          good +500");
-			ImGuiMCP::Text("Stage: %s", StageName(v));
-			ImGuiMCP::Text("Fame: %.0f / 1000", fame);
+			ImGuiT::ProgressBar(frac, ImGuiMCP::ImVec2{ 460.0f, 0.0f }, "");
+			ImGuiT::TextDisabled("-500 evil                                                          good +500");
+			ImGuiT::Text("Stage: %s", StageName(v));
+			ImGuiT::Text("Fame: %.0f / 1000", fame);
 			if (outcast) {
-				ImGuiMCP::TextColored(ImGuiMCP::ImVec4{ 1.0f, 0.35f, 0.3f, 1.0f }, "Outcast: the holds are hostile, the riffraff takes you in.");
-				ImGuiMCP::TextDisabled("Above -350 you are forgiven.");
+				ImGuiT::TextColored(ImGuiMCP::ImVec4{ 1.0f, 0.35f, 0.3f, 1.0f }, "Outcast: the holds are hostile, the riffraff takes you in.");
+				ImGuiT::TextDisabled("Above -350 you are forgiven.");
 			} else if (v <= -300) {
-				ImGuiMCP::TextDisabled("At -400 you become an outcast.");
+				ImGuiT::TextDisabled("At -400 you become an outcast.");
 			}
 			ImGuiMCP::Separator();
-			ImGuiMCP::Text("Kills: %d", S(0));
-			ImGuiMCP::Text("Thefts: %d (%d items stolen)", C("thefts"), C("items_stolen"));
+			ImGuiT::Text("Kills: %d", S(0));
+			ImGuiT::Text("Thefts: %d (%d items stolen)", C("thefts"), C("items_stolen"));
 			auto& g = GameStats();
 			if (g.known)
-				ImGuiMCP::TextDisabled("Game statistics: %d items stolen, %d horses stolen, %d pockets picked, %d murders", g.itemsStolen, g.horsesStolen, g.pocketsPicked, g.murders);
+				ImGuiT::TextDisabled("Game statistics: %d items stolen, %d horses stolen, %d pockets picked, %d murders", g.itemsStolen, g.horsesStolen, g.pocketsPicked, g.murders);
 		}
 
 		void __stdcall RenderStatistics()
 		{
-			if (GetG(kGStatistics, 1.0f) == 0.0f) ImGuiMCP::TextDisabled("Statistics are switched off in the settings.");
-			ImGuiMCP::Text("Kills in total: %d", S(0));
-			ImGuiMCP::Text("Thefts: %d", S(1));
-			if (ImGuiMCP::CollapsingHeader("People", ImGuiMCP::ImGuiTreeNodeFlags_DefaultOpen)) Table("lgd_h", kPeople);
-			if (ImGuiMCP::CollapsingHeader("Undead", ImGuiMCP::ImGuiTreeNodeFlags_DefaultOpen)) Table("lgd_u", kUndead);
-			if (ImGuiMCP::CollapsingHeader("Creatures")) Table("lgd_c", kCreatures);
-			if (ImGuiMCP::CollapsingHeader("Animals")) Table("lgd_a", kAnimals);
+			if (GetG(kGStatistics, 1.0f) == 0.0f) ImGuiT::TextDisabled("Statistics are switched off in the settings.");
+			ImGuiT::Text("Kills in total: %d", S(0));
+			ImGuiT::Text("Thefts: %d", S(1));
+			if (ImGuiT::CollapsingHeader("People", ImGuiMCP::ImGuiTreeNodeFlags_DefaultOpen)) Table("lgd_h", kPeople);
+			if (ImGuiT::CollapsingHeader("Undead", ImGuiMCP::ImGuiTreeNodeFlags_DefaultOpen)) Table("lgd_u", kUndead);
+			if (ImGuiT::CollapsingHeader("Creatures")) Table("lgd_c", kCreatures);
+			if (ImGuiT::CollapsingHeader("Animals")) Table("lgd_a", kAnimals);
 		}
 
 		void Toggle(const char* label, RE::FormID id, bool apply)
 		{
 			bool on = GetG(id, 1.0f) != 0.0f;
-			if (ImGuiMCP::Checkbox(label, &on)) SetG(id, on ? 1.0f : 0.0f, apply);
+			if (ImGuiT::Checkbox(label, &on)) SetG(id, on ? 1.0f : 0.0f, apply);
 		}
 
 		void __stdcall RenderSettings()
@@ -133,11 +134,11 @@ namespace LGD::Ethos
 			Toggle("Outcast system and headwear", kGSystem, true);
 			Toggle("Overlay on the face", 0x856, true);
 			ImGuiMCP::SameLine();
-			ImGuiMCP::TextDisabled("(off = body, hands, feet only)");
+			ImGuiT::TextDisabled("(off = body, hands, feet only)");
 			Toggle("Gold reward for kills", kGRewards, false);
 			Toggle("Keep statistics", kGStatistics, false);
 
-			ImGuiMCP::SeparatorText("Look");
+			ImGuiT::SeparatorText("Look");
 			Toggle("Glow", 0x857, true);
 			static int glowPct = -1, opacityPct = -1;
 			if (!ImGuiMCP::IsAnyItemActive()) {
@@ -145,17 +146,17 @@ namespace LGD::Ethos
 				opacityPct = static_cast<int>(GetG(0x859, 1.0f) * 100.0f + 0.5f);
 			}
 			ImGuiMCP::SetNextItemWidth(220.0f);
-			if (ImGuiMCP::SliderInt("Glow strength", &glowPct, 0, 200, "%d %%")) SetG(0x858, glowPct / 100.0f, false);
+			if (ImGuiT::SliderInt("Glow strength", &glowPct, 0, 200, "%d %%")) SetG(0x858, glowPct / 100.0f, false);
 			if (ImGuiMCP::IsItemDeactivatedAfterEdit()) SetG(0x858, glowPct / 100.0f, true);
 			ImGuiMCP::SetNextItemWidth(220.0f);
-			if (ImGuiMCP::SliderInt("Overlay strength", &opacityPct, 10, 100, "%d %%")) SetG(0x859, opacityPct / 100.0f, false);
+			if (ImGuiT::SliderInt("Overlay strength", &opacityPct, 10, 100, "%d %%")) SetG(0x859, opacityPct / 100.0f, false);
 			if (ImGuiMCP::IsItemDeactivatedAfterEdit()) SetG(0x859, opacityPct / 100.0f, true);
 			Toggle("Overlay on the body", 0x85A, true);
 			Toggle("Overlay on the hands", 0x85B, true);
 			Toggle("Overlay on the feet", 0x85C, true);
 			Toggle("Halo and horns", 0x85D, true);
 
-			ImGuiMCP::SeparatorText("Face, eyes and aura");
+			ImGuiT::SeparatorText("Face, eyes and aura");
 			struct Choice { const char* label; RE::FormID id; int def; int n; const char* items[12]; };
 			static const Choice choices[] = {
 				{ "Good face pattern", 0x85E, 11, 12, { "Light tendrils (like body)", "Light drawing", "Constellation", "Filigree", "Shimmer", "Rising light",
@@ -174,11 +175,11 @@ namespace LGD::Ethos
 				int idx = static_cast<int>(GetG(c.id, static_cast<float>(c.def)));
 				if (idx < 0 || idx >= c.n) idx = 0;
 				ImGuiMCP::SetNextItemWidth(220.0f);
-				if (ImGuiMCP::Combo(c.label, &idx, c.items, c.n)) SetG(c.id, static_cast<float>(idx), true);
+				if (ImGuiT::Combo(c.label, &idx, c.items, c.n)) SetG(c.id, static_cast<float>(idx), true);
 			}
 			Toggle("Glowing eyes (from 380)", 0x85F, true);
 
-			ImGuiMCP::SeparatorText("Colours");
+			ImGuiT::SeparatorText("Colours");
 			int v = 0;
 			{
 				std::scoped_lock l(Lock());
@@ -190,42 +191,42 @@ namespace LGD::Ethos
 				int gi = static_cast<int>(GetG(kGGoodColor, 1.0f)) - 1;
 				if (gi < 0 || gi > 3) gi = 0;
 				ImGuiMCP::SetNextItemWidth(220.0f);
-				if (ImGuiMCP::Combo("Final colour of good", &gi, good, 4)) SetG(kGGoodColor, static_cast<float>(gi + 1), true);
+				if (ImGuiT::Combo("Final colour of good", &gi, good, 4)) SetG(kGGoodColor, static_cast<float>(gi + 1), true);
 			} else if (v <= -300) {
 				int ei = static_cast<int>(GetG(kGEvilColor, 5.0f)) - 5;
 				if (ei < 0 || ei > 3) ei = 0;
 				ImGuiMCP::SetNextItemWidth(220.0f);
-				if (ImGuiMCP::Combo("Final colour of evil", &ei, evil, 4)) SetG(kGEvilColor, static_cast<float>(ei + 5), true);
+				if (ImGuiT::Combo("Final colour of evil", &ei, evil, 4)) SetG(kGEvilColor, static_cast<float>(ei + 5), true);
 			} else {
-				ImGuiMCP::TextDisabled("From +300 or -300 you can choose your colour.");
+				ImGuiT::TextDisabled("From +300 or -300 you can choose your colour.");
 			}
 
-			ImGuiMCP::SeparatorText("Overlay-Texturen");
-			ImGuiMCP::TextDisabled("Own textures per body part in Data/SKSE/Plugins/Legende/Overlays.ini (restart needed).");
+			ImGuiT::SeparatorText("Overlay-Texturen");
+			ImGuiT::TextDisabled("Own textures per body part in Data/SKSE/Plugins/Legende/Overlays.ini (restart needed).");
 			if (ImGuiMCP::BeginTable("lgd_tex", 3)) {
-				ImGuiMCP::TableNextColumn(); ImGuiMCP::TextUnformatted("");
-				ImGuiMCP::TableNextColumn(); ImGuiMCP::TextUnformatted("Good");
-				ImGuiMCP::TableNextColumn(); ImGuiMCP::TextUnformatted("Evil");
+				ImGuiMCP::TableNextColumn(); ImGuiT::TextUnformatted("");
+				ImGuiMCP::TableNextColumn(); ImGuiT::TextUnformatted("Good");
+				ImGuiMCP::TableNextColumn(); ImGuiT::TextUnformatted("Evil");
 				for (const char* r : { "Face", "Body", "Hands", "Feet" }) {
-					ImGuiMCP::TableNextColumn(); ImGuiMCP::TextUnformatted(r);
-					ImGuiMCP::TableNextColumn(); ImGuiMCP::TextUnformatted(OverlayTexture(r, true).c_str());
-					ImGuiMCP::TableNextColumn(); ImGuiMCP::TextUnformatted(OverlayTexture(r, false).c_str());
+					ImGuiMCP::TableNextColumn(); ImGuiT::TextUnformatted(r);
+					ImGuiMCP::TableNextColumn(); ImGuiT::TextUnformatted(OverlayTexture(r, true).c_str());
+					ImGuiMCP::TableNextColumn(); ImGuiT::TextUnformatted(OverlayTexture(r, false).c_str());
 				}
 				ImGuiMCP::EndTable();
 			}
 
-			ImGuiMCP::SeparatorText("Statistics");
+			ImGuiT::SeparatorText("Statistics");
 			static bool confirm = false;
 			if (!confirm) {
-				if (ImGuiMCP::Button("Reset statistics")) confirm = true;
+				if (ImGuiT::Button("Reset statistics")) confirm = true;
 			} else {
-				ImGuiMCP::Text("Really reset all statistics?");
-				if (ImGuiMCP::Button("Yes, reset")) {
+				ImGuiT::Text("Really reset all statistics?");
+				if (ImGuiT::Button("Yes, reset")) {
 					SKSE::GetTaskInterface()->AddTask([] { std::scoped_lock l(Lock()); Engine().ResetEthosStats(); });
 					confirm = false;
 				}
 				ImGuiMCP::SameLine();
-				if (ImGuiMCP::Button("Cancel")) confirm = false;
+				if (ImGuiT::Button("Cancel")) confirm = false;
 			}
 		}
 
@@ -239,9 +240,9 @@ namespace LGD::Ethos
 		}
 		SKSEMenuFramework::SetSection("Legende");
 		UI::RegisterPages();
-		SKSEMenuFramework::AddSectionItem("Morality/Overview", RenderOverview);
-		SKSEMenuFramework::AddSectionItem("Morality/Statistics", RenderStatistics);
-		SKSEMenuFramework::AddSectionItem("Morality/Settings", RenderSettings);
+		SKSEMenuFramework::AddSectionItem(ImGuiT::Path("Morality/Overview"), RenderOverview);
+		SKSEMenuFramework::AddSectionItem(ImGuiT::Path("Morality/Statistics"), RenderStatistics);
+		SKSEMenuFramework::AddSectionItem(ImGuiT::Path("Morality/Settings"), RenderSettings);
 		// no debug page: setting the moral value by hand would fight Legende's own bookkeeping
 		spdlog::info("SKSE Menu Framework page registered");
 	}

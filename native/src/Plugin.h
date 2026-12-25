@@ -1,5 +1,7 @@
 // Legende - SKSE plugin side (game adapter around the engine-independent core in ../core)
 #pragma once
+
+#include <format>
 #include <RE/Skyrim.h>
 #include <SKSE/SKSE.h>
 #include <spdlog/spdlog.h>
@@ -65,6 +67,14 @@ namespace LGD
 	void MirrorGreetingGlobals(RE::PlayerCharacter* pc);  // LegendeStimmen.esp state globals
 	extern bool g_ignoreDeaths;  // Legende.ini [Debug] IgnoreDeaths: skip every death (crash hunting)
 	void Notify(const std::string& text);
+	// Translate.cpp: Data/SKSE/Plugins/Legende/translation.json (English text -> translation), loaded at plugin load
+	void LoadTranslation();
+	bool HasTranslation();
+	const char* Tr(const char* s);
+	std::string Tr(const std::string& s);
+	// a translated format (placeholders checked at load): std::vformat, the same in the SE/AE and the 1.7 build
+	template <class... A>
+	std::string TrF(const char* key, const A&... a) { return std::vformat(Tr(key), std::make_format_args(a...)); }
 	void SendEvent(const char* name, float num, RE::TESForm* sender);  // SKSE mod event to Papyrus
 	bool RegisterPapyrus(RE::BSScript::IVirtualMachine* vm);
 

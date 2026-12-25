@@ -751,6 +751,7 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 		}
 #endif
 	}
+	LGD::LoadTranslation();  // before the menus register their names
 	auto serial = SKSE::GetSerializationInterface();
 	serial->SetUniqueID('LGND');
 	serial->SetSaveCallback(OnSave);

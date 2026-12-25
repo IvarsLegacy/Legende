@@ -96,7 +96,7 @@ namespace LGD::Ethos
 					auto after = Engine().Moral();
 					auto item = RE::TESForm::LookupByID(ev->baseObj);
 					spdlog::info("theft: {} x{} (witnesses {}), moral {:.0f}", item ? item->GetName() : "?", added, w.size(), after);
-					if (std::fabs(after - before) >= 1.0f) Notify(std::format("Moral {:+.0f}", after - before));
+					if (std::fabs(after - before) >= 1.0f) Notify(TrF("Moral {:+.0f}", after - before));
 				} catch (const std::exception& e) { spdlog::error("theft sink: {}", e.what()); }
 				return RE::BSEventNotifyControl::kContinue;
 			}

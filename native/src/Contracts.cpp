@@ -112,7 +112,7 @@ namespace LGD::Contracts
 				Engine().RecordAct("charter_granted", now, h, {}, 0);
 				Courier(Book(0xC50u), 0);
 			}
-			Notify(fmt::format("Contract fulfilled. A courier will bring the {} pay.", kTierName[tier]));
+			Notify(TrF("Contract fulfilled. A courier will bring the {} pay.", kTierName[tier]));
 			spdlog::info("contract fulfilled: {} {} in {}", kName[issuer], kTierName[tier], HoldCode(h));
 		}
 	}
@@ -131,7 +131,7 @@ namespace LGD::Contracts
 			p += n;
 			const int need = kNeed[kind][v % 10];
 			if (p >= need) Settle(i, now);
-			else Notify(fmt::format("Contract: {} of {} done.", p, need));
+			else Notify(TrF("Contract: {} of {} done.", p, need));
 		}
 	}
 

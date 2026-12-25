@@ -75,6 +75,11 @@ Good to know
   (never in an inn); switch "Attacks over dark rumours" off if you do not want that.
 - At morality -400 you become an outcast: guards everywhere attack you. Forgiven above -350.
 - Love and friendship stories only spread once you are known (fame 80+, other holds from 250).
+- Translations (1.2.1): the texts built into the DLL (F1 menu, the book's rows and settings, notifications) can be
+  translated in SKSE/Plugins/Legende/translation.json. Copy translation.template.json from the same folder, rename it
+  and fill in the values; an empty value keeps the English text, so new texts after an update just stay English.
+  Keep every placeholder (%d, %s, {} ...) as it is. The book page itself is view/Legende/menu.html; quests, titles,
+  letters and remarks are in SKSE/Plugins/Legende/data.
 - The full feature list and an FAQ are on the Nexus page.
 
 License

@@ -20,6 +20,8 @@
 #include <memory>
 #include <thread>
 
+namespace LGD { void TranslateJson(nlohmann::json& j, const char* key = nullptr); }  // Translate.cpp
+
 namespace LGD::Book
 {
 	using namespace Legende;
@@ -154,7 +156,7 @@ namespace LGD::Book
 			static const char* n[] = { "Buy, no rent", "Buy with low rent", "Buy with usual rent", "Buy with high rent", "Buy with extortionate rent" };
 			return n[std::clamp(lvl, 0, 4)];
 		}
-		std::string Gold(int g) { return g >= 10000000 ? std::string("not for sale") : std::to_string(g) + " gold"; }
+		std::string Gold(int g) { return g >= 10000000 ? std::string(Tr("not for sale")) : std::to_string(g) + Tr(" gold"); }
 		std::string Signed(float v) { return fmt::format("{:+.0f}", v); }
 		// a deed's moral points; empty when it only spreads fame (a paid good word, a notice board job): "+0" reads like a bug
 		std::string DeedValue(float v) { return std::abs(v) < 0.5f ? std::string() : Signed(v); }
@@ -164,7 +166,7 @@ namespace LGD::Book
 			const int n = static_cast<int>(std::floor(std::max(0.0, now - day)));
 			if (n == 0) return "today";
 			if (n == 1) return "yesterday";
-			return fmt::format("{} days ago", n);
+			return TrF("{} days ago", n);
 		}
 		const char* MoralWord(float v)
 		{
@@ -303,13 +305,13 @@ namespace LGD::Book
 				for (auto& id : c.ActiveNicknames(now))
 					for (auto& t : c.data.titles) if (t.id == id) names += (names.empty() ? "" : ", ") + UI::TitleName(t.name);
 				auto r = GoRow(you, "Title", "goto:titles", "The title you wear stands with your name, and people address you by it.", worn.empty() ? "none" : worn);
-				if (!names.empty()) r["a"] = "nicknames: " + names;
+				if (!names.empty()) r["a"] = Tr("nicknames: ") + names;
 				rows.push_back(r);
 			}
 
 			// here
 			if (here != Hold::None) {
-				const std::string grp = std::string("Here: ") + UI::HoldLabel(here);
+				const std::string grp = std::string(Tr("Here: ")) + UI::HoldLabel(here);
 				const float s = c.HoldStanding(here, now);
 				auto r = GoRow(grp, "Standing", "goto:standing", "-100 to +100. Rises when people here hear of good deeds.", Signed(s));
 				r["a"] = StandingWord(s);
@@ -319,7 +321,7 @@ namespace LGD::Book
 				if (c.settings.gameEffects) {
 					auto pct = [](float mult) { return fmt::format("{:+.0f} %", (mult - 1.0f) * 100.0f); };
 					rows.push_back(GoRow(grp, "Prices at merchants", "goto:effects", "Buying / selling compared to normal prices, depending on your standing here.",
-						"buy " + pct(e.barterBuyMult) + " / sell " + pct(e.barterSellMult)));
+						Tr("buy ") + pct(e.barterBuyMult) + Tr(" / sell ") + pct(e.barterSellMult)));
 					if (e.fleeChance > 0) rows.push_back(GoRow(grp, "People flee from you", "goto:effects", "Your soul is so dark that people who know you, or see the marks on you, run away. Not guards, not the bold.", fmt::format("{:.0f} %", e.fleeChance * 100)));
 				}
 			}
@@ -338,7 +340,7 @@ namespace LGD::Book
 				}
 				if (best != Hold::None) { auto r = GoRow("Skyrim", "Best standing", "goto:standing", "The hold that thinks best of you.", Signed(bs)); r["a"] = UI::HoldLabel(best); r["bar"] = bs; r["crest"] = Crest(best); rows.push_back(r); }
 				if (worst != Hold::None && worst != best) { auto r = GoRow("Skyrim", "Worst standing", "goto:standing", "The hold that thinks least of you.", Signed(ws)); r["a"] = UI::HoldLabel(worst); r["bar"] = ws; r["crest"] = Crest(worst); rows.push_back(r); }
-				rows.push_back(GoRow("Skyrim", "Thane of", "goto:standing", "In how many holds you are Thane.", fmt::format("{} holds", thane)));
+				rows.push_back(GoRow("Skyrim", "Thane of", "goto:standing", "In how many holds you are Thane.", TrF("{} holds", thane)));
 			}
 
 			// property
@@ -424,7 +426,7 @@ namespace LGD::Book
 			pc->RemoveItem(gold, price, RE::ITEM_REMOVE_REASON::kRemove, nullptr, sp.a);
 			spdlog::info("rumour paid: {} tier {} via {} ({}), {} gold", CoreTarget(pageTarget), tier, sp.a->GetDisplayFullName(), RoleWord(sp.role), price);
 			sub = "rumours";
-			return fmt::format("{} takes the gold. Word gets round within a day.", sp.a->GetDisplayFullName());
+			return TrF("{} takes the gold. Word gets round within a day.", sp.a->GetDisplayFullName());
 		}
 
 		void PageRumours(json& d, Core& c, double now, Hold here)
@@ -444,18 +446,17 @@ namespace LGD::Book
 				const char* names[] = { "", "A word in passing", "A well-told story", "Spread far and wide" };
 				for (int t = 1; t <= 3; ++t) {
 					const int chance = Core::RumourChance(t, sp.role, sp.capital);
-					auto r = Row("Pay for it", names[t], sp.a ? fmt::format("{} % believed", chance) : "", "", Gold(Core::RumourPrice(t)));
+					auto r = Row("Pay for it", names[t], sp.a ? TrF("{} % believed", chance) : "", "", Gold(Core::RumourPrice(t)));
 					r["action"] = fmt::format("rumour:{}:{}", target, t);
 					r["dim"] = !sp.a || busy || gold < Core::RumourPrice(t);
 					r["detail"] = busy ? std::string("That story is already on its way.") :
 						!sp.a ? std::string("Stand next to a bard, an innkeeper or a beggar: they spread it.") :
-						fmt::format("{} the {} spreads it. Settles within a day. Caught paying ({} % risk), the bribe becomes the story.",
-							sp.a->GetDisplayFullName(), RoleWord(sp.role), Core::RumourCaughtChance(sp.role));
+						TrF("{} the {} spreads it. Settles within a day. Caught paying ({} % risk), the bribe becomes the story.", sp.a->GetDisplayFullName(), RoleWord(sp.role), Core::RumourCaughtChance(sp.role));
 					rows.push_back(r);
 				}
 				return;
 			}
-			d["sub"] = here == Hold::None ? "" : std::string("here: ") + UI::HoldLabel(here);
+			d["sub"] = here == Hold::None ? "" : std::string(Tr("here: ")) + UI::HoldLabel(here);
 			for (auto& p : pend) {
 				auto r = Row("On its way", RumourLabel(c, p.target), UI::HoldLabel(p.hold), "", fmt::format("{} %", p.chance));
 				r["detail"] = "Settles about a day after you paid, when you come by. It comes true with this chance.";
@@ -483,7 +484,7 @@ namespace LGD::Book
 			auto pc = RE::PlayerCharacter::GetSingleton();
 			const Hold here = pc ? HoldOfRef(pc) : Hold::None;
 			if (sub.starts_with("rumours")) { PageRumours(d, c, now, here); return; }
-			d["sub"] = here == Hold::None ? "" : std::string("here: ") + UI::HoldLabel(here);
+			d["sub"] = here == Hold::None ? "" : std::string(Tr("here: ")) + UI::HoldLabel(here);
 			if (!c.settings.gameEffects) { d["empty"] = "Gameplay effects are switched off in the settings."; return; }
 			auto& rows = d["rows"];
 			const auto e = c.Effects(here, now);
@@ -492,7 +493,7 @@ namespace LGD::Book
 			{
 				const auto dark = AllDarkRumours(here, now);
 				rows.push_back(GoRow("", "Rumours", "sub:rumours", "Pay a bard, innkeeper or beggar to spread your version of a story.",
-					dark.empty() ? std::string("") : fmt::format("{} dark", dark.size())));
+					dark.empty() ? std::string("") : TrF("{} dark", dark.size())));
 			}
 			add("Buying prices", pct(e.barterBuyMult), e.barterHalved ? "Your standing, at half strength: Economy Overhaul's haggling perks move prices too."
 				: "Merchants ask more or less, depending on your standing.");
@@ -541,7 +542,7 @@ namespace LGD::Book
 				for (auto& t : c.data.titles) {
 					if (has(t.id) || t.kind == "nickname") continue;
 					auto r = Row(t.kind == "bought" ? "Sold by the town crier" : "Earned by deeds", UI::TitleName(t.name), t.kind == "bought" ? Gold(t.price) : "",
-						t.minFame ? fmt::format("needs fame {}", t.minFame) : "");
+						t.minFame ? TrF("needs fame {}", t.minFame) : "");
 					r["dim"] = true;
 					r["detail"] = t.kind == "bought" ? "The town crier sells you this title." : "You have to earn this title.";
 					rows.push_back(r);
@@ -592,7 +593,7 @@ namespace LGD::Book
 					auto r = Row("", p.name, TypeLabel(p.type), p.city, Gold(p.price));
 					r["dim"] = true;
 					r["icon"] = TypeIcon(p.type);
-					r["detail"] = fmt::format("Earns about {} per week. Buy it at the sign on site.", Gold(Estates::IncomeWeek(p, 3)));
+					r["detail"] = TrF("Earns about {} per week. Buy it at the sign on site.", Gold(Estates::IncomeWeek(p, 3)));
 					rows.push_back(r);
 				}
 				return;
@@ -605,8 +606,8 @@ namespace LGD::Book
 				const int day = static_cast<int>(Now());
 				const auto ev = Legende::Econ::EventOn(day);
 				const int left = Legende::Econ::EventDaysLeft(day);
-				auto r = Row("Trade", Legende::Econ::EventName(ev), left == 1 ? "until tomorrow" : fmt::format("{} more days", left), "", "");
-				r["detail"] = std::string(Legende::Econ::EventText(ev)) + " Trade changes every 4 days.";
+				auto r = Row("Trade", Legende::Econ::EventName(ev), left == 1 ? "until tomorrow" : TrF("{} more days", left), "", "");
+				r["detail"] = std::string(Tr(Legende::Econ::EventText(ev))) + Tr(" Trade changes every 4 days.");
 				rows.push_back(r);
 			}
 			if (const int crates = Estates::CratesAll(); crates > 0) {
@@ -622,13 +623,13 @@ namespace LGD::Book
 			for (auto& p : all) {
 				const int lvl = Estates::Level(p);
 				if (!lvl) continue;
-				auto r = Row("Your property", p.name, TypeLabel(p.type), p.city.empty() ? UI::HoldLabel(p.hold) : p.city, Gold(Estates::WeekNow(p)) + " / week");
+				auto r = Row("Your property", p.name, TypeLabel(p.type), p.city.empty() ? UI::HoldLabel(p.hold) : p.city, Gold(Estates::WeekNow(p)) + Tr(" / week"));
 				r["action"] = "estate:" + p.id;
 				r["go"] = true;
 				r["icon"] = TypeIcon(p.type);
 				std::string det = p.type == "special" ? "" : fmt::format("{}, {}. ", Legende::Econ::kTierName[Estates::Tier(p)], Legende::Econ::kGuardName[Estates::Guard(p)]);
-				if (const int dmg = Estates::DamagedDays(p)) det += fmt::format("Raided: earns half for {} more day{}. ", dmg, dmg == 1 ? "" : "s");
-				det += p.type == "farm" || p.type == "mine" || p.type == "special" ? "Expand, guard or sell." : std::string(RentLabel(lvl - 1)) + ". Rent, expand, guard or sell.";
+				if (const int dmg = Estates::DamagedDays(p)) det += TrF("Raided: earns half for {} more day{}. ", dmg, dmg == 1 ? "" : "s");
+				det += p.type == "farm" || p.type == "mine" || p.type == "special" ? "Expand, guard or sell." : std::string(Tr(RentLabel(lvl - 1))) + Tr(". Rent, expand, guard or sell.");
 				r["detail"] = det;
 				rows.push_back(r);
 			}
@@ -662,15 +663,14 @@ namespace LGD::Book
 			auto& rows = d["rows"];
 			const bool rent = p->type != "farm" && p->type != "mine" && p->type != "special";
 			const std::string earnings = p->upkeepWeek ?
-				fmt::format("The ore is worth {} a week; the miners keep {} as wages. Your steward collects the rest; take it in the Book of Legend.",
-					Gold(gross), Gold(p->upkeepWeek)) :
+				TrF("The ore is worth {} a week; the miners keep {} as wages. Your steward collects the rest; take it in the Book of Legend.", Gold(gross), Gold(p->upkeepWeek)) :
 				"Your steward collects the earnings. Collect them in the Book of Legend.";
 			if (!lvl) {
 				for (int r = rent ? 0 : 2; r <= (rent ? 4 : 2); ++r) {
 					std::string what = TypeLabel(p->type);
 					std::transform(what.begin(), what.end(), what.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
-					auto x = Row(rent ? "Buy" : "", rent ? std::string(BuyWithRent(r)) : "Buy the " + what,
-						Gold(Estates::IncomeWeek(*p, r + 1) - p->upkeepWeek) + " / week", "", Gold(p->price));
+					auto x = Row(rent ? "Buy" : "", rent ? std::string(BuyWithRent(r)) : Tr("Buy the ") + Tr(what),
+						Gold(Estates::IncomeWeek(*p, r + 1) - p->upkeepWeek) + Tr(" / week"), "", Gold(p->price));
 					x["action"] = fmt::format("buy:{}:{}", p->id, r);
 					x["dim"] = gold < p->price;
 					x["detail"] = r >= 4 ? "Extortion brings gold, but the tenants talk, and that costs standing." :
@@ -681,7 +681,7 @@ namespace LGD::Book
 			} else {
 				if (rent)
 					for (int r = 0; r <= 4; ++r) {
-						auto x = Row("Rent", RentLabel(r), r == lvl - 1 ? "current" : "", "", Gold(Estates::IncomeWeek(*p, r + 1)) + " / week");
+						auto x = Row("Rent", RentLabel(r), r == lvl - 1 ? "current" : "", "", Gold(Estates::IncomeWeek(*p, r + 1)) + Tr(" / week"));
 						x["action"] = fmt::format("rent:{}:{}", p->id, r);
 						rows.push_back(x);
 					}
@@ -689,33 +689,33 @@ namespace LGD::Book
 				const int tier = Estates::Tier(*p), guard = Estates::Guard(*p);
 				if (p->type != "special") {
 					auto st = Row("Status", Econ::kTierName[tier], Econ::kGuardName[guard], "",
-						Estates::RaidChanceNow(*p) > 0 ? fmt::format("{:.1f} % raid risk", Estates::RaidChanceNow(*p) * 100.0f) : "");
-					std::string det = fmt::format("Income {} a week, wages {}.", Gold(Estates::IncomeWeek(*p)), Gold(Estates::WagesWeek(*p)));
-					if (const float hb = Estates::HoldBonus(p->hold); hb > 0.001f) det += fmt::format(" Bonus in this hold: +{:.0f} % (more property here, cleared dungeons, slain dragons).", hb * 100.0f);
-					if (const float cut = Econ::BountyCut(Estates::Bounty(p->hold)); cut > 0.001f) det += fmt::format(" Your unpaid bounty here: the jarl seizes {:.0f} %.", cut * 100.0f);
-					if (const int dmg = Estates::DamagedDays(*p)) det += fmt::format(" Raided: earns half for {} more day{}.", dmg, dmg == 1 ? "" : "s");
-					if (Econ::HasCrates(p->type)) det += fmt::format(" Supply crate every 3 days: {} ({} waiting).", Econ::CrateFor(p->type).label, Estates::Crates(*p));
+						Estates::RaidChanceNow(*p) > 0 ? TrF("{:.1f} % raid risk", Estates::RaidChanceNow(*p) * 100.0f) : "");
+					std::string det = TrF("Income {} a week, wages {}.", Gold(Estates::IncomeWeek(*p)), Gold(Estates::WagesWeek(*p)));
+					if (const float hb = Estates::HoldBonus(p->hold); hb > 0.001f) det += TrF(" Bonus in this hold: +{:.0f} % (more property here, cleared dungeons, slain dragons).", hb * 100.0f);
+					if (const float cut = Econ::BountyCut(Estates::Bounty(p->hold)); cut > 0.001f) det += TrF(" Your unpaid bounty here: the jarl seizes {:.0f} %.", cut * 100.0f);
+					if (const int dmg = Estates::DamagedDays(*p)) det += TrF(" Raided: earns half for {} more day{}.", dmg, dmg == 1 ? "" : "s");
+					if (Econ::HasCrates(p->type)) det += TrF(" Supply crate every 3 days: {} ({} waiting).", Econ::CrateFor(p->type).label, Estates::Crates(*p));
 					st["detail"] = det;
 					rows.push_back(st);
 				}
 				if (Econ::Upgradable(p->type) && tier < Econ::kMaxTier) {
 					const int cost = Econ::UpgradeCost(p->price, tier + 1);
 					const int after = static_cast<int>(std::lround(Estates::IncomeWeek(*p) * Econ::TierIncome(tier + 1) / Econ::TierIncome(tier)));
-					auto x = Row("Expand", std::string("Expand: ") + Econ::kTierName[tier + 1], Gold(after) + " / week", "", Gold(cost));
+					auto x = Row("Expand", std::string(Tr("Expand: ")) + Tr(Econ::kTierName[tier + 1]), Gold(after) + Tr(" / week"), "", Gold(cost));
 					x["action"] = "upgrade:" + p->id;
 					x["dim"] = gold < cost;
-					x["detail"] = fmt::format("Income x{:.2f} instead of x{:.2f}.{}", Econ::TierIncome(tier + 1), Econ::TierIncome(tier),
+					x["detail"] = TrF("Income x{:.2f} instead of x{:.2f}.{}", Econ::TierIncome(tier + 1), Econ::TierIncome(tier),
 						p->upkeepWeek ? " The miners' wages rise too." : Econ::HasCrates(p->type) ? " Bigger supply crates." : "");
 					rows.push_back(x);
 				}
 				if (p->type != "special" && guard < Econ::kMaxGuard) {
 					const int cost = Econ::GuardCost(p->price, guard + 1);
-					auto x = Row("Guards", std::string("Hire: ") + Econ::kGuardName[guard + 1], Gold(Econ::GuardWageWeek(Estates::IncomeWeek(*p), guard + 1)) + " / week", "", Gold(cost));
+					auto x = Row("Guards", std::string(Tr("Hire: ")) + Tr(Econ::kGuardName[guard + 1]), Gold(Econ::GuardWageWeek(Estates::IncomeWeek(*p), guard + 1)) + Tr(" / week"), "", Gold(cost));
 					x["action"] = "guard:" + p->id;
 					x["dim"] = gold < cost;
 					x["detail"] = guard + 1 == Econ::kMaxGuard ?
 						"Raids become rare, and most raiders are driven off with their loot taken from them." :
-						fmt::format("Raids {:.0f} % less likely, and they carry off less.", (1.0f - Econ::kGuardRisk[guard + 1]) * 100.0f);
+						TrF("Raids {:.0f} % less likely, and they carry off less.", (1.0f - Econ::kGuardRisk[guard + 1]) * 100.0f);
 					rows.push_back(x);
 				}
 				auto s = Row("Sell", "Sell", "", "", Gold(p->sellPrice));
@@ -736,7 +736,7 @@ namespace LGD::Book
 				++shown;
 				const float moral = dd.moral + dd.axes.MoralScore() * c.settings.axisToMoral;
 				auto r = Row("", UI::DeedLabel(c, dd), Ago(dd.day, now), dd.news.origin == Hold::None ? "" : UI::HoldLabel(dd.news.origin), DeedValue(moral));
-				if (here != Hold::None && dd.news.isNews()) r["detail"] = fmt::format("About {:.0f} % of the people here have heard of it.", c.Coverage(dd, here, now) * 100.0f);
+				if (here != Hold::None && dd.news.isNews()) r["detail"] = TrF("About {:.0f} % of the people here have heard of it.", c.Coverage(dd, here, now) * 100.0f);
 				d["rows"].push_back(r);
 			}
 			d["hint"] = "What people tell about you, newest first.";
@@ -880,6 +880,7 @@ namespace LGD::Book
 			else if (tab == "settings") PageSettings(d, c);
 			else PageOverview(d, c, now);
 			if (!message.empty()) { d["hint"] = message; if (d["rows"].empty()) d["empty"] = message; }
+			TranslateJson(d);  // translation.json: every text value, ids stay
 			return d.dump(-1, ' ', false, json::error_handler_t::replace);
 		}
 
@@ -905,7 +906,7 @@ namespace LGD::Book
 			auto split = [](const std::string& s) { std::vector<std::string> v; std::stringstream ss(s); std::string x; while (std::getline(ss, x, ':')) v.push_back(x); return v; };
 			const auto p = split(a);
 			if (p.empty()) return;
-			if (p[0] == "collect") { const int g = Estates::Collect(); message = g ? "Paid out: " + Gold(g) + "." : "Nothing is waiting."; }
+			if (p[0] == "collect") { const int g = Estates::Collect(); message = g ? Tr("Paid out: ") + Gold(g) + "." : "Nothing is waiting."; }
 			else if (p[0] == "crates") message = Estates::ClaimCrates();
 			else if (p[0] == "upgrade" && p.size() > 1) message = Estates::Upgrade(p[1]);
 			else if (p[0] == "guard" && p.size() > 1) message = Estates::HireGuard(p[1]);

@@ -48,6 +48,9 @@ Remove-Item "$out\SKSE\Plugins\Legende\data\sr_*.json", "$out\SKSE\Plugins\Legen
 New-Item -ItemType Directory -Force "$out\PrismaUI\views\Legende" | Out-Null
 Copy-Item (Join-Path $P 'view\Legende\*') "$out\PrismaUI\views\Legende\" -Recurse -Force
 Copy-Item (Join-Path $P 'dist\Legende.ini') "$out\SKSE\Plugins\Legende\"
+# 1.2.1 translation template of the DLL texts (translation.json, native/src/Translate.cpp), always current
+python -I (Join-Path $P 'tools\make_translation_template.py') $P | Out-Null; if ($LASTEXITCODE) { throw 'translation template failed' }
+Copy-Item (Join-Path $P 'dist\translation.template.json') "$out\SKSE\Plugins\Legende\"
 Copy-Item (Join-Path $P 'dist\Legende - README.txt'), (Join-Path $P 'dist\Legende - LICENSE.txt') $out   # GPL-3 (Tamriel Renown code) + short readme; own names: other mods ship README.txt too
 # overlay textures, aura meshes and textures, Overlays.ini, example kill rules
 Copy-Item (Join-Path $P 'dist\Overlays.ini') "$out\SKSE\Plugins\Legende\"
