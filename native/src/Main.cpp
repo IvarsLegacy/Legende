@@ -241,9 +241,11 @@ namespace
 			});
 			return;
 		}
-		if (c.starts_with("say:")) {  // say:<hex npc> - a passing remark in this person's Legende voice now (voice test)
-			const auto id = static_cast<RE::FormID>(std::strtoul(c.c_str() + 4, nullptr, 16));
-			SKSE::GetTaskInterface()->AddTask([id] { std::scoped_lock l(Lock()); Remarks::DebugSay(RE::TESForm::LookupByID<RE::Actor>(id)); });
+		if (c.starts_with("say:")) {  // say:<hex npc>[:<distance>] - a passing remark in this person's Legende voice now (voice test)
+			char* end = nullptr;
+			const auto id = static_cast<RE::FormID>(std::strtoul(c.c_str() + 4, &end, 16));
+			const float dist = end && *end == ':' ? std::strtof(end + 1, nullptr) : 150.0f;
+			SKSE::GetTaskInterface()->AddTask([id, dist] { std::scoped_lock l(Lock()); Remarks::DebugSay(RE::TESForm::LookupByID<RE::Actor>(id), dist); });
 			return;
 		}
 		if (c.starts_with("hear:")) {  // hear:<hex npc>[:<deed id>] - this NPC now knows the deed (default: the newest) as a witness

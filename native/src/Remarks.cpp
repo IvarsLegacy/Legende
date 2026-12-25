@@ -36,7 +36,7 @@ namespace LGD::Remarks
 		std::vector<VoiceSet>               g_voices;
 		std::array<RE::BSSoundHandle, 4>    g_sounds{};
 		std::size_t                         g_nextSound = 0;
-		float  g_near = 700.0f, g_every = 9.0f, g_perNpc = 240.0f, g_passChance = 0.45f, g_storyChance = 0.55f;
+		float  g_near = 400.0f, g_every = 9.0f, g_perNpc = 240.0f, g_passChance = 0.45f, g_storyChance = 0.55f;
 		double g_lastAny = -1000.0;
 		std::unordered_map<RE::FormID, double> g_lastNpc;
 		std::atomic<std::uint32_t> g_seq{ 0 };
@@ -135,6 +135,13 @@ namespace LGD::Remarks
 			return std::nullopt;
 		}
 
+		float VolumeAt(float dist)
+		{
+			constexpr float kFull = 150.0f;  // vanilla greeting distance
+			if (dist <= kFull) return 1.0f;
+			return 1.0f - 0.8f * std::min(1.0f, (dist - kFull) / std::max(1.0f, g_near - kFull));
+		}
+
 		void Speak(RE::Actor* a, const std::string& id, float dist, bool whisper)
 		{
 			auto v = VoiceOf(a);
@@ -147,12 +154,14 @@ namespace LGD::Remarks
 			rid.GenerateFromPath(path.c_str());
 			am->GetSoundHandleByFile(h, rid, 26u, 1u);  // = BuildSoundDataFromFile (66402, 67664); flags and priority as Delicious' voices
 			if (!h.IsValid()) { spdlog::warn("remarks: sound {} could not be built", path); return; }
-			// the engine's 3D falloff is hardly audible for these sounds (Delicious, 11.12.): set the volume by distance
-			float vol = std::clamp(1.0f - dist / 1400.0f, 0.35f, 1.0f) * (whisper ? 0.7f : 1.0f);
+			// the engine's 3D falloff is hardly audible for these sounds (Delicious, 11.12.): set the volume by distance.
+			// 1.2.1 (Nexus 25.12., "NPCs talk to me from meters away"): full only up to greeting distance, then down to
+			// a fifth at the edge (near, 400 units); before it was 700 units and never under a third.
+			float vol = VolumeAt(dist) * (whisper ? 0.7f : 1.0f);
 			h.SetVolume(vol);
 			if (auto n = a->Get3D()) h.SetObjectToFollow(n);
 			h.Play();
-			spdlog::info("remarks: {} says {} (volume {:.2f})", a->GetDisplayFullName() ? a->GetDisplayFullName() : "?", id, vol);
+			spdlog::info("remarks: {} says {} (volume {:.2f}, distance {:.0f})", a->GetDisplayFullName() ? a->GetDisplayFullName() : "?", id, vol, dist);
 		}
 
 		std::string NameOf(std::uint32_t id)
@@ -222,7 +231,7 @@ namespace LGD::Remarks
 		if (!f) { spdlog::info("remarks: no remarks.json"); return; }
 		auto j = json::parse(f, nullptr, false);
 		if (j.is_discarded()) { spdlog::warn("remarks: remarks.json does not parse"); return; }
-		g_near = j.value("near", 700.0f);
+		g_near = j.value("near", 400.0f);
 		g_every = j.value("every", 9.0f);
 		g_perNpc = j.value("perNpc", 240.0f);
 		g_passChance = j.value("passChance", 0.45f);
@@ -353,13 +362,14 @@ namespace LGD::Remarks
 
 	void Force() { g_force = true; }
 
-	void DebugSay(RE::Actor* a)
+	void DebugSay(RE::Actor* a, float dist)
 	{
 		if (!a) return;
+		if (dist > g_near) { spdlog::info("remarks test: too far ({:.0f} > {:.0f}), nobody speaks", dist, g_near); return; }
 		auto line = PickLine("passing", g_passing, "Liked");
 		if (!line) { spdlog::info("remarks test: no line"); return; }
 		if (!VoiceOf(a)) { spdlog::info("remarks test: {} has no Legende voice", a->GetDisplayFullName() ? a->GetDisplayFullName() : "?"); return; }
-		Speak(a, line->voice, 150.0f, false);
+		Speak(a, line->voice, dist, false);
 	}
 
 	void Clear()

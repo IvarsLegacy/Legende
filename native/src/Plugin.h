@@ -99,7 +99,7 @@ namespace LGD
 		void React(RE::Actor* a, Legende::Behavior b, const Legende::Judgement& j, const Legende::Listener& l, float dist);
 		void Passing(RE::Actor* a, const Legende::Judgement& j, const Legende::Listener& l, float dist);
 		void Force();  // test: the next React / Passing speaks regardless of chance and rate limits
-		void DebugSay(RE::Actor* a);  // test: a "Liked" passing line in this person's voice, now
+		void DebugSay(RE::Actor* a, float dist = 150.0f);  // test: a "Liked" passing line in this person's voice, now, as if at dist
 		void Clear();
 	}
 	bool IsThaneOf(Legende::Hold h);
