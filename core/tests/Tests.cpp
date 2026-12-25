@@ -437,6 +437,16 @@ int main(int argc, char** argv)
 			CHECK(f.state.deeds.back().news.topics == std::vector<std::string>{ "charity" }, "the tenants tell it as charity");
 			CHECK(f.Valence(f.state.deeds.back(), Listener{}) > 0, "the story speaks well of you");
 		}
+		{  // 1.2.1 owning property is morally neutral: buying, expanding and selling cost no morality, only rent does
+			Core f = base;
+			const float m0 = f.Moral();
+			f.RecordAct("property_bought", 5.0, Hold::WR, {});
+			f.RecordAct("property_upgraded", 5.1, Hold::WR, {});
+			f.RecordAct("property_sold", 5.2, Hold::WR, {});
+			CHECK(std::fabs(f.Moral() - m0) < 0.01f, "property neutral: %.2f", f.Moral() - m0);
+			f.RecordAct("rent_gouging", 6.0, Hold::WR, {});
+			CHECK(f.Moral() < m0 - 1.0f, "gouging still costs: %.2f", f.Moral() - m0);
+		}
 		{  // Immersive Speechcraft deeds (ModLinks topics): mugging -8 up to 3 a day, gifts +1
 			Core d = base;
 			const float m0 = d.Moral();
