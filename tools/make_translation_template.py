@@ -81,7 +81,7 @@ def main():
                    "Keep every placeholder (%d, %s, %.1f, %%, {}, {:.0f} ...) in the same order, or the line is skipped "
                    "(see Legende.log). Some texts are pieces of a longer line (\" / week\", \"Expand: \"): keep their "
                    "spaces. Texts of quests, titles, letters and remarks are in the other files of data/.",
-        "_version": "Legende 1.2.2",
+        "_version": "Legende 1.2.3",
     }
     for s, _ in texts:
         tpl[s] = ""

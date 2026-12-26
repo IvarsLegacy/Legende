@@ -130,6 +130,64 @@ namespace LGD::Intimacy
 			delete args;  // the VM copies the arguments onto the new stack
 		}
 
+		// 1.2.3 (Nexus 26.12., "guards keep laughing at me for simply talking to women" with OStim Romance): every OStim
+		// thread counted as a love scene, also a kiss or a hug. Now an OStim scene counts only if it was sexual. OStim has no
+		// flag for that in "ostim_thread_end", so we watch the thread (data/SKSE/Plugins/OStim/action tags/sexual.json):
+		//  * while an action tagged "sexual" runs, OStim puts its actors in OStimSexualMateFaction (OStim.esp 0xF8D);
+		//  * OStatSexualMateFaction (0xF8E) is raised once per scene for everyone who took part in a sexual action;
+		//  * an orgasm ("ostim_actor_orgasm") counts too.
+		// Being naked alone does not: many players walk around naked, and a kiss stays a kiss (game test 26.12.).
+		// Kissing, hugging, cuddling, holding hands are tagged "romantic"/"sensual"/"holding", not "sexual".
+		// Without those factions (an old OStim) every scene counts as before.
+		struct OThread { int rankAtStart = -2; bool sexual = false; const char* why = "-"; };
+		std::unordered_map<int, OThread> g_othreads;  // game thread only (all access from AddTask)
+
+		RE::TESFaction* OStimFaction(RE::FormID id)
+		{
+			auto dh = RE::TESDataHandler::GetSingleton();
+			return dh ? dh->LookupForm<RE::TESFaction>(id, "OStim.esp") : nullptr;
+		}
+
+		int SexStatRank(RE::PlayerCharacter* pc)
+		{
+			auto f = OStimFaction(0xF8E);
+			return f && pc->IsInFaction(f) ? pc->GetFactionRank(f, true) : -2;
+		}
+
+		const char* SexualNow(RE::PlayerCharacter* pc)  // nullptr = not sexual right now
+		{
+			if (auto f = OStimFaction(0xF8D); f && pc->IsInFaction(f)) return "sexual action";
+			return nullptr;
+		}
+
+		void OStimWatch(int thread, bool start, const std::string& scene = {})
+		{
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			if (!pc) return;
+			auto [it, fresh] = g_othreads.try_emplace(thread);
+			if (start || fresh) it->second.rankAtStart = SexStatRank(pc);
+			auto f = OStimFaction(0xF8D);
+			spdlog::debug("intimacy (OStim): thread {} {} {}: sexual faction {}, stat {}, body armor {}", thread, start ? "start" : "update", scene,
+				f && pc->IsInFaction(f), SexStatRank(pc), pc->GetWornArmor(RE::BGSBipedObjectForm::BipedObjectSlot::kBody) != nullptr);
+			if (!it->second.sexual)
+				if (auto why = SexualNow(pc)) { it->second.sexual = true; it->second.why = why; }
+		}
+
+		// true = count the scene. Called at "ostim_thread_end" before Scene().
+		bool OStimWasSexual(int thread)
+		{
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			if (!pc) return true;
+			if (!OStimFaction(0xF8D) || !OStimFaction(0xF8E)) return true;  // OStim without these factions: old behaviour
+			auto it = g_othreads.find(thread);
+			const OThread t = it == g_othreads.end() ? OThread{} : it->second;
+			if (it != g_othreads.end()) g_othreads.erase(it);
+			const int rank = SexStatRank(pc);
+			const bool raised = rank > t.rankAtStart;
+			spdlog::info("intimacy (OStim): thread {} sexual during scene {} ({}), stat {}->{}", thread, t.sexual, t.why, t.rankAtStart, rank);
+			return t.sexual || raised;
+		}
+
 		void Mark(Core& c, const std::string& marker, const std::string& counter)
 		{
 			if (c.Stat(marker)) return;
@@ -228,7 +286,15 @@ namespace LGD::Intimacy
 			if (!dh || !a.is_object()) return nullptr;
 			const auto mod = a.value("mod", std::string{});
 			const auto id = static_cast<RE::FormID>(std::stoul(a.value("formid", std::string("0")), nullptr, 16));
-			RE::TESForm* f = mod.empty() ? RE::TESForm::LookupByID(id) : dh->LookupForm(id, mod);
+			// 1.2.3: references created in game (FF......) have no plugin; OStim may still name one
+			// (OStim writes them as {"formid":"643d","mod":""}: the low bits without the FF)
+			RE::TESForm* f = nullptr;
+			if (mod.empty()) {
+				if (id < 0x01000000) f = RE::TESForm::LookupByID(id | 0xFF000000);
+				if (!f || !f->As<RE::Actor>()) f = RE::TESForm::LookupByID(id);
+			}
+			else f = (id >> 24) == 0xFF ? RE::TESForm::LookupByID(id) : dh->LookupForm(id, mod);
+			if (!f) spdlog::info("intimacy (OStim): actor not found: {}", a.dump());
 			return f ? f->As<RE::Actor>() : nullptr;
 		}
 
@@ -319,11 +385,27 @@ namespace LGD::Intimacy
 					auto j = nlohmann::json::parse(ev->strArg.c_str() ? ev->strArg.c_str() : "", nullptr, false);
 					if (j.is_discarded() || !j.contains("actors")) return RE::BSEventNotifyControl::kContinue;
 					auto list = j["actors"];
-					SKSE::GetTaskInterface()->AddTask([list] {
+					const int thread = static_cast<int>(ev->numArg);
+					SKSE::GetTaskInterface()->AddTask([list, thread] {
 						std::vector<RE::Actor*> actors;
 						for (auto& a : list) if (auto x = FromJson(a)) actors.push_back(x);
+						auto pc = RE::PlayerCharacter::GetSingleton();
+						if (pc && std::find(actors.begin(), actors.end(), pc) != actors.end() && !OStimWasSexual(thread)) {
+							spdlog::info("intimacy (OStim): no sexual action (kiss, hug, dance), not counted");
+							return;
+						}
 						Scene(actors, {}, "OStim");
 					});
+				} else if (name == "ostim_thread_start" || name == "ostim_thread_scenechanged" || name == "ostim_thread_speedchanged") {
+					if (!Integr::On("OStim")) return RE::BSEventNotifyControl::kContinue;
+					const int thread = static_cast<int>(ev->numArg);
+					const bool start = name == "ostim_thread_start";
+					std::string scene = name == "ostim_thread_scenechanged" && ev->strArg.c_str() ? ev->strArg.c_str() : "";
+					SKSE::GetTaskInterface()->AddTask([thread, start, scene] { OStimWatch(thread, start, scene); });
+				} else if (name == "ostim_actor_orgasm") {
+					if (!Integr::On("OStim")) return RE::BSEventNotifyControl::kContinue;
+					const int thread = static_cast<int>(ev->numArg);
+					SKSE::GetTaskInterface()->AddTask([thread] { OStimWatch(thread, false); g_othreads[thread].sexual = true; g_othreads[thread].why = "climax"; });
 				} else if (name == "HB_StageChanged") {
 					if (!Integr::On("Heartbound")) return RE::BSEventNotifyControl::kContinue;
 					auto a = ev->sender ? ev->sender->As<RE::Actor>() : nullptr;

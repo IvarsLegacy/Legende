@@ -759,6 +759,6 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 			LGD::Drunk::GiveDrink(RE::TESForm::LookupByID<RE::Actor>(g.giver), RE::TESForm::LookupByID<RE::Actor>(g.receiver), g.drink);
 		});
 	});
-	spdlog::info("Legende 1.2.2 loaded (API {}, game {})", kVersion, REL::Module::get().version().string());
+	spdlog::info("Legende 1.2.3 loaded (API {}, game {})", kVersion, REL::Module::get().version().string());
 	return true;
 }

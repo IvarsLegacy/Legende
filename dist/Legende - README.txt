@@ -79,6 +79,8 @@ Good to know
 - At morality -400 you become an outcast: guards everywhere attack you. Forgiven above -350.
 - Intimacy (1.2.2): a scene with your spouse is never infidelity. Your own home is private, and followers, your spouse
   and partners never count as strangers watching.
+- OStim scenes (1.2.3) only count when something sexual happens. A kiss, a hug, holding hands or a dance (for
+  example from OStim Romance) is not a love scene, so nobody laughs at you for it.
 - Feeding as a vampire (1.2.2) only counts as seen when someone other than your victim is close enough to watch.
 - Greetings (1.2.2): only people within about 10 metres walk over; guards, traders and anyone further away greet you
   from where they stand. Loading doors and fast travel end every greeting, so nobody follows you through.
