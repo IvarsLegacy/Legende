@@ -310,6 +310,15 @@ namespace
 			if (auto p = h.get()) Gestures::Start(p.get(), static_cast<Legende::Behavior>(behavior), ListenerOf(p.get()), 100.0f);
 		});
 	}
+	// test (1.2.3): dump an actor's raw memory to find the engine's "don't move" / "restrained" fields
+	void DebugDump(SFT*, RE::Actor* a, RE::BSFixedString tag)
+	{
+		if (!a) return;
+		const auto* p = reinterpret_cast<const std::uint8_t*>(a);
+		std::string hex;
+		for (std::size_t i = 0; i < 0x2B0; ++i) hex += fmt::format("{:02x}", p[i]);
+		spdlog::info("dump {} held {}: {}", tag.c_str(), HeldInPlace(a), hex);
+	}
 	// test: start a whole reaction on an NPC (reactor alias with its package, gestures, end after half an hour)
 	void DebugReact(SFT*, RE::Actor* a, std::int32_t behavior)
 	{
@@ -541,6 +550,7 @@ namespace
 		vm->RegisterFunction("DebugSetCounter", S, DebugSetCounter);
 		vm->RegisterFunction("DebugAgeNews", S, DebugAgeNews);
 		vm->RegisterFunction("DebugReact", S, DebugReact);
+		vm->RegisterFunction("DebugDump", "LGD_TestOStim", DebugDump);  // test script only, not shipped
 		vm->RegisterFunction("DebugConditions", S, DebugConditions);
 		vm->RegisterFunction("DebugLandTexture", S, DebugLandTexture);
 		vm->RegisterFunction("DebugSkin", S, DebugSkin);
@@ -596,6 +606,7 @@ namespace
 			SettleAfterLoad();
 			ResetTransient();
 			SweepQuests(true);  // quests finished before installing Legende
+			LogThanes();
 			Ethos::OnGameStart();
 			Book::GivePower();
 			Estates::OnLoad();

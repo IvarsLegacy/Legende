@@ -40,7 +40,24 @@ namespace LGD
 	Legende::PersonalRelation PersonalOf(RE::Actor* a);  // from Heartbound via SetPersonal (exported), else vanilla rank
 	std::vector<std::uint32_t> Witnesses(RE::TESObjectREFR* around, float radius = 2500.0f);
 	void FeedingSeen();                     // 1.2.2: "Necks Bitten" rose (stat pull)
-	void NoteActivatedActor(RE::Actor* a);  // 1.2.2: the player activated a person (Events.cpp): witnesses of that moment
+	void NoteActivatedActor(RE::Actor* a);
+	// 1.2.3 (Nexus via Heartbound 26.12., "the friend started pulling away and doing the Legende wave" during a hug):
+	// someone another mod holds in place - OStim locks scene actors with SetRestrained + SetDontMove, Heartbound holds
+	// talk partners with SetDontMove - gets no gesture and no reaction from Legende.
+	inline bool HeldInPlace(RE::Actor* a)
+	{
+		if (!a) return false;
+		// OStim: "actors will only be in these factions during scenes" (OStim\list of API forms.txt, OStimActorCountFaction)
+		static RE::TESFaction* inScene = [] {
+			auto dh = RE::TESDataHandler::GetSingleton();
+			return dh ? dh->LookupForm<RE::TESFaction>(0xECA, "OStim.esp") : nullptr;
+		}();
+		if (inScene && a->IsInFaction(inScene)) return true;
+		// Papyrus SetRestrained sets the life state to kRestrained (6); SetDontMove showed up in game as life state 9
+		// (actor dump 26.12.). Anything but "alive" (restrained, unconscious, bleedout, essential down ...) gets no gesture.
+		auto st = a->AsActorState();
+		return st && st->GetLifeState() != RE::ACTOR_LIFE_STATE::kAlive;
+	}  // 1.2.2: the player activated a person (Events.cpp): witnesses of that moment
 	Legende::GameQuery GameQuery();
 
 	// quest stage memory (events seen this playthrough, saved with the core)
@@ -105,6 +122,7 @@ namespace LGD
 		void Clear();
 	}
 	bool IsThaneOf(Legende::Hold h);
+	void LogThanes();
 	void SaveModuleSetting(const std::string& key, bool on);  // [Modules] in Legende.ini
 	void SaveRemarkVolume(float v);  // Legende.ini [Tuning] RemarkVolume (percent)
 	void SaveRacism(float v);  // Legende.ini [Tuning] RacePrejudice

@@ -415,6 +415,14 @@ namespace LGD
 		return q;
 	}
 
+	void LogThanes()
+	{
+		std::string t;
+		for (std::size_t i = 0; i < kHolds; ++i)
+			if (IsThaneOf(static_cast<Hold>(i))) { if (!t.empty()) t += ", "; t += UI::HoldLabel(static_cast<Hold>(i)); }
+		spdlog::info("thane of: {}", t.empty() ? "none" : t);
+	}
+
 	void SweepQuests(bool retro)
 	{
 		std::scoped_lock l(Lock());
@@ -427,15 +435,19 @@ namespace LGD
 			if (auto id = g_core.CheckQuest(def.edid, q, retro ? std::max(0.0, now - 60.0) : now, HoldOfRef(RE::PlayerCharacter::GetSingleton()))) {
 				spdlog::info("quest {} counted (deed {}){}", def.edid, id, retro ? " [retro]" : "");
 				if (!retro) Notify("Legende: " + def.name);
+				if (def.edid == "MQ104" || def.edid.rfind("Favor25", 0) == 0 || def.edid == "FreeformRiftenThane") LogThanes();
 			}
 		}
 	}
 
 	// thane of a hold: the favor quests (same list Skyrim Reputation's sr_thanecheck_scr2 uses)
+	// 1.2.3 (Nexus 26.12., "the Jarl makes me Thane of Whiterun after Dragon Rising, but it still says 0/9"): Balgruuf names
+	// you Thane at the end of Dragon Rising (MQ104 stage 160) and Favor253 is never finished that way. Skyrim Reputation
+	// sets its Whiterun thane flag for either one (sr_rqc_scr_mq104 / sr_rqc_scr_favor253), so do we.
 	bool IsThaneOf(Hold h)
 	{
 		static const std::pair<const char*, Hold> thane[] = {
-			{ "favor250", Hold::RE }, { "favor252", Hold::HA }, { "favor253", Hold::WR }, { "favor254", Hold::EM }, { "favor255", Hold::HJ },
+			{ "mq104", Hold::WR }, { "favor250", Hold::RE }, { "favor252", Hold::HA }, { "favor253", Hold::WR }, { "favor254", Hold::EM }, { "favor255", Hold::HJ },
 			{ "favor256", Hold::PA }, { "favor257", Hold::WI }, { "favor258", Hold::FK }, { "freeformriftenthane", Hold::RI } };
 		for (auto& [q, hh] : thane)
 			if (hh == h && g_core.state.questsDone.contains(q)) return true;
@@ -522,7 +534,7 @@ namespace LGD
 			c.npcInDialogue = speaker && speaker.get() == a;
 			// quest people (essential) used to be left out entirely - in a city that is most named people, so a crowd stayed
 			// small (user 23.12.). Now: not while a scene runs with them; standing gestures only (Core: npcEssential)
-			c.npcInScene = a->GetCurrentScene() != nullptr;
+			c.npcInScene = a->GetCurrentScene() != nullptr || HeldInPlace(a);  // 1.2.3: OStim / Heartbound hold them
 			c.npcEssential = a->IsEssential();
 			c.playerBadlyHurt = hpMax > 0 && hp / hpMax < 0.3f;
 			c.activeReactors = active;
@@ -647,7 +659,9 @@ namespace LGD
 			if (R.b == Behavior::None) continue;
 			auto a = RE::TESForm::LookupByID<RE::Actor>(id);
 			const bool gone = !a || a->IsDead() || !a->Is3DLoaded();
-			if (gone || Gestures::Finished(a) || (now - R.since) * 24.0 >= 2.0) {  // scene over; safety net 2 game hours
+			const bool held = !gone && HeldInPlace(a);  // 1.2.3: another mod took them (OStim scene, Heartbound talk): let go
+			if (held) spdlog::info("{}: reaction ended, held in place by another mod", a->GetDisplayFullName());
+			if (gone || held || Gestures::Finished(a) || (now - R.since) * 24.0 >= 2.0) {  // scene over; safety net 2 game hours
 				R.b = Behavior::None;
 				if (a) {
 					SetRank(a, fBehave, 0);

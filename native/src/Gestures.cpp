@@ -152,6 +152,7 @@ namespace LGD::Gestures
 			if (!a || a->IsDead() || !a->Is3DLoaded() || a->IsInCombat()) return false;
 			if (a->AsActorState()->GetSitSleepState() != RE::SIT_SLEEP_STATE::kNormal) return false;  // sitting, sleeping, at furniture
 			if (a->IsOnMount() || a->IsInKillMove()) return false;
+			if (HeldInPlace(a)) return false;  // 1.2.3: in an OStim scene, held by Heartbound or another mod
 			return true;
 		}
 
@@ -337,8 +338,8 @@ namespace LGD::Gestures
 				return;
 			}
 			if (!CanGesture(a)) {
-				spdlog::info("gesture {} skipped (busy: combat {}, sitting/furniture {}, 3D {})", a->GetDisplayFullName(), a->IsInCombat(),
-					a->AsActorState()->GetSitSleepState() != RE::SIT_SLEEP_STATE::kNormal, a->Is3DLoaded());
+				spdlog::info("gesture {} skipped (busy: combat {}, sitting/furniture {}, 3D {}, held in place {})", a->GetDisplayFullName(), a->IsInCombat(),
+					a->AsActorState()->GetSitSleepState() != RE::SIT_SLEEP_STATE::kNormal, a->Is3DLoaded(), HeldInPlace(a));
 				return;
 			}
 			if (auto it = Pick(s.start, a, l); it && Play(a, *it)) {
@@ -371,7 +372,7 @@ namespace LGD::Gestures
 		auto f = g_running.find(a->GetFormID());
 		if (f == g_running.end()) return;
 		const auto& s = g_sets[static_cast<std::size_t>(f->second.b)];
-		if (a->Is3DLoaded()) {
+		if (a->Is3DLoaded() && !HeldInPlace(a)) {  // 1.2.3: never play a stop idle into another mod's animation
 			if (f->second.offset) Animate(a, "OffsetStop");
 			if (f->second.loop) {
 				if (!s.stop.empty()) Animate(a, s.stop.front().ev.c_str());

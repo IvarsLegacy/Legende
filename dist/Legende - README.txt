@@ -81,6 +81,9 @@ Good to know
   and partners never count as strangers watching.
 - OStim scenes (1.2.3) only count when something sexual happens. A kiss, a hug, holding hands or a dance (for
   example from OStim Romance) is not a love scene, so nobody laughs at you for it.
+- People another mod is holding in place (an OStim scene, a Heartbound hug or talk) get no gestures or reactions
+  from Legende (1.2.3), so nobody breaks away from a hug to wave at you.
+- Thane of Whiterun (1.2.3) counts as soon as Balgruuf names you Thane at the end of Dragon Rising.
 - Feeding as a vampire (1.2.2) only counts as seen when someone other than your victim is close enough to watch.
 - Greetings (1.2.2): only people within about 10 metres walk over; guards, traders and anyone further away greet you
   from where they stand. Loading doors and fast travel end every greeting, so nobody follows you through.
