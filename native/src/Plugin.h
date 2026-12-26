@@ -39,8 +39,8 @@ namespace LGD
 	Legende::Appearance PlayerAppearance();
 	Legende::PersonalRelation PersonalOf(RE::Actor* a);  // from Heartbound via SetPersonal (exported), else vanilla rank
 	std::vector<std::uint32_t> Witnesses(RE::TESObjectREFR* around, float radius = 2500.0f);
-	void FeedingSeen();                     // 1.2.1: "Necks Bitten" rose (stat pull)
-	void NoteActivatedActor(RE::Actor* a);  // 1.2.1: the player activated a person (Events.cpp): witnesses of that moment
+	void FeedingSeen();                     // 1.2.2: "Necks Bitten" rose (stat pull)
+	void NoteActivatedActor(RE::Actor* a);  // 1.2.2: the player activated a person (Events.cpp): witnesses of that moment
 	Legende::GameQuery GameQuery();
 
 	// quest stage memory (events seen this playthrough, saved with the core)

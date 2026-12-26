@@ -71,7 +71,7 @@ namespace LGD::Intimacy
 			return {};
 		}
 
-		// 1.2.1 (Nexus 25.12., "-4 infidelity after a scene with my one partner"): "married" was "RelationshipMarriageFIN is
+		// 1.2.2 (Nexus 25.12., "-4 infidelity after a scene with my one partner"): "married" was "RelationshipMarriageFIN is
 		// running", and anyone outside PlayerMarriedFaction counted as cheating. The quest keeps running when the spouse is
 		// dead or gone, and marriage mods do not always use that faction. Now: the spouse is the living actor in the quest's
 		// alias 0 (LoveInterest, read from Skyrim.esm); no spouse there = not married.
@@ -85,7 +85,7 @@ namespace LGD::Intimacy
 			return nullptr;
 		}
 
-		// 1.2.1: your own home is not "public" (player house location, or an interior cell the player owns)
+		// 1.2.2: your own home is not "public" (player house location, or an interior cell the player owns)
 		bool PrivatePlace(RE::PlayerCharacter* pc)
 		{
 			if (auto loc = pc->GetCurrentLocation(); loc && loc->HasKeywordString("LocTypePlayerHouse")) return true;
@@ -201,7 +201,7 @@ namespace LGD::Intimacy
 			}
 			if (hbSeen && Once("affair_discovered")) { c.AddStat("affairs_known", Now()); c.RecordAct("affair_discovered", Now(), h, wit); }
 			if (cheated && Once("infidelity")) { c.AddStat("intim_infidelity", Now()); c.RecordAct("infidelity", Now(), h, wit); }
-			// 1.2.1: "public" means strangers saw it - not your followers, your spouse or Heartbound partners, and nobody in your
+			// 1.2.2: "public" means strangers saw it - not your followers, your spouse or Heartbound partners, and nobody in your
 			// own home (the witnesses above still count for affairs and jealousy)
 			auto pub = wit;
 			if (privatePlace) pub.clear();

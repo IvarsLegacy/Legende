@@ -480,7 +480,7 @@ namespace LGD
 			}
 		} g_hit;
 
-		// 1.2.1 (Nexus 25.12., "NPCs who wanted to greet you get pulled into your house / along on fast travel"): the reactors
+		// 1.2.2 (Nexus 25.12., "NPCs who wanted to greet you get pulled into your house / along on fast travel"): the reactors
 		// run a follow-the-player package, and the game takes followers along through a load door. Ending the reactions when
 		// the loading screen opens was too late - the game had already picked who comes along. Now they end the moment the
 		// player uses a load door (and when the map opens, before a fast travel).

@@ -77,10 +77,10 @@ Good to know
 - Paying for a rumour spends the gold even if nobody believes it. Dark rumours can make a bold citizen attack you
   (never in an inn); switch "Attacks over dark rumours" off if you do not want that.
 - At morality -400 you become an outcast: guards everywhere attack you. Forgiven above -350.
-- Intimacy (1.2.1): a scene with your spouse is never infidelity. Your own home is private, and followers, your spouse
+- Intimacy (1.2.2): a scene with your spouse is never infidelity. Your own home is private, and followers, your spouse
   and partners never count as strangers watching.
-- Feeding as a vampire (1.2.1) only counts as seen when someone other than your victim is close enough to watch.
-- Greetings (1.2.1): only people within about 10 metres walk over; guards, traders and anyone further away greet you
+- Feeding as a vampire (1.2.2) only counts as seen when someone other than your victim is close enough to watch.
+- Greetings (1.2.2): only people within about 10 metres walk over; guards, traders and anyone further away greet you
   from where they stand. Loading doors and fast travel end every greeting, so nobody follows you through.
 - Love and friendship stories only spread once you are known (fame 80+, other holds from 250).
 - Translations (1.2.1): the texts built into the DLL (F1 menu, the book's rows and settings, notifications) can be

@@ -305,7 +305,7 @@ namespace LGD
 		return out;
 	}
 
-	// 1.2.1 (Nexus 25.12., "-27 for being seen feeding, alone in Hilde's house"): the game sends no event when a vampire
+	// 1.2.2 (Nexus 25.12., "-27 for being seen feeding, alone in Hilde's house"): the game sends no event when a vampire
 	// feeds (Papyrus Game.IncrementStat sends no TESTrackedStatsEvent, tested 26.12.), and the stat pull comes up to 30 s
 	// later, maybe outside among people. Feeding always starts with activating the victim, so every person the player
 	// activates is noted with the witnesses of that moment, without that person; the pull then judges that moment.
@@ -447,13 +447,13 @@ namespace LGD
 	// Factions are only written when the value really changes.
 	namespace
 	{
-		constexpr float kComeOverRange = 700.0f;  // 1.2.1: was everyone up to 3000 units (40 m)
+		constexpr float kComeOverRange = 700.0f;  // 1.2.2: was everyone up to 3000 units (40 m)
 		// reactions whose package walks the NPC towards the player (Legende.esp: approach, follow, applaud near you, shadow)
 		bool Towards(Behavior b)
 		{
 			return b != Behavior::Fear && b != Behavior::StepAside && b != Behavior::Hostile && b != Behavior::Mob && b != Behavior::Pray;
 		}
-		// 1.2.1 (Nexus 25.12., "people sprint from the market and guards abandon their posts just to wave"): only people close by
+		// 1.2.2 (Nexus 25.12., "people sprint from the market and guards abandon their posts just to wave"): only people close by
 		// (about 10 m) come over, at walking pace (Legende.esp). Guards, traders, innkeepers, the jarl's court, quest people and
 		// anyone further away greet you from where they are; nobody follows you from afar.
 		bool StaysPut(RE::Actor* a, const Legende::Listener& L, float dist, bool essential)
@@ -603,7 +603,7 @@ namespace LGD
 			Remarks::Force();
 			Remarks::React(a, b, g_core.Judge(L, PersonalOf(a), PlayerAppearance(), now), L, 100.0f);
 		}
-		// the same come-over rule as a real reaction (1.2.1), so a test sees what a player would
+		// the same come-over rule as a real reaction (1.2.2), so a test sees what a player would
 		const float dist = a->GetPosition().GetDistance(pc->GetPosition());
 		auto base = a->GetActorBase();
 		const bool stay = StaysPut(a, ListenerOf(a), dist, base && base->IsEssential());

@@ -22,7 +22,7 @@ Event OnLGDReact(String asEvent, String asTopic, Float afBehavior, Form akSender
 		Return
 	EndIf
 	Int b = afBehavior as Int
-	If b >= 100 ; 1.2.1: guards, traders, people further away - they greet you from where they stand, no package towards you
+	If b >= 100 ; 1.2.2: guards, traders, people further away - they greet you from where they stand, no package towards you
 		b -= 100
 		npc.SetLookAt(Game.GetPlayer(), False)
 		If b == 8
