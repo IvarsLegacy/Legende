@@ -174,19 +174,8 @@ namespace
 		// SR_CheckCrimeStatus_Scr and the suspicion rules read the effective values (SR Improved: minus the Gray Cowl part)
 		Ethos::GameStats() = { c.GameStat("Items Stolen"), c.GameStat("Horses Stolen"), c.GameStat("Pockets Picked"), c.GameStat("Murders"), true };
 		LGD::SetBeastStats(c.GameStat("Necks Bitten"), c.GameStat("Mauls"), c.GameStat("Werewolf Transformations"));
-		if (bitten > 0) {  // a vampire fed (the stat comes with the next pull, at most 30 s later): seen only with someone awake nearby.
-			// Detection is read on the main thread (this native runs on the Papyrus thread).
-			SKSE::GetTaskInterface()->AddTask([] {
-				auto pc = RE::PlayerCharacter::GetSingleton();
-				if (!pc) return;
-				auto w = Witnesses(pc, 1500.0f);
-				if (w.empty()) return;
-				std::scoped_lock l(Lock());
-				Engine().AddStat("susp:vl_seen", Now());
-				auto id = Engine().RecordAct("vampire_feeding_seen", Now(), HoldOfRef(pc), w);
-				spdlog::info("vampire feeding seen by {} -> deed {}", w.size(), id);
-			});
-		}
+		// a vampire fed: judged at the moment the victim was activated (Game.cpp NoteActivatedActor)
+		if (bitten > 0) SKSE::GetTaskInterface()->AddTask([] { FeedingSeen(); });
 		if (jailed > 0) {  // served a sentence: the jail act (news, law) once per stay
 			auto pc = RE::PlayerCharacter::GetSingleton();
 			auto id = c.RecordAct("jail", Now(), HoldOfRef(pc), {}, static_cast<float>(jailed));

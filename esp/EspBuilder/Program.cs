@@ -444,6 +444,12 @@ var pkgs = new List<Package?>
     Clone("DoNothing", 0x826, "LGD_PkgStay", new[] { 19 }),
     Clone("TG04GulumEiEndingCower", 0x825, "LGD_PkgCower", new[] { 10 }, p => SetLocations(p, LocationTargetRadius.LocationType.NearSelf, 200)),   // step aside, cower where they are
 };
+// 1.2.1 (Nexus 25.12., "people sprint from the market to wave at you"): whoever comes over walks
+foreach (var p in pkgs.Where(p => p != null && (p.EditorID is "LGD_PkgFanFollow" or "LGD_PkgShadowPlayer" or "LGD_PkgApproach" or "LGD_PkgApplaud")))
+{
+    p!.Flags |= Package.Flag.PreferredSpeed;
+    p.PreferredSpeed = Package.Speed.Walk;
+}
 foreach (var p in pkgs.Where(p => p != null))
     foreach (var a in reactors) a.PackageData.Add(p!.ToLink());
 

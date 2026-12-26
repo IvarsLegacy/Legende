@@ -350,7 +350,7 @@ namespace LGD::Gestures
 		}
 	}
 
-	void Start(RE::Actor* a, Behavior b, const Listener& l, float distToPlayer)
+	void Start(RE::Actor* a, Behavior b, const Listener& l, float distToPlayer, bool stay)
 	{
 		if (!a || b == Behavior::None) return;
 		auto& r = g_running[a->GetFormID()];
@@ -361,7 +361,7 @@ namespace LGD::Gestures
 		r.lastGesture = 0;  // from here: the random part of the pause after the current gesture
 		const auto& s = g_sets[static_cast<std::size_t>(b)];
 		Face(a, s);
-		if (s.approach && distToPlayer > 400.0f) { r.pending = true; return; }  // bow / kneel / beg when they reached you
+		if (s.approach && !stay && distToPlayer > 400.0f) { r.pending = true; return; }  // bow / kneel / beg when they reached you
 		PlayStart(a, r, s, l);
 	}
 

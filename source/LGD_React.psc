@@ -22,6 +22,14 @@ Event OnLGDReact(String asEvent, String asTopic, Float afBehavior, Form akSender
 		Return
 	EndIf
 	Int b = afBehavior as Int
+	If b >= 100 ; 1.2.1: guards, traders, people further away - they greet you from where they stand, no package towards you
+		b -= 100
+		npc.SetLookAt(Game.GetPlayer(), False)
+		If b == 8
+			ThrowRotten(npc)
+		EndIf
+		Return
+	EndIf
 	If b == 9 ; fear (Fable): first they duck and cower, looking at you, then they get up and run (User 21.12.)
 		npc.SetLookAt(Game.GetPlayer(), False)
 		Utility.Wait(3.5)

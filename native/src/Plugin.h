@@ -39,6 +39,8 @@ namespace LGD
 	Legende::Appearance PlayerAppearance();
 	Legende::PersonalRelation PersonalOf(RE::Actor* a);  // from Heartbound via SetPersonal (exported), else vanilla rank
 	std::vector<std::uint32_t> Witnesses(RE::TESObjectREFR* around, float radius = 2500.0f);
+	void FeedingSeen();                     // 1.2.1: "Necks Bitten" rose (stat pull)
+	void NoteActivatedActor(RE::Actor* a);  // 1.2.1: the player activated a person (Events.cpp): witnesses of that moment
 	Legende::GameQuery GameQuery();
 
 	// quest stage memory (events seen this playthrough, saved with the core)
@@ -82,7 +84,7 @@ namespace LGD
 	namespace Gestures
 	{
 		void        Load(const std::string& dataFolder);
-		void        Start(RE::Actor* a, Legende::Behavior b, const Legende::Listener& l, float distToPlayer);
+		void        Start(RE::Actor* a, Legende::Behavior b, const Legende::Listener& l, float distToPlayer, bool stay = false);  // stay: gesture where they are
 		void        Stop(RE::Actor* a);
 		void        NoteLoadCell();  // first update after loading: gestures stay off until the player leaves this cell
 		void        Repeat(RE::Actor* a, const Legende::Listener& l, float distToPlayer);

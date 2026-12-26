@@ -305,6 +305,57 @@ namespace LGD
 		return out;
 	}
 
+	// 1.2.1 (Nexus 25.12., "-27 for being seen feeding, alone in Hilde's house"): the game sends no event when a vampire
+	// feeds (Papyrus Game.IncrementStat sends no TESTrackedStatsEvent, tested 26.12.), and the stat pull comes up to 30 s
+	// later, maybe outside among people. Feeding always starts with activating the victim, so every person the player
+	// activates is noted with the witnesses of that moment, without that person; the pull then judges that moment.
+	namespace
+	{
+		struct Bite { RE::FormID victim = 0; std::string name; std::vector<std::uint32_t> witnesses; std::chrono::steady_clock::time_point at{}; };
+		Bite g_bite;
+	}
+
+	void NoteActivatedActor(RE::Actor* a)
+	{
+		auto pc = RE::PlayerCharacter::GetSingleton();
+		if (!a || !pc || a == pc) return;
+		auto w = Witnesses(pc, 1500.0f);
+		std::erase(w, a->GetFormID());
+		const char* nm = a->GetDisplayFullName();
+		g_bite = { a->GetFormID(), nm && *nm ? nm : "?", std::move(w), std::chrono::steady_clock::now() };
+	}
+
+	void FeedingSeen()
+	{
+		auto pc = RE::PlayerCharacter::GetSingleton();
+		if (!pc) return;
+		std::vector<std::uint32_t> w;
+		std::string victim = "?";
+		const char* when = "now";
+		if (g_bite.victim && std::chrono::steady_clock::now() - g_bite.at < std::chrono::seconds(120)) {
+			w = g_bite.witnesses;
+			victim = g_bite.name;
+			when = "at the bite";
+			g_bite = {};
+		} else {  // no person activated just before (another mod's feeding): the people around now, minus the nearest one
+			RE::Actor* closest = nullptr;
+			float best = 250.0f;
+			if (auto pl = RE::ProcessLists::GetSingleton())
+				pl->ForEachHighActor([&](RE::Actor* a) {
+					if (a && a != pc) if (const float d = a->GetPosition().GetDistance(pc->GetPosition()); d < best) { best = d; closest = a; }
+					return RE::BSContainer::ForEachResult::kContinue;
+				});
+			w = Witnesses(pc, 1500.0f);
+			if (closest) { std::erase(w, closest->GetFormID()); victim = closest->GetDisplayFullName(); }
+		}
+		spdlog::info("vampire feeding ({}): victim {}, witnesses {}", when, victim, w.size());
+		if (w.empty()) return;
+		std::scoped_lock l(Lock());
+		Engine().AddStat("susp:vl_seen", Now());
+		auto id = Engine().RecordAct("vampire_feeding_seen", Now(), HoldOfRef(pc), w);
+		spdlog::info("vampire feeding seen by {} -> deed {}", w.size(), id);
+	}
+
 	// ------------------------------------------------------------------ quests
 	void NoteStage(RE::FormID q, std::uint16_t s) { g_stages[q].insert(s); }
 	bool StageSeen(RE::FormID q, std::uint16_t s)
@@ -396,6 +447,22 @@ namespace LGD
 	// Factions are only written when the value really changes.
 	namespace
 	{
+		constexpr float kComeOverRange = 700.0f;  // 1.2.1: was everyone up to 3000 units (40 m)
+		// reactions whose package walks the NPC towards the player (Legende.esp: approach, follow, applaud near you, shadow)
+		bool Towards(Behavior b)
+		{
+			return b != Behavior::Fear && b != Behavior::StepAside && b != Behavior::Hostile && b != Behavior::Mob && b != Behavior::Pray;
+		}
+		// 1.2.1 (Nexus 25.12., "people sprint from the market and guards abandon their posts just to wave"): only people close by
+		// (about 10 m) come over, at walking pace (Legende.esp). Guards, traders, innkeepers, the jarl's court, quest people and
+		// anyone further away greet you from where they are; nobody follows you from afar.
+		bool StaysPut(RE::Actor* a, const Legende::Listener& L, float dist, bool essential)
+		{
+			using Legende::Role;
+			return essential || a->IsGuard() || L.role == Role::Guard || L.role == Role::Merchant || L.role == Role::Innkeeper ||
+				L.role == Role::Jarl || L.role == Role::Courtier || dist > kComeOverRange;
+		}
+
 		void SetRank(RE::Actor* a, RE::TESFaction* f, int rank)
 		{
 			if (f && a->GetFactionRank(f, false) != rank) a->AddToFaction(f, static_cast<std::int8_t>(rank));
@@ -469,6 +536,8 @@ namespace LGD
 			auto b = g_core.ChooseBehavior(J, L, ap, c);
 			// quest people never run off, step away or attack - that would pull them out of their packages
 			if (c.npcEssential && (Legende::IsMover(b) || b == Behavior::Fear || b == Behavior::StepAside || b == Behavior::Mob)) b = Behavior::None;
+			const bool stay = StaysPut(a, L, dist, c.npcEssential);
+			if (stay && (b == Behavior::FanFollow || b == Behavior::ChildFollow || b == Behavior::Worry)) b = Behavior::None;
 			if (c.darkRumour >= 0.4f && L.boldness > 0.7f && L.goodness > 0)
 				spdlog::debug("rumour check: {} level {} busy {} ok {} -> {}", a->GetDisplayFullName(), static_cast<int>(J.level), c.npcQuestBusy, c.rumourAttackOk, BehaviorName(b));
 			if (b == Behavior::Mob && !c.playerOutcast) {  // a rumour attack: one a day per place
@@ -484,10 +553,12 @@ namespace LGD
 				++active;
 				if (Legende::IsMover(b)) ++movers;
 				SetRank(a, fBehave, static_cast<int>(b));
-				SendEvent("LGD_React", static_cast<float>(b), a);
-				Gestures::Start(a, b, L, dist);
+				// +100: no package towards the player (LGD_React.psc), only the gesture where they stand
+				SendEvent("LGD_React", static_cast<float>(b) + (stay && Towards(b) ? 100.0f : 0.0f), a);
+				Gestures::Start(a, b, L, dist, stay);
 				Remarks::React(a, b, J, L, dist);
-				spdlog::info("{} reacts: {} ({})", a->GetDisplayFullName(), BehaviorName(b), LevelName(J.level));
+				spdlog::info("{} reacts: {} ({}), distance {:.0f}{}", a->GetDisplayFullName(), BehaviorName(b), LevelName(J.level), dist,
+					stay && Towards(b) ? ", stays where they are" : "");
 			} else if (!c.npcInDialogue && !c.npcInCombat && !c.playerInCombat) {
 				Gestures::Passing(a, J.level, L, dist);
 				Remarks::Passing(a, J, L, dist);
@@ -532,9 +603,13 @@ namespace LGD
 			Remarks::Force();
 			Remarks::React(a, b, g_core.Judge(L, PersonalOf(a), PlayerAppearance(), now), L, 100.0f);
 		}
-		SendEvent("LGD_React", static_cast<float>(b), a);
-		Gestures::Start(a, b, ListenerOf(a), a->GetPosition().GetDistance(pc->GetPosition()));
-		spdlog::info("{} reacts: {} (test start)", a->GetDisplayFullName(), BehaviorName(b));
+		// the same come-over rule as a real reaction (1.2.1), so a test sees what a player would
+		const float dist = a->GetPosition().GetDistance(pc->GetPosition());
+		auto base = a->GetActorBase();
+		const bool stay = StaysPut(a, ListenerOf(a), dist, base && base->IsEssential());
+		SendEvent("LGD_React", static_cast<float>(b) + (stay && Towards(b) ? 100.0f : 0.0f), a);
+		Gestures::Start(a, b, ListenerOf(a), dist, stay);
+		spdlog::info("{} reacts: {} (test start), distance {:.0f}{}", a->GetDisplayFullName(), BehaviorName(b), dist, stay && Towards(b) ? ", stays where they are" : "");
 		WakeTicker();
 	}
 

@@ -480,6 +480,25 @@ namespace LGD
 			}
 		} g_hit;
 
+		// 1.2.1 (Nexus 25.12., "NPCs who wanted to greet you get pulled into your house / along on fast travel"): the reactors
+		// run a follow-the-player package, and the game takes followers along through a load door. Ending the reactions when
+		// the loading screen opens was too late - the game had already picked who comes along. Now they end the moment the
+		// player uses a load door (and when the map opens, before a fast travel).
+		struct ActivateSink : RE::BSTEventSink<RE::TESActivateEvent>
+		{
+			Ctl ProcessEvent(const RE::TESActivateEvent* ev, RE::BSTEventSource<RE::TESActivateEvent>*) override
+			{
+				if (!ev || !ev->objectActivated || !ev->actionRef || !ev->actionRef->IsPlayerRef()) return Ctl::kContinue;
+				auto door = ev->objectActivated.get();
+				auto base = door ? door->GetBaseObject() : nullptr;
+				if (base && base->Is(RE::FormType::Door) && door->extraList.HasType(RE::ExtraDataType::kTeleport)) EndAllReactions();
+				// a vampire's feeding starts like this: note who and who watches (Game.cpp FeedingSeen)
+				if (auto a = door ? door->As<RE::Actor>() : nullptr; a && !a->IsDead()) NoteActivatedActor(a);
+				return Ctl::kContinue;
+			}
+		} g_activate;
+
+
 		// pickpocketing: remember when the pickpocket menu was open, so a +25 bounty right after is "caught", not theft
 		struct MenuSink : RE::BSTEventSink<RE::MenuOpenCloseEvent>
 		{
@@ -490,7 +509,7 @@ namespace LGD
 				if (ev->opening && ev->menuName == RE::ContainerMenu::MENU_NAME &&
 					RE::ContainerMenu::GetContainerMode() == RE::ContainerMenu::ContainerMode::kPickpocket) g_pickpocketAt = Clock::now();
 				if (ev->opening) {
-					if (ev->menuName == RE::LoadingMenu::MENU_NAME || ev->menuName == RE::SleepWaitMenu::MENU_NAME)
+					if (ev->menuName == RE::LoadingMenu::MENU_NAME || ev->menuName == RE::SleepWaitMenu::MENU_NAME || ev->menuName == RE::MapMenu::MENU_NAME)
 						SKSE::GetTaskInterface()->AddTask([] { EndAllReactions(); });
 					return Ctl::kContinue;
 				}
@@ -679,6 +698,7 @@ namespace LGD
 		src->AddEventSink<RE::TESMagicEffectApplyEvent>(&g_magicApply);
 		src->AddEventSink<RE::TESContainerChangedEvent>(&g_goldGiven);
 		src->AddEventSink<RE::TESHitEvent>(&g_hit);
+		src->AddEventSink<RE::TESActivateEvent>(&g_activate);
 		if (auto s = RE::QuestStatus::GetEventSource()) s->AddEventSink(&g_questStatus);
 		if (auto s = RE::LocationDiscovery::GetEventSource()) s->AddEventSink(&g_discovery);
 		if (auto s = RE::LocationCleared::GetEventSource()) s->AddEventSink(&g_cleared);

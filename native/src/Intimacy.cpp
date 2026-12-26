@@ -14,8 +14,9 @@
 //         race names), intim_affairs, affairs_known, intim_infidelity, intim_public, intim_spouse, faithful_spouse (0/1),
 //         intim_assault
 //  acts   affair_married (partner has a spouse, Skyrim's Spouse association 0x0142CA), affair_discovered (that, seen),
-//         infidelity (the player is married - RelationshipMarriageFIN running - and the partner is not in
-//         PlayerMarriedFaction 0x0C6472), public_indecency (seen, no affair), sexual_assault (SexLab: the player is not a
+//         infidelity (the player has a living spouse in RelationshipMarriageFIN's alias LoveInterest and the
+//         partner is someone else), public_indecency (seen by strangers - not followers, spouse, Heartbound partners -
+//         and not in the player's own home; no affair), sexual_assault (SexLab: the player is not a
 //         victim but there are victims). The player as a victim never counts against the player.
 //  The betrayed spouse, if among the witnesses, gets LGD_SpouseBetrayed (LGD_Main: relationship rank to rival).
 //
@@ -70,10 +71,28 @@ namespace LGD::Intimacy
 			return {};
 		}
 
-		bool PlayerMarried()
+		// 1.2.1 (Nexus 25.12., "-4 infidelity after a scene with my one partner"): "married" was "RelationshipMarriageFIN is
+		// running", and anyone outside PlayerMarriedFaction counted as cheating. The quest keeps running when the spouse is
+		// dead or gone, and marriage mods do not always use that faction. Now: the spouse is the living actor in the quest's
+		// alias 0 (LoveInterest, read from Skyrim.esm); no spouse there = not married.
+		RE::Actor* PlayersSpouse()
 		{
 			auto q = RE::TESForm::LookupByID<RE::TESQuest>(kMarriageFIN);
-			return q && q->IsRunning();
+			if (!q || !q->IsRunning()) return nullptr;
+			for (auto al : q->aliases)
+				if (al && al->aliasID == 0 && al->GetVMTypeID() == RE::BGSRefAlias::VMTYPEID)
+					if (auto a = static_cast<RE::BGSRefAlias*>(al)->GetActorReference(); a && !a->IsDead()) return a;
+			return nullptr;
+		}
+
+		// 1.2.1: your own home is not "public" (player house location, or an interior cell the player owns)
+		bool PrivatePlace(RE::PlayerCharacter* pc)
+		{
+			if (auto loc = pc->GetCurrentLocation(); loc && loc->HasKeywordString("LocTypePlayerHouse")) return true;
+			auto cell = pc->GetParentCell();
+			if (!cell || !cell->IsInteriorCell()) return false;
+			auto o = cell->GetOwner();
+			return o && (o == pc->GetActorBase() || o->GetFormID() == 0x000DB1 /*PlayerFaction*/);
 		}
 
 		bool IsPlayersSpouse(RE::Actor* a)
@@ -130,7 +149,7 @@ namespace LGD::Intimacy
 			std::vector<RE::Actor*> partners;
 			for (auto a : actors)
 				if (a && a != pc && IsPerson(a)) partners.push_back(a);
-			if (partners.empty()) return;
+			if (partners.empty()) { spdlog::info("intimacy ({}): no partner among {} actor(s), not counted", source, actors.size()); return; }
 
 			// witnesses: anyone who detects the player, without the people in the scene
 			auto wit = Witnesses(pc, 1500.0f);
@@ -139,7 +158,9 @@ namespace LGD::Intimacy
 			});
 
 			const Hold h = HoldOfRef(pc);
-			const bool married = PlayerMarried();
+			RE::Actor* spouse = PlayersSpouse();
+			const bool married = spouse != nullptr;
+			const bool privatePlace = PrivatePlace(pc);
 			bool affair = false, cheated = false, withSpouse = false;
 			std::vector<RE::Actor*> betrayed, jealous;
 			const bool sexlab = std::string_view(source) == "SexLab";
@@ -153,7 +174,7 @@ namespace LGD::Intimacy
 				else Mark(c, std::format("intim_male:{:08X}", p->GetFormID()), "intim_male");
 				if (auto race = p->GetRace(); race && race->GetFullName() && *race->GetFullName())
 					Mark(c, std::string("intim_race:") + race->GetFullName(), "intim_races");
-				if (IsPlayersSpouse(p)) { withSpouse = true; continue; }
+				if (p == spouse || IsPlayersSpouse(p)) { withSpouse = true; continue; }
 				if (married) cheated = true;
 				if (auto sp = SpouseOf(p); sp.married) {
 					affair = true;
@@ -180,16 +201,25 @@ namespace LGD::Intimacy
 			}
 			if (hbSeen && Once("affair_discovered")) { c.AddStat("affairs_known", Now()); c.RecordAct("affair_discovered", Now(), h, wit); }
 			if (cheated && Once("infidelity")) { c.AddStat("intim_infidelity", Now()); c.RecordAct("infidelity", Now(), h, wit); }
-			if (!wit.empty()) {
+			// 1.2.1: "public" means strangers saw it - not your followers, your spouse or Heartbound partners, and nobody in your
+			// own home (the witnesses above still count for affairs and jealousy)
+			auto pub = wit;
+			if (privatePlace) pub.clear();
+			std::erase_if(pub, [&](std::uint32_t id) {
+				auto a = RE::TESForm::LookupByID<RE::Actor>(id);
+				return !a || a == spouse || a->IsPlayerTeammate() || IsPlayersSpouse(a) || HbStage(id) >= 3;
+			});
+			if (!pub.empty()) {
 				c.AddStat("intim_public", Now());
-				if (!affair) c.RecordAct("public_indecency", Now(), h, wit);
+				if (!affair) c.RecordAct("public_indecency", Now(), h, pub);
 			}
 			if (!victims.empty()) { c.AddStat("intim_assault", Now()); c.RecordAct("sexual_assault", Now(), h, wit); }
 			c.state.stats["faithful_spouse"] = (married && c.Stat("intim_spouse") >= 10 && c.Stat("intim_infidelity") == 0) ? 1 : 0;
 			for (auto sp : betrayed) SendEvent("LGD_SpouseBetrayed", 0, sp);
 			for (auto a : jealous) SKSE::GetTaskInterface()->AddTask([a] { AddJealousy(a, 25.0f); });
-			spdlog::info("intimacy ({}): {} partner(s), affair {}, infidelity {}, witnesses {}, victims {}", source, partners.size(),
-				affair, cheated, wit.size(), victims.size());
+			spdlog::info("intimacy ({}): {} partner(s), affair {}, infidelity {} (spouse {:08X}), witnesses {}, public {}{}, victims {}", source,
+				partners.size(), affair, cheated, spouse ? spouse->GetFormID() : 0u, wit.size(), pub.size(), privatePlace ? " (own home)" : "",
+				victims.size());
 		}
 
 		RE::Actor* FromJson(const nlohmann::json& a)
