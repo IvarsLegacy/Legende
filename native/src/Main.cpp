@@ -128,6 +128,26 @@ namespace
 		auto pc = RE::PlayerCharacter::GetSingleton();
 		return static_cast<std::int32_t>(Engine().RecordAct(Lower(Str(id)), Now(), HoldOfRef(pc), Witnesses(pc), amount));
 	}
+	// a deed in a given hold (Realmforge: sieges and court decisions happen away from the player). hold -1 = where the player is.
+	// Witnesses are the people around the player when the player is in that hold, else nobody (then it travels as hearsay).
+	std::uint32_t RecordActInHold(const std::string& id, float amount, std::int32_t hold, std::uint32_t about)
+	{
+		std::scoped_lock l(Lock());
+		auto pc = RE::PlayerCharacter::GetSingleton();
+		const Hold here = pc ? HoldOfRef(pc) : Hold::None;
+		const Hold h = hold < 0 ? here : (hold < static_cast<std::int32_t>(kHolds) ? static_cast<Hold>(hold) : Hold::None);
+		std::vector<std::uint32_t> wit;
+		if (pc && h == here && h != Hold::None) wit = Witnesses(pc);
+		if (about && std::find(wit.begin(), wit.end(), about) == wit.end()) wit.push_back(about);
+		const auto deed = Engine().RecordAct(Lower(id), Now(), h, wit, amount);
+		if (deed && about) Engine().SetAbout(deed, about);
+		spdlog::info("act {} in {} (amount {}, about {:08X}) -> deed {}", id, h < Hold::Count ? HoldCode(h) : "-", amount, about, deed);
+		return deed;
+	}
+	std::int32_t RecordActIn(SFT*, RE::BSFixedString id, float amount, std::int32_t hold)
+	{
+		return static_cast<std::int32_t>(RecordActInHold(Str(id), amount, hold, 0));
+	}
 	void SetWarSide(SFT*, RE::BSFixedString war, RE::BSFixedString side) { std::scoped_lock l(Lock()); Engine().state.warSide[Lower(Str(war))] = Lower(Str(side)); }
 	std::int32_t GetBehavior(SFT*, RE::Actor* a)
 	{
@@ -531,6 +551,7 @@ namespace
 		vm->RegisterFunction("SetTitle", S, SetTitle);
 		vm->RegisterFunction("BuyTitle", S, BuyTitle);
 		vm->RegisterFunction("RecordAct", S, RecordAct);
+		vm->RegisterFunction("RecordActIn", S, RecordActIn);
 		vm->RegisterFunction("SetWarSide", S, SetWarSide);
 		vm->RegisterFunction("GetBehavior", S, GetBehavior);
 		vm->RegisterFunction("Refresh", S, Refresh);
@@ -648,9 +669,41 @@ namespace
 	}
 }
 
-// ---------------------------------------------------------------------- C API (GetProcAddress) for Heartbound
+// ---------------------------------------------------------------------- Realmforge: who rules each hold
+namespace LGD::Realm
+{
+	namespace
+	{
+		std::array<std::atomic<std::uint8_t>, Legende::kHolds> g_kind{};  // LegendeAPI::RulerChanged::rulerKind
+	}
+	void SetRuler(std::int32_t hold, std::uint32_t kind, std::uint32_t jarl)
+	{
+		if (hold < 0 || hold >= static_cast<std::int32_t>(Legende::kHolds) || kind > 3) return;
+		g_kind[hold] = static_cast<std::uint8_t>(kind);
+		spdlog::info("realmforge: {} ruled by {} (jarl {:08X})", Legende::HoldCode(static_cast<Legende::Hold>(hold)),
+			kind == 1 ? "the player" : kind == 2 ? "the Empire" : kind == 3 ? "the Stormcloaks" : "vanilla", jarl);
+	}
+	bool PlayerRules(Legende::Hold h) { return h < Legende::Hold::Count && g_kind[static_cast<std::size_t>(h)] == 1; }
+	void Clear() { for (auto& k : g_kind) k = 0; }
+}
+
+// ---------------------------------------------------------------------- C API (GetProcAddress) for Heartbound and Realmforge
 extern "C"
 {
+	// Realmforge: a deed in a given hold (hold -1 = where the player is; 0 WR 1 FK 2 RE 3 HA 4 HJ 5 PA 6 WI 7 EM 8 RI 9 SO)
+	__declspec(dllexport) std::uint32_t Legende_RecordActIn(const char* id, float amount, std::int32_t hold, std::uint32_t about)
+	{
+		return id ? RecordActInHold(id, amount, hold, about) : 0;
+	}
+	// standing in a hold, same scale as LGD_Core.GetStanding (hold -1 = where the player is)
+	__declspec(dllexport) float Legende_GetStanding(std::int32_t hold)
+	{
+		std::scoped_lock l(LGD::Lock());
+		auto pc = RE::PlayerCharacter::GetSingleton();
+		const auto h = hold < 0 ? (pc ? LGD::HoldOfRef(pc) : Legende::Hold::None) : static_cast<Legende::Hold>(hold);
+		if (h >= Legende::Hold::Count) return 0.0f;
+		return LGD::Engine().HoldStanding(h, LGD::Now());
+	}
 	// Heartbound pushes its personal relation so that own experience can outweigh hearsay.
 	__declspec(dllexport) void Legende_SetPersonal(std::uint32_t npc, float aff, float trust, float hoursTogether, std::int32_t stage)
 	{
@@ -775,6 +828,11 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	// messages from other plugins (Heartbound): LegendeAPI.h
 	SKSE::GetMessagingInterface()->RegisterListener(nullptr, [](SKSE::MessagingInterface::Message* m) {
+		if (m && m->type == LegendeAPI::kRulerChanged && m->data && m->dataLen >= sizeof(LegendeAPI::RulerChanged)) {
+			const auto r = *static_cast<const LegendeAPI::RulerChanged*>(m->data);
+			LGD::Realm::SetRuler(r.hold, r.rulerKind, r.jarl);
+			return;
+		}
 		if (!m || m->type != LegendeAPI::kGiveDrink || !m->data || m->dataLen < sizeof(LegendeAPI::GiveDrink)) return;
 		const auto g = *static_cast<const LegendeAPI::GiveDrink*>(m->data);
 		SKSE::GetTaskInterface()->AddTask([g] {

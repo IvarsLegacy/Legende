@@ -37,6 +37,25 @@ namespace LegendeAPI
 	};
 	static_assert(sizeof(Story) == 44);
 
+	// ------------------------------------------------------------------ Realmforge (Legende 1.3.1+)
+	// Deeds in a hold, standing per hold. GetProcAddress(GetModuleHandleA("LegendeCore.dll"), ...):
+	//   uint32 Legende_RecordActIn(const char* act, float amount, int32 hold, uint32 about)  hold -1 = where the player is
+	//   float  Legende_GetStanding(int32 hold)                                                same scale as LGD_Core.GetStanding
+	// hold: 0 WR 1 FK 2 RE 3 HA 4 HJ 5 PA 6 WI 7 EM 8 RI 9 SO. Unknown acts are ignored (return 0).
+	// acts: realm_founded, city_conquered, city_negotiated, became_jarl, city_plundered, prisoner_executed, prisoner_pardoned,
+	//   taxes_raised, taxes_lowered (only when the player changes them; amount = the new level)
+	// Papyrus: Int LGD_Core.RecordActIn(String act, Float amount, Int hold)
+	// Who rules a hold: send RulerChanged when it changes and once after every kPostLoadGame for each hold that is not vanilla
+	// (Legende does not save it). Legende then skips its "Jarl's contract" in holds the player rules.
+	inline constexpr std::uint32_t kRulerChanged = 0x4C475252;  // 'LGRR'
+	struct RulerChanged
+	{
+		std::int32_t  hold = -1;      // 0..9 as above
+		std::uint32_t rulerKind = 0;  // 0 vanilla, 1 player, 2 Empire, 3 Stormcloaks
+		std::uint32_t jarl = 0;       // FormID of the Jarl, 0 = unknown
+	};
+	static_assert(sizeof(RulerChanged) == 12);
+
 	struct GiveDrink
 	{
 		std::uint32_t giver = 0;     // FormID of the actor who gives (player = 0x14)

@@ -24,6 +24,8 @@ String[] Function GetUnlockedTitles() Global Native
 Bool Function SetTitle(String id) Global Native
 Int Function BuyTitle(String id, Int gold) Global Native
 Int Function RecordAct(String id, Float amount) Global Native
+; a deed in a given hold (-1 = where the player is, 0 WR .. 9 SO); for Realmforge and other mods
+Int Function RecordActIn(String id, Float amount, Int hold) Global Native
 Function SetWarSide(String war, String side) Global Native
 Int Function GetBehavior(Actor npc) Global Native
 Function Refresh() Global Native

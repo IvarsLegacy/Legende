@@ -295,4 +295,12 @@ namespace LGD
 	// Heartbound bridge: personal relations pushed by Heartbound (or anything else) through the exported C API
 	struct Personal { float aff = 0, trust = 0, hours = 0; int stage = 0; };
 	std::unordered_map<RE::FormID, Personal>& PersonalCache();
+
+	// Realmforge bridge (LegendeAPI.h kRulerChanged): who rules each hold. Not saved: Realmforge sends it again after every load.
+	namespace Realm
+	{
+		void SetRuler(std::int32_t hold, std::uint32_t kind, std::uint32_t jarl);
+		bool PlayerRules(Legende::Hold h);
+		void Clear();
+	}
 }

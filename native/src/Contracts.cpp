@@ -54,6 +54,7 @@ namespace LGD::Contracts
 				const Hold h = static_cast<Hold>(i);
 				const int  owned = Estates::OwnedIn(h);
 				if (owned <= 0 || Stat(std::string("contract_done:jarl:") + HoldCode(h)) >= 3) continue;
+				if (Realm::PlayerRules(h)) continue;  // Realmforge: you are the Jarl there yourself
 				if (owned > bestOwned) { best = h; bestOwned = owned; }
 			}
 			return best;

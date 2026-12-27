@@ -823,6 +823,7 @@ namespace LGD
 	{
 		std::scoped_lock l(Lock());
 		g_core.Reset();
+		Realm::Clear();
 		g_stages.clear();
 		g_react.clear();
 		g_listeners.clear();
