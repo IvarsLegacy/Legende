@@ -86,8 +86,8 @@ namespace LGD
 	void MirrorGreetingGlobals(RE::PlayerCharacter* pc);  // LegendeStimmen.esp state globals
 	extern bool g_ignoreDeaths;  // Legende.ini [Debug] IgnoreDeaths: skip every death (crash hunting)
 	void Notify(const std::string& text);
-	// Translate.cpp: Legende/translation.json (external translations, always first) and the optional In-Game
-	// Translation Framework (TranslationFrameworkAPI.h)
+	// Translate.cpp: Legende/translation.json (external translations, always first) and the optional Polyglot In-Game
+	// Translation Framework (Polyglot, PolyglotAPI.h)
 	void LoadTranslation();              // plugin load: translation.json
 	void ConnectTranslationFramework();  // kPostLoad: register with the framework if it is installed
 	bool HasTranslation();

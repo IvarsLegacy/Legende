@@ -601,7 +601,7 @@ namespace
 	void OnMessage(SKSE::MessagingInterface::Message* m)
 	{
 		if (m->type == SKSE::MessagingInterface::kPostLoad) {
-			ConnectTranslationFramework();  // optional In-Game Translation Framework
+			ConnectTranslationFramework();  // optional Polyglot - In-Game Translation Framework
 		} else if (m->type == SKSE::MessagingInterface::kDataLoaded) {
 			LoadSettings();
 			LoadData();

@@ -569,6 +569,8 @@
    "letter","link","love","mine","missive","moon","mountain","music","ostim","outcast","overview","person","pin","scroll","shield","shop","sword","vampire","werewolf"]
     .forEach(function (n) { if (!ART[n]) ART[n] = "icons/" + n; });  // chev stays the drawn chevron: it rotates (fold / go)
   var PAD = { "A": "pad_a", "B": "pad_b", "X": "pad_x", "Y": "pad_y", "LB": "pad_lb", "RB": "pad_rb", "LT": "pad_lt", "RT": "pad_rt", "Start": "pad_start", "↑↓": "pad_dpad" };
+  // 1.3.0: fixed texts of the page, translated by the DLL (data.ui.t: English -> translation)
+  function T(s) { return (data && data.ui && data.ui.t && data.ui.t[s]) || s; }
   var LVL = { hated: "hated", suspected: "disliked", distrusted: "disliked", stranger: "newcomer", familiar: "liked", honored: "admired", revered: "worshipped" };
   function mask(cls, file) { return '<span class="' + cls + '" style="-webkit-mask-image:url(img/' + file + '.png)"></span>'; }
   function icon(n, cls) { return (ART[n] ? '<span class="pi" style="-webkit-mask-image:url(img/' + ART[n] + '.png)"></span>' : "") + '<svg class="i' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24"><use href="#ic-' + n + '"/></svg>'; }
@@ -616,7 +618,7 @@
     if (!seenFold[pk]) { seenFold[pk] = true; (d.closed || []).forEach(function (g) { folded[pk + "|" + g] = true; }); }
     var ui = d.ui || {};
     document.body.className = "theme-" + (ui.theme || "gold") + (ui.colors === false ? " nocolor" : "");
-    document.getElementById("title").textContent = d.title || "Book of Legend";
+    document.getElementById("title").textContent = d.title || T("Book of Legend");
     document.querySelector(".book").classList.toggle("compact", !!d.compact);
     drawNav();
     draw();
@@ -628,7 +630,7 @@
       h += '<div class="tab' + (x.id === data.tab ? " on" : "") + '" onclick="send(\'tab:' + esc(x.id) + '\')">' + icon(tabIcon[x.id] || "info") + "<span>" + esc(x.name) + "</span></div>";
     });
     document.getElementById("tabs").innerHTML = h;
-    document.getElementById("tabkeys").innerHTML = t.length > 1 ? key(pad ? "LB" : "Q") + "<span>page</span>" + key(pad ? "RB" : "E") : "";
+    document.getElementById("tabkeys").innerHTML = t.length > 1 ? key(pad ? "LB" : "Q") + "<span>" + T("page") + "</span>" + key(pad ? "RB" : "E") : "";
     var cur = null;
     t.forEach(function (x) { if (x.id === data.tab) cur = x; });
     document.getElementById("page").textContent = data.back ? (data.page || "") : (cur ? cur.name : (data.page || ""));
@@ -655,12 +657,12 @@
   function heroHtml(h) {
     var tags = "";
     if (h.here) tags += '<span class="tag">' + (h.here.crest ? mask("pi crest", "hold_" + h.here.crest) : icon("pin")) + esc(h.here.hold) + "</span>";
-    if (h.here && h.here.thane) tags += '<span class="tag good">' + icon("crown") + "Thane here</span>";
-    if (h.outcast) tags += '<span class="tag bad">' + icon("alert") + "Outcast</span>";
-    var rings = ring("Morality", h.moral.value, 500, true, h.moral.word, "axes") + ring("Fame", h.fame.value, 1000, false, h.fame.word, "chronicle");
-    if (h.here) rings += ring("Standing", h.here.value, 100, true, h.here.word, "standing");
-    return '<div class="hero"><div class="who"><div class="eyebrow">The legend of</div><div class="name serif">' + esc(h.name || "you") + "</div>" +
-      '<div class="title">' + (h.title ? esc(h.title) : "no title yet") + '</div><div class="tags">' + tags + "</div></div>" +
+    if (h.here && h.here.thane) tags += '<span class="tag good">' + icon("crown") + T("Thane here") + "</span>";
+    if (h.outcast) tags += '<span class="tag bad">' + icon("alert") + T("Outcast") + "</span>";
+    var rings = ring(T("Morality"), h.moral.value, 500, true, h.moral.word, "axes") + ring(T("Fame"), h.fame.value, 1000, false, h.fame.word, "chronicle");
+    if (h.here) rings += ring(T("Standing"), h.here.value, 100, true, h.here.word, "standing");
+    return '<div class="hero"><div class="who"><div class="eyebrow">' + T("The legend of") + '</div><div class="name serif">' + esc(h.name || T("you")) + "</div>" +
+      '<div class="title">' + (h.title ? esc(h.title) : T("no title yet")) + '</div><div class="tags">' + tags + "</div></div>" +
       '<div class="rings">' + rings + "</div></div>";
   }
 
@@ -678,7 +680,7 @@
       d.summary.slice(0, 8).forEach(function (x) { h += '<div class="tile plain"><div class="tx"><b>' + esc(x.value) + "</b><span>" + esc(x.label) + "</span></div></div>"; });
       h += "</div>";
     }
-    if (!list.length) h += '<div class="empty">' + esc(d.empty || "Nothing here yet.") + "</div>";
+    if (!list.length) h += '<div class="empty">' + esc(d.empty || T("Nothing here yet.")) + "</div>";
 
     // rows -> one section per group; rows without a group form a plain list
     var secs = [];
@@ -708,10 +710,10 @@
         if (r.toggle === true) { c = '<span class="pill on">On</span>'; cc = ""; }
         else if (r.toggle === false) { c = '<span class="pill off">Off</span>'; cc = ""; }
         else if (r.action && r.c && !r.go) { c = '<span class="pill">' + esc(r.c) + "</span>"; cc = ""; }
-        if (r.toggle === true || r.toggle === false) c = '<span class="tog ' + (r.toggle ? "on" : "off") + '"></span><span class="togtx">' + (r.toggle ? "On" : "Off") + "</span>";
+        if (r.toggle === true || r.toggle === false) c = '<span class="tog ' + (r.toggle ? "on" : "off") + '"></span><span class="togtx">' + (r.toggle ? T("On") : T("Off")) + "</span>";
         else if (r.action && r.c && !r.go) c = '<span class="btn">' + esc(r.c) + "</span>";
         var lead = r.crest ? mask("pi crest", "hold_" + r.crest) : r.icon ? icon(r.icon) : "";
-        var badge = r.bar != null && LVL[r.a] ? mask("lvl", "lvl_" + LVL[r.a]) : "";
+        var badge = r.bar != null && LVL[r.lvl || r.a] ? mask("lvl", "lvl_" + LVL[r.lvl || r.a]) : "";
         var n = items.length;
         items.push({ kind: "row", r: r, key: "r:" + s.g + ":" + r.name + ":" + ri });
         h += '<div class="row' + (r.dim ? " dim" : "") + '" id="it' + n + '" onclick="clickItem(' + n + ')" onmouseenter="hover(' + n + ')">' + (lead ? '<div class="lead">' + lead + "</div>" : "") + '<div class="main"><div class="nm">' + esc(r.name) + "</div>" +
@@ -739,7 +741,7 @@
     if (el) { el.classList.add("sel"); reveal(el); } else setScroll(0);
     var txt = "";
     if (it && it.kind === "row") txt = it.r.detail || data.hint || "";
-    else if (it) txt = (folded[pageKey() + "|" + it.g] ? "Folded away. " : "") + (pad ? "A" : "Enter or click") + (folded[pageKey() + "|" + it.g] ? " opens this section." : " folds this section away.");
+    else if (it) txt = (folded[pageKey() + "|" + it.g] ? T("Folded away. ") : "") + (pad ? "A" : T("Enter or click")) + (folded[pageKey() + "|" + it.g] ? T(" opens this section.") : T(" folds this section away."));
     else txt = data.hint || "";
     document.getElementById("detail").innerHTML = txt ? icon("info") + "<div>" + esc(txt) + "</div>" : "";
     drawHelp();
@@ -788,9 +790,9 @@
     if (!data) return;
     var it = items[sel];
     var can = it && (it.kind === "head" || it.r.action);
-    var what = it && it.kind === "head" ? (folded[pageKey() + "|" + it.g] ? "Open" : "Fold") : "Choose";
-    var h = "<span>" + key("↑↓") + "Select</span>" + (can ? "<span>" + key(pad ? "A" : "Enter") + what + "</span>" : "") +
-            "<span>" + key(pad ? "B" : "Esc") + (data.back ? "Back" : "Close") + "</span>";
+    var what = it && it.kind === "head" ? (folded[pageKey() + "|" + it.g] ? T("Open") : T("Fold")) : T("Choose");
+    var h = "<span>" + key("↑↓") + T("Select") + "</span>" + (can ? "<span>" + key(pad ? "A" : "Enter") + what + "</span>" : "") +
+            "<span>" + key(pad ? "B" : "Esc") + (data.back ? T("Back") : T("Close")) + "</span>";
     document.getElementById("help").innerHTML = h;
   }
   function setPad(p) { if (pad !== p) { pad = p; if (data) { drawNav(); drawHelp(); } } }

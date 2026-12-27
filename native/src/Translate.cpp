@@ -2,15 +2,15 @@
 // 1.2.1 (request of a Spanish translator): Data/SKSE/Plugins/Legende/translation.json, one flat object
 // { "English text": "translated text", ... }. A missing or empty entry keeps the English text. Keys starting with "_"
 // are comments. Community translations (e.g. Spanish, Nexus 205026, with DSD for the plugin texts) use this file.
-// 1.3.0: In-Game Translation Framework (optional, TranslationFrameworkAPI.h, MIT): Legende registers at kPostLoad and
-// gets its language from the framework's menu; files Data/SKSE/Plugins/TranslationFramework/Legende/<LANG>.json|txt.
+// 1.3.0: Polyglot - In-Game Translation Framework (optional, PolyglotAPI.h, MIT): Legende registers at kPostLoad and
+// gets its language from the framework's menu; files Data/SKSE/Plugins/Polyglot/Legende/<LANG>.json|txt.
 // Per text (user decision 27.12.): translation.json first (an external translation always wins, also on ENGLISH),
 // then the framework's table, then English. Without the framework, or with it OFF: exactly as 1.2.x.
 // Placeholders: printf forms and fmt "{}" must stay the same and in the same order (a wrong one would crash the
 // formatting), named ones ({n}, {he}, {0}) may move; {male|female} choices are translated words, not placeholders.
 // Tables are never freed: the menu draws on the render thread and may still hold a pointer from an old table.
 #include "Plugin.h"
-#include "TranslationFrameworkAPI.h"
+#include "PolyglotAPI.h"
 
 #include <atomic>
 #include <deque>
@@ -36,13 +36,16 @@ namespace LGD
 		// ordered: printf forms and plain fmt {} / {:spec}; named: {n}, {he}, {0} ... (any order)
 		void Placeholders(const std::string& s, std::vector<std::string>& ordered, std::multiset<std::string>& named)
 		{
-			static const std::regex re(R"(%[-+ #0]*[0-9*]*(?:\.[0-9*]+)?[a-zA-Z%]|\{[^{}]*\})");
+			static const std::regex re(R"(%[-+#0]*[0-9*]*(?:\.[0-9*]+)?[a-zA-Z%]|\{[^{}]*\})");  // no space flag: "20 % less" is text
 			for (std::sregex_iterator it(s.begin(), s.end(), re), end; it != end; ++it) {
 				const std::string p = it->str();
 				if (p[0] == '{' && p.find('|') != std::string::npos) continue;  // {male|female}: words, translated
 				if (p[0] == '%' || p == "{}" || p.starts_with("{:")) ordered.push_back(p);
 				else named.insert(p);
 			}
+			// a fmt text ({} ...) has no printf forms: "{} % believed" is a literal percent sign, not "% b"
+			if (std::any_of(ordered.begin(), ordered.end(), [](const std::string& p) { return p[0] == '{'; }))
+				std::erase_if(ordered, [](const std::string& p) { return p[0] == '%'; });
 		}
 		bool SamePlaceholders(const std::string& a, const std::string& b)
 		{
@@ -123,7 +126,7 @@ namespace LGD
 
 		const Table* g_legacy = nullptr;           // translation.json (loaded once at plugin load)
 		bool         g_legacyLoaded = false;
-		TranslationFramework::IV1* g_tf = nullptr;
+		Polyglot::IV1* g_tf = nullptr;
 
 		const Table* Legacy()
 		{
@@ -189,13 +192,13 @@ namespace LGD
 
 	void ConnectTranslationFramework()
 	{
-		g_tf = TranslationFramework::Get();
-		if (!g_tf) { spdlog::info("Translation Framework not installed - translation.json or English as before"); return; }
+		g_tf = Polyglot::Get();
+		if (!g_tf) { spdlog::info("Polyglot not installed - translation.json or English as before"); return; }
 		// the F1 menu's tab names are registered once at game start (SKSE Menu Framework); the rest switches live
 		if (!g_tf->Register("Legende", "Legende", "F1 menu tab names", OnLanguage, nullptr))
-			spdlog::warn("Translation Framework: registering Legende failed");
+			spdlog::warn("Polyglot: registering Legende failed");
 		else {
-			spdlog::info("Translation Framework {}: Legende registered", g_tf->Version());
+			spdlog::info("Polyglot {}: Legende registered", g_tf->Version());
 			if (Legacy()) g_tf->SetExternalNote("Legende", "translation.json (installed translation) has priority");
 		}
 	}
@@ -232,7 +235,7 @@ namespace LGD
 		if (tr.empty()) return;
 		if (j.is_string()) {
 			// values the page or the DLL use as ids, not as text
-			static const std::set<std::string> ids = { "action", "go", "icon", "id", "tab", "theme", "crest", "art", "key", "toggle" };
+			static const std::set<std::string> ids = { "action", "go", "icon", "id", "tab", "theme", "crest", "art", "key", "toggle", "lvl", "t" };
 			if (key && ids.contains(key)) return;
 			auto it = tr.find(j.get_ref<const std::string&>());
 			if (it != tr.end()) j = it->second;

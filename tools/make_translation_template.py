@@ -55,6 +55,10 @@ def collect():
                 continue
             for m in TR.finditer(line):
                 add(unescape(m.group(1)), f)
+            if 'TRWORDS' in line:  # level words (lower case, would look like ids)
+                for m in LIT.finditer(line.split('//')[0]):
+                    add(unescape(m.group(1)), f)
+                continue
             if f in UI_FILES and not SKIP_LINE.search(line):
                 code = line.split('//')[0] if '"' not in line.split('//')[-1] else line
                 for m in LIT.finditer(code):
@@ -84,8 +88,8 @@ def main():
     tpl = {
         "_readme": "Legende translation of the texts inside LegendeCore.dll and its scripts (F1 menu, Book of Legend rows "
                    "and settings, notifications). Two ways: (1) as before, save it as Data/SKSE/Plugins/Legende/translation.json "
-                   "- this file always wins; (2) with the In-Game Translation Framework, save it as "
-                   "Data/SKSE/Plugins/TranslationFramework/Legende/<LANG>.json (GERMAN.json, SPANISH.json, ...) and pick the "
+                   "- this file always wins; (2) with Polyglot - In-Game Translation Framework, save it as "
+                   "Data/SKSE/Plugins/Polyglot/Legende/<LANG>.json (GERMAN.json, SPANISH.json, ...) and pick the "
                    "language in the framework's menu; set _name to the language's own name and _by to your name. "
                    "An empty value keeps the English text, so new texts after an update simply stay English. "
                    "Keep every %d, %s, %.1f, %%, {}, {:.0f} ... in the same order, or the line is skipped (see Legende.log). "

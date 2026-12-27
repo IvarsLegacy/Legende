@@ -168,6 +168,10 @@ namespace LGD::Book
 			if (n == 1) return "yesterday";
 			return TrF("{} days ago", n);
 		}
+		// 1.3.0: texts of menu.html (T("...") there) - translation template entries
+		constexpr const char* kViewTexts[] = { "The legend of", "you", "no title yet", "Thane here", "Outcast", "Morality", "Fame", "Standing", "Nothing here yet.", "On", "Off", "Folded away. ", "Enter or click", " opens this section.", " folds this section away.", "Open", "Fold", "Choose", "Select", "Back", "Close", "page", "Book of Legend" };  // TRWORDS
+		// level words: shown translated, the English word stays in "lvl" for the page's badge colours  // TRWORDS
+		constexpr const char* kLevelWords[] = { "neutral", "good", "virtuous", "radiant", "holy", "tainted", "corrupted", "depraved", "demonic", "hated", "suspected", "distrusted", "stranger", "familiar", "honored", "revered", "unknown", "known locally", "known", "famous", "renowned", "legendary" };  // TRWORDS
 		const char* MoralWord(float v)
 		{
 			const float a = std::abs(v);
@@ -315,6 +319,7 @@ namespace LGD::Book
 				const float s = c.HoldStanding(here, now);
 				auto r = GoRow(grp, "Standing", "goto:standing", "-100 to +100. Rises when people here hear of good deeds.", Signed(s));
 				r["a"] = StandingWord(s);
+				r["lvl"] = StandingWord(s);
 				if (IsThaneOf(here)) r["b"] = "you are Thane here";
 				r["bar"] = s;
 				rows.push_back(r);
@@ -368,6 +373,7 @@ namespace LGD::Book
 				std::string note = h == here ? "you are here" : "";
 				if (IsThaneOf(h)) note += note.empty() ? "Thane" : ", Thane";
 				auto r = Row("", UI::HoldLabel(h), StandingWord(s), note, Signed(s));
+				r["lvl"] = StandingWord(s);
 				r["bar"] = s;
 				r["crest"] = Crest(h);
 				r["detail"] = std::string("Standing from -100 to +100. ") + (IsThaneOf(h) ? "You are Thane here." : "It rises when people here hear of good deeds.");
@@ -628,7 +634,7 @@ namespace LGD::Book
 				r["go"] = true;
 				r["icon"] = TypeIcon(p.type);
 				std::string det = p.type == "special" ? "" : fmt::format("{}, {}. ", Legende::Econ::kTierName[Estates::Tier(p)], Legende::Econ::kGuardName[Estates::Guard(p)]);
-				if (const int dmg = Estates::DamagedDays(p)) det += TrF("Raided: earns half for {} more day{}. ", dmg, dmg == 1 ? "" : "s");
+				if (const int dmg = Estates::DamagedDays(p)) det += dmg == 1 ? std::string(Tr("Raided: earns half for 1 more day. ")) : TrF("Raided: earns half for {} more days. ", dmg);
 				det += p.type == "farm" || p.type == "mine" || p.type == "special" ? "Expand, guard or sell." : std::string(Tr(RentLabel(lvl - 1))) + Tr(". Rent, expand, guard or sell.");
 				r["detail"] = det;
 				rows.push_back(r);
@@ -693,7 +699,7 @@ namespace LGD::Book
 					std::string det = TrF("Income {} a week, wages {}.", Gold(Estates::IncomeWeek(*p)), Gold(Estates::WagesWeek(*p)));
 					if (const float hb = Estates::HoldBonus(p->hold); hb > 0.001f) det += TrF(" Bonus in this hold: +{:.0f} % (more property here, cleared dungeons, slain dragons).", hb * 100.0f);
 					if (const float cut = Econ::BountyCut(Estates::Bounty(p->hold)); cut > 0.001f) det += TrF(" Your unpaid bounty here: the jarl seizes {:.0f} %.", cut * 100.0f);
-					if (const int dmg = Estates::DamagedDays(*p)) det += TrF(" Raided: earns half for {} more day{}.", dmg, dmg == 1 ? "" : "s");
+					if (const int dmg = Estates::DamagedDays(*p)) det += dmg == 1 ? std::string(Tr(" Raided: earns half for 1 more day.")) : TrF(" Raided: earns half for {} more days.", dmg);
 					if (Econ::HasCrates(p->type)) det += TrF(" Supply crate every 3 days: {} ({} waiting).", Econ::CrateFor(p->type).label, Estates::Crates(*p));
 					st["detail"] = det;
 					rows.push_back(st);
@@ -869,6 +875,12 @@ namespace LGD::Book
 			d["title"] = "Book of Legend";
 			LoadBookLook();
 			d["ui"] = { { "theme", g_theme }, { "colors", g_colors } };
+			// 1.3.0: fixed texts of menu.html (the page asks T("...")); translated here, keys stay English
+			if (HasTranslation()) {
+				auto& t = d["ui"]["t"] = json::object();
+				for (const char* v : kViewTexts) if (const char* tr = Tr(v); tr != v) t[v] = tr;
+				for (const char* w : kLevelWords) if (const char* tr = Tr(w); tr != w) t[w] = tr;
+			}
 			d["sub"] = WornTitle(c);
 			d["tab"] = tab;
 			d["tabs"] = json::array();

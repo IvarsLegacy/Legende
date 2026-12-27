@@ -1,14 +1,14 @@
 #pragma once
-// In-Game Translation Framework - client API, version 1.  MIT License: copy this header into your plugin as it is.
+// Polyglot - In-Game Translation Framework - client API, version 1.  MIT License: copy this header into your plugin as it is.
 // Spec: Skyrim-Slot\Translation-Framework-Spec.md.  Needs CommonLibSSE-NG (SKSE messaging).
 //
-// Soft dependency: TranslationFramework::Get() returns nullptr when the framework is not installed (or older than the
+// Soft dependency: Polyglot::Get() returns nullptr when the framework is not installed (or older than the
 // version you ask for) - then keep working as before.  Call it at kPostLoad or later (not in SKSEPluginLoad).
 //
-//   static TranslationFramework::IV1* tf = nullptr;
+//   static Polyglot::IV1* tf = nullptr;
 //   void OnLang(const char* mod, const char* language, void*) { ReloadMyTexts(); RedrawMyMenu(); }   // main thread
 //   ... case SKSE::MessagingInterface::kPostLoad:
-//           if ((tf = TranslationFramework::Get())) tf->Register("MyMod", "My Mod", "MCM page", OnLang, nullptr);
+//           if ((tf = Polyglot::Get())) tf->Register("MyMod", "My Mod", "MCM page", OnLang, nullptr);
 //   ... text lookup, in this order: your own / external translation  ->  tf->Translate("MyMod", english)  ->  english
 //
 // Rules: every function may be called from any thread; callbacks always come on the main thread. Pointers returned by
@@ -17,13 +17,13 @@
 // plus AUTO (settings only), ENGLISH and OFF (master switch off: Translate always returns nullptr).
 #include <cstdint>
 
-namespace TranslationFramework
+namespace Polyglot
 {
-	inline constexpr const char*   kPluginName = "TranslationFramework";
-	inline constexpr std::uint32_t kRequest = 0x54465251;  // 'TFRQ': message to kPluginName, data = Request*
+	inline constexpr const char*   kPluginName = "Polyglot";
+	inline constexpr std::uint32_t kRequest = 0x50475251;  // 'PGRQ': message to kPluginName, data = Request*
 	inline constexpr std::uint32_t kVersion = 1;
 
-	// language for this mod changed (also once right after Register, and on OFF / back on)
+	// language or setting for this mod changed (also once right after Register, and on OFF / back on)
 	using LanguageCallback = void (*)(const char* mod, const char* language, void* user);
 	// one available language: code ("GERMAN") and the name in that language ("Deutsch", from the file's _name)
 	using EnumCallback = void (*)(const char* code, const char* displayName, void* user);
