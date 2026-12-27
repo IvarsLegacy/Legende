@@ -6,10 +6,9 @@
 //   files     Data/SKSE/Plugins/Legende/Translations/<LANG>.txt (English<TAB>translation, UTF-8 or UTF-16 with BOM)
 //             or <LANG>.json; .txt wins. The old Legende/translation.json stays as a fallback for AUTO.
 //   setting   <My Games>/Skyrim Special Edition/SKSE/Language.txt (SharedLanguage.h): AUTO, ENGLISH or a language.
-//             AUTO: Translations/language.txt, then the game's sLanguage. Whenever no <LANG> file fits (also for a
-//             fixed language), an installed old translation.json is used, so existing community translations keep
-//             working unchanged; only a deliberate ENGLISH turns every translation off. OFF (shared system
-//             switched off in MCM Replacer) behaves exactly like 1.2.x: the old translation.json or English.
+//             AUTO: Translations/language.txt, then the game's sLanguage. An installed old translation.json
+//             (community translations) wins text by text in every mode, then the <LANG> file, then English;
+//             ENGLISH and OFF (shared system switched off) only drop the <LANG> file (user decision 27.12.).
 //   switching MCM Replacer sends SKSE message 'LANG' on the main thread; Legende swaps its table and redraws.
 // Placeholders: printf forms and fmt "{}" must stay the same and in the same order (a wrong one would crash the
 // formatting), named ones ({n}, {he}, {0}) may move; {male|female} choices are translated words, not placeholders.
@@ -164,20 +163,37 @@ namespace LGD
 		const std::string s = SharedLanguage::Normalize(setting);
 		std::string lang = "ENGLISH";
 		const Table* t = nullptr;
-		// an installed old translation.json (Nexus community translations) must keep working without any change:
-		// it is used whenever no Translations/<LANG> file fits, unless the player chose ENGLISH on purpose
+		// user decision 27.12. (spec 0b): an installed external translation wins, text by text, in every mode.
+		// Per text: old translation.json (community translations, e.g. Spanish Nexus 205026), then
+		// Translations/<LANG> of the shared system, then English. ENGLISH and OFF only switch the <LANG> file off.
+		const Table* legacy = TableFor("LEGACY");
+		const Table* own = nullptr;
 		if (s == SharedLanguage::kEnglish || s == SharedLanguage::kOff) {
-			// ENGLISH: no translation; OFF (shared system switched off): exactly as before 1.3.0, i.e. only the old file
 		} else if (s != SharedLanguage::kAuto) {
-			if ((t = TableFor(s))) lang = s;
+			if ((own = TableFor(s))) lang = s;
 		} else {
 			std::vector<std::string> tries;
 			{ std::ifstream f(kDir / "language.txt", std::ios::binary); std::string w; if (f && std::getline(f, w)) tries.push_back(SharedLanguage::Normalize(w)); }
 			if (auto g = GameLanguage(); !g.empty()) tries.push_back(g);
 			for (auto& c : tries)
-				if (c != SharedLanguage::kAuto && c != SharedLanguage::kEnglish && (t = TableFor(c))) { lang = c; break; }
+				if (c != SharedLanguage::kAuto && c != SharedLanguage::kEnglish && (own = TableFor(c))) { lang = c; break; }
 		}
-		if (!t && s != SharedLanguage::kEnglish && (t = TableFor("LEGACY"))) lang = "translation.json";  // also OFF
+		if (own && legacy) {
+			const std::string key = "MERGED:" + lang;
+			for (auto& [l, tb] : g_tables) if (l == key) t = &tb;
+			if (!t) {
+				Table m = *own;
+				for (auto& [k, v] : *legacy) m.insert_or_assign(k, v);
+				g_tables.emplace_back(key, std::move(m));
+				t = &g_tables.back().second;
+			}
+			lang = "translation.json + " + lang;
+		} else if (own) {
+			t = own;
+		} else if (legacy) {
+			t = legacy;
+			lang = "translation.json";
+		}
 		const Table* now = t ? t : &g_empty;
 		if (g_tr.exchange(now, std::memory_order_acq_rel) == now && lang == g_lang) return;  // nothing changed
 		g_lang = lang;
