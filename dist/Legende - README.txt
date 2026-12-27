@@ -88,11 +88,15 @@ Good to know
 - Greetings (1.2.2): only people within about 10 metres walk over; guards, traders and anyone further away greet you
   from where they stand. Loading doors and fast travel end every greeting, so nobody follows you through.
 - Love and friendship stories only spread once you are known (fame 80+, other holds from 250).
+- German (1.3.0): Legende comes with a German translation of the F1 menu, the Book of Legend and its messages. It
+  is used through Polyglot - In-Game Translation Framework (optional): pick the language for Legende in Polyglot's
+  menu, it switches right away (only the F1 menu's tab names need a restart). Without Polyglot nothing changes.
 - Translations (1.2.1): the texts built into the DLL (F1 menu, the book's rows and settings, notifications) can be
   translated in SKSE/Plugins/Legende/translation.json. Copy translation.template.json from the same folder, rename it
   and fill in the values; an empty value keeps the English text, so new texts after an update just stay English.
-  Keep every placeholder (%d, %s, {} ...) as it is. The book page itself is view/Legende/menu.html; quests, titles,
-  letters and remarks are in SKSE/Plugins/Legende/data.
+  Keep every placeholder (%d, %s, {} ...) as it is. An installed translation.json always wins, also with Polyglot.
+  With Polyglot the same file can instead go to SKSE/Plugins/Polyglot/Legende/<LANGUAGE>.json (SPANISH.json ...),
+  so players can switch languages in game. Quests, titles, letters and remarks are in SKSE/Plugins/Legende/data.
 - The full feature list and an FAQ are on the Nexus page.
 
 License
