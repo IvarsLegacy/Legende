@@ -4,7 +4,7 @@
 // comments or control keys (_name, _by).
 // 1.3.0: the shared translation system of MCM Replacer, Heartbound and Legende (Skyrim-Slot\Gemeinsame-Uebersetzung.md):
 //   files     Data/SKSE/Plugins/Legende/Translations/<LANG>.txt (English<TAB>translation, UTF-8 or UTF-16 with BOM)
-//             or <LANG>.json; .txt wins. The old Legende/translation.json stays as a fallback for AUTO.
+//             or <LANG>.json; .txt wins. The old Legende/translation.json keeps working and wins.
 //   setting   <My Games>/Skyrim Special Edition/SKSE/Language.txt (SharedLanguage.h): AUTO, ENGLISH or a language.
 //             AUTO: Translations/language.txt, then the game's sLanguage. An installed old translation.json
 //             (community translations) wins text by text in every mode, then the <LANG> file, then English;
