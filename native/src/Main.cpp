@@ -314,6 +314,8 @@ namespace
 	void DebugEstateMigrate(SFT*) { Estates::DebugRemigrate(); }
 	void DebugMissiveP(SFT*, RE::TESQuest* q, bool done) { DebugMissive(q, done); }
 	// test: set one of Legende's own counters (state.stats, the same keys GetCounter reads); 0 removes it
+	// test: the same as Realmforge's RulerChanged message (LegendeAPI.h)
+	void DebugRuler(SFT*, std::int32_t hold, std::int32_t kind) { Realm::SetRuler(hold, static_cast<std::uint32_t>(kind), 0); }
 	void DebugSetCounter(SFT*, RE::BSFixedString key, std::int32_t value)
 	{
 		std::scoped_lock l(Lock());
@@ -579,6 +581,7 @@ namespace
 		vm->RegisterFunction("DebugMissive", S, DebugMissiveP);
 		vm->RegisterFunction("DebugGesture", S, DebugGesture);
 		vm->RegisterFunction("DebugSetCounter", S, DebugSetCounter);
+		vm->RegisterFunction("DebugRuler", S, DebugRuler);
 		vm->RegisterFunction("DebugAgeNews", S, DebugAgeNews);
 		vm->RegisterFunction("DebugReact", S, DebugReact);
 		vm->RegisterFunction("DebugDump", "LGD_TestOStim", DebugDump);  // test script only, not shipped
@@ -790,7 +793,7 @@ using namespace std::literals;
 // one DLL for SE 1.5.97 and AE 1.6.x: all game addresses come from the Address Library (no fixed offsets),
 // version-dependent structs go through CommonLibSSE-NG's runtime accessors. VR is not supported.
 SKSEPluginInfo(
-	.Version = { 1, 2, 1, 0 },
+	.Version = { 1, 3, 0, 0 },
 	.Name = "LegendeCore"sv,
 	.Author = "LencevioX"sv,
 	.SupportEmail = ""sv,

@@ -76,4 +76,5 @@ Function DebugGesture(Actor akNpc, Int aiBehavior) Global Native  ; test: the NP
 Function DebugReact(Actor akNpc, Int aiBehavior) Global Native  ; test: start a whole reaction (alias + package + gestures)
 Function DebugConditions(Actor akNpc, Form akQuestOrTopic) Global Native  ; test: log which dialogue conditions fail on an NPC
 Function DebugAgeNews(Float days) Global Native  ; test: news as if it had happened some days ago
+Function DebugRuler(Int hold, Int kind) Global Native  ; test: like Realmforge's RulerChanged (kind 0 vanilla, 1 player, 2 Empire, 3 Stormcloaks)
 Function DebugSetCounter(String key, Int value) Global Native  ; test: set one of Legende's own counters (0 removes it)
