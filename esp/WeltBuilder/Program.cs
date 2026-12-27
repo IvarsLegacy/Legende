@@ -1,4 +1,4 @@
-// Legende - builds LegendeWelt.esp (ESL flagged): the town herald (data/herald.json), Skyrim Reputation's courier
+﻿// Legende - builds LegendeWelt.esp (ESL flagged): the town herald (data/herald.json), Skyrim Reputation's courier
 // letters (books; data/letters.json says when LegendeCore.dll sends which one) and Real Estate's property signs
 // (Estates.cs; data/estates.json lists the properties for LegendeCore.dll).
 // Usage: WeltBuilder <Skyrim Data folder> <project folder> <out folder>
@@ -330,7 +330,7 @@ var xwmDir = Path.Combine(projDir, "voices", "herald", "xwm");
 var voiceOut = Path.Combine(outDir, "Sound", "Voice", "LegendeWelt.esp", "LGD_HeraldVoice");
 if (Directory.Exists(voiceOut)) Directory.Delete(voiceOut, true);
 Directory.CreateDirectory(voiceOut);
-int copied = 0, missing = 0;
+int copied = 0, missing = 0, lips = 0;
 foreach (var (t, r, lines) in voiceMap)
     for (int n = 0; n < lines.Length; n++)
     {
@@ -339,8 +339,12 @@ foreach (var (t, r, lines) in voiceMap)
         if (!File.Exists(src)) { missing++; report.Add($"MISSING voice {src}"); continue; }
         File.Copy(src, dst, true);
         copied++;
+        // 1.3.0: lip file under the same name, else the mouth stays shut while he speaks (Nexus report 27.12.)
+        var lip = Path.Combine(projDir, "voices", "herald", "lip", lines[n] + ".lip");
+        if (File.Exists(lip)) { File.Copy(lip, Path.ChangeExtension(dst, ".lip"), true); lips++; }
+        else report.Add($"MISSING lip {lip}");
     }
-report.Add($"voice: {copied} files copied to {voiceOut}, {missing} missing");
+report.Add($"voice: {copied} files copied to {voiceOut}, {missing} missing, {lips} lip files");
 
 // ---------------------------------------------------------------- FaceGen of the template, renamed to the herald
 int face = 0;

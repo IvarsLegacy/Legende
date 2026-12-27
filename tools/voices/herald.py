@@ -4,6 +4,7 @@ voice design eleven_ttv_v3 -> text to speech eleven_v3 (mp3 44.1 kHz) -> ffmpeg 
   python -I tools/voices/herald.py design          designs the herald voice once (3 previews, saves preview A as a voice)
   python -I tools/voices/herald.py render [ids..]  renders every line of data/herald.json (or only the given ids)
   python -I tools/voices/herald.py cost            counts the characters a full render needs (no API call)
+  python -I tools/voices/herald.py lips            lip files (mouth movement) for every line: voices/herald/lip/<id>.lip (1.3.0)
 
 Output: voices/herald/<id>.wav (master) and voices/herald/xwm/<id>.xwm; EspBuilder copies them under the dialogue names.
 API key: ELEVENLABS_API_KEY from the environment, else the .env named by LEGENDE_EL_ENV, else the Delicious project's
@@ -69,6 +70,32 @@ def to_xwm(mp3, stem):
         subprocess.run([str(XWMA), "-b", "192000", str(wav), str(OUT / "xwm" / f"{stem}.xwm")], check=True, capture_output=True)
 
 
+LIPGEN = pathlib.Path(r"C:\Steam\steamapps\common\Skyrim Special Edition\Tools\LipGen\LipGenerator\LipGenerator.exe")
+
+
+def lips():
+    """Creation Kit LipGenerator on each master WAV with its spoken text (method of the Booksmith and Delicious projects:
+    run on a copy in a plain folder, the exe does not see virtualised app folders). Without .lip files the game plays the
+    voice but the mouth stays shut (Nexus report 27.12.). Existing lips are kept."""
+    import shutil
+    out = OUT / "lip"; out.mkdir(exist_ok=True)
+    tmp = pathlib.Path(r"Y:\SkyrimArbeit\Legende\liptmp"); tmp.mkdir(parents=True, exist_ok=True)
+    ok = fail = 0
+    for stem, text in lines():
+        wav, lip = OUT / f"{stem}.wav", out / f"{stem}.lip"
+        if lip.exists(): continue
+        if not wav.exists(): print("no wav", stem); fail += 1; continue
+        for f in tmp.glob("*"): f.unlink()
+        shutil.copy(wav, tmp / "line.wav")
+        subprocess.run([str(LIPGEN), str(tmp / "line.wav"), text, "-Language:USEnglish"], cwd=tmp, capture_output=True, timeout=180)
+        if (tmp / "line.lip").exists() and (tmp / "line.lip").stat().st_size > 0:
+            shutil.copy(tmp / "line.lip", lip); ok += 1
+        else:
+            print("FAILED", stem, flush=True); fail += 1
+    shutil.rmtree(tmp, ignore_errors=True)
+    print(f"lips made {ok}, failed {fail}, total {len(list(out.glob('*.lip')))}")
+
+
 def design():
     OUT.mkdir(parents=True, exist_ok=True)
     if CFG.exists():
@@ -106,6 +133,8 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "cost"
     if cmd == "design":
         design()
+    elif cmd == "lips":
+        lips()
     elif cmd == "render":
         render(set(sys.argv[2:]))
     else:
