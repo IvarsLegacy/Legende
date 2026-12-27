@@ -699,6 +699,12 @@ extern "C"
 	{
 		return id ? RecordActInHold(id, amount, hold, about) : 0;
 	}
+	// Realmforge: who rules a hold, as LegendeAPI::RulerChanged. A direct call: the SKSE message only reaches Legende from
+	// plugins that load before LegendeCore (a listener with sender nullptr only covers those), Realmforge loads after it.
+	__declspec(dllexport) void Legende_SetRuler(std::int32_t hold, std::uint32_t kind, std::uint32_t jarl)
+	{
+		LGD::Realm::SetRuler(hold, kind, jarl);
+	}
 	// standing in a hold, same scale as LGD_Core.GetStanding (hold -1 = where the player is)
 	__declspec(dllexport) float Legende_GetStanding(std::int32_t hold)
 	{

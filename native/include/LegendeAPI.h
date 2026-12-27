@@ -40,12 +40,13 @@ namespace LegendeAPI
 	// ------------------------------------------------------------------ Realmforge (Legende 1.3.1+)
 	// Deeds in a hold, standing per hold. GetProcAddress(GetModuleHandleA("LegendeCore.dll"), ...):
 	//   uint32 Legende_RecordActIn(const char* act, float amount, int32 hold, uint32 about)  hold -1 = where the player is
+	//   void   Legende_SetRuler(int32 hold, uint32 rulerKind, uint32 jarl)                  who rules a hold (use this, see below)
 	//   float  Legende_GetStanding(int32 hold)                                                same scale as LGD_Core.GetStanding
 	// hold: 0 WR 1 FK 2 RE 3 HA 4 HJ 5 PA 6 WI 7 EM 8 RI 9 SO. Unknown acts are ignored (return 0).
 	// acts: realm_founded, city_conquered, city_negotiated, became_jarl, city_plundered, prisoner_executed, prisoner_pardoned,
 	//   taxes_raised, taxes_lowered (only when the player changes them; amount = the new level)
 	// Papyrus: Int LGD_Core.RecordActIn(String act, Float amount, Int hold)
-	// Who rules a hold: send RulerChanged when it changes and once after every kPostLoadGame for each hold that is not vanilla
+	// Who rules a hold: call Legende_SetRuler (or, from a plugin that loads before LegendeCore, send RulerChanged) when it changes and once after every kPostLoadGame for each hold that is not vanilla
 	// (Legende does not save it). In holds the player rules Legende skips its "Jarl's contract", people greet "my Jarl"
 	// (remarks, GetAddress), the guards salute and the book shows "you are Jarl here".
 	inline constexpr std::uint32_t kRulerChanged = 0x4C475252;  // 'LGRR'
