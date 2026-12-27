@@ -6,8 +6,9 @@
 //   files     Data/SKSE/Plugins/Legende/Translations/<LANG>.txt (English<TAB>translation, UTF-8 or UTF-16 with BOM)
 //             or <LANG>.json; .txt wins. The old Legende/translation.json stays as a fallback for AUTO.
 //   setting   <My Games>/Skyrim Special Edition/SKSE/Language.txt (SharedLanguage.h): AUTO, ENGLISH or a language.
-//             A fixed language always wins (no file for it = English). AUTO: Translations/language.txt, then the
-//             game's sLanguage, then the old translation.json, else English.
+//             AUTO: Translations/language.txt, then the game's sLanguage. Whenever no <LANG> file fits (also for a
+//             fixed language), an installed old translation.json is used, so existing community translations keep
+//             working unchanged; only a deliberate ENGLISH turns every translation off.
 //   switching MCM Replacer sends SKSE message 'LANG' on the main thread; Legende swaps its table and redraws.
 // Placeholders: printf forms and fmt "{}" must stay the same and in the same order (a wrong one would crash the
 // formatting), named ones ({n}, {he}, {0}) may move; {male|female} choices are translated words, not placeholders.
@@ -162,20 +163,19 @@ namespace LGD
 		const std::string s = SharedLanguage::Normalize(setting);
 		std::string lang = "ENGLISH";
 		const Table* t = nullptr;
-		if (s != SharedLanguage::kAuto) {
-			lang = s;
-			if (s != SharedLanguage::kEnglish) t = TableFor(s);   // fixed language without a file: English
+		// an installed old translation.json (Nexus community translations) must keep working without any change:
+		// it is used whenever no Translations/<LANG> file fits, unless the player chose ENGLISH on purpose
+		if (s == SharedLanguage::kEnglish) {
+		} else if (s != SharedLanguage::kAuto) {
+			if ((t = TableFor(s))) lang = s;
 		} else {
 			std::vector<std::string> tries;
 			{ std::ifstream f(kDir / "language.txt", std::ios::binary); std::string w; if (f && std::getline(f, w)) tries.push_back(SharedLanguage::Normalize(w)); }
 			if (auto g = GameLanguage(); !g.empty()) tries.push_back(g);
-			for (auto& c : tries) {
-				if (c == SharedLanguage::kAuto) continue;
-				if (c == SharedLanguage::kEnglish) { lang = c; break; }
-				if ((t = TableFor(c))) { lang = c; break; }
-			}
-			if (!t && lang != SharedLanguage::kEnglish && (t = TableFor("LEGACY"))) lang = "translation.json";
+			for (auto& c : tries)
+				if (c != SharedLanguage::kAuto && c != SharedLanguage::kEnglish && (t = TableFor(c))) { lang = c; break; }
 		}
+		if (!t && s != SharedLanguage::kEnglish && (t = TableFor("LEGACY"))) lang = "translation.json";
 		const Table* now = t ? t : &g_empty;
 		if (g_tr.exchange(now, std::memory_order_acq_rel) == now && lang == g_lang) return;  // nothing changed
 		g_lang = lang;
