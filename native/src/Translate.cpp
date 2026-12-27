@@ -1,20 +1,16 @@
 // Legende - translations of the texts built into the DLL (F1 menu, the Book of Legend's rows, notifications).
-// 1.2.1 (request of a Spanish translator): one flat object { "English text": "translated text", ... }. A missing or
-// empty entry keeps the English text, so a translation keeps working after an update. Keys starting with "_" are
-// comments or control keys (_name, _by).
-// 1.3.0: the shared translation system of MCM Replacer, Heartbound and Legende (Skyrim-Slot\Gemeinsame-Uebersetzung.md):
-//   files     Data/SKSE/Plugins/Legende/Translations/<LANG>.txt (English<TAB>translation, UTF-8 or UTF-16 with BOM)
-//             or <LANG>.json; .txt wins. The old Legende/translation.json keeps working and wins.
-//   setting   <My Games>/Skyrim Special Edition/SKSE/Language.txt (SharedLanguage.h): AUTO, ENGLISH or a language.
-//             AUTO: Translations/language.txt, then the game's sLanguage. An installed old translation.json
-//             (community translations) wins text by text in every mode, then the <LANG> file, then English;
-//             ENGLISH and OFF (shared system switched off) only drop the <LANG> file (user decision 27.12.).
-//   switching MCM Replacer sends SKSE message 'LANG' on the main thread; Legende swaps its table and redraws.
+// 1.2.1 (request of a Spanish translator): Data/SKSE/Plugins/Legende/translation.json, one flat object
+// { "English text": "translated text", ... }. A missing or empty entry keeps the English text. Keys starting with "_"
+// are comments. Community translations (e.g. Spanish, Nexus 205026, with DSD for the plugin texts) use this file.
+// 1.3.0: In-Game Translation Framework (optional, TranslationFrameworkAPI.h, MIT): Legende registers at kPostLoad and
+// gets its language from the framework's menu; files Data/SKSE/Plugins/TranslationFramework/Legende/<LANG>.json|txt.
+// Per text (user decision 27.12.): translation.json first (an external translation always wins, also on ENGLISH),
+// then the framework's table, then English. Without the framework, or with it OFF: exactly as 1.2.x.
 // Placeholders: printf forms and fmt "{}" must stay the same and in the same order (a wrong one would crash the
 // formatting), named ones ({n}, {he}, {0}) may move; {male|female} choices are translated words, not placeholders.
-// Tables are never freed: the menu draws on the render thread and may still hold a pointer from the old table.
+// Tables are never freed: the menu draws on the render thread and may still hold a pointer from an old table.
 #include "Plugin.h"
-#include "SharedLanguage.h"
+#include "TranslationFrameworkAPI.h"
 
 #include <atomic>
 #include <deque>
@@ -125,82 +121,83 @@ namespace LGD
 			return true;
 		}
 
-		const std::filesystem::path kDir = "Data/SKSE/Plugins/Legende/Translations";
+		const Table* g_legacy = nullptr;           // translation.json (loaded once at plugin load)
+		bool         g_legacyLoaded = false;
+		TranslationFramework::IV1* g_tf = nullptr;
 
-		// the table for a language (loaded once); nullptr when Legende has no file for it
-		const Table* TableFor(const std::string& lang)
+		const Table* Legacy()
 		{
-			for (auto& [l, t] : g_tables) if (l == lang) return &t;
-			Table t;
-			bool ok = false;
-			if (lang == "LEGACY") ok = LoadFile("Data/SKSE/Plugins/Legende/translation.json", t);
-			else {
-				std::string lower = lang;
-				std::transform(lower.begin(), lower.end(), lower.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-				for (const auto& name : { lang, lower })
-					if (!ok) ok = LoadFile(kDir / (name + ".txt"), t);
-				for (const auto& name : { lang, lower })
-					if (!ok) ok = LoadFile(kDir / (name + ".json"), t);
+			if (!g_legacyLoaded) {
+				g_legacyLoaded = true;
+				Table t;
+				if (LoadFile("Data/SKSE/Plugins/Legende/translation.json", t)) {
+					g_tables.emplace_back("translation.json", std::move(t));
+					g_legacy = &g_tables.back().second;
+				}
 			}
-			if (!ok) return nullptr;
-			g_tables.emplace_back(lang, std::move(t));
+			return g_legacy;
+		}
+
+		// the framework's table for a language, checked again and merged under translation.json (kept forever)
+		const Table* FrameworkTable(const std::string& lang)
+		{
+			const std::string key = "TF:" + lang;
+			for (auto& [l, tb] : g_tables) if (l == key) return &tb;
+			Table t;
+			int skipped = 0;
+			if (const char* js = g_tf->GetTableJson("Legende"); js && *js) {
+				nlohmann::json j = nlohmann::json::parse(js, nullptr, false);
+				if (j.is_object())
+					for (auto& [k, v] : j.items())
+						if (v.is_string()) Add(t, k, v.get<std::string>(), skipped);
+			}
+			if (t.empty()) return nullptr;
+			if (auto lg = Legacy()) for (auto& [k, v] : *lg) t.insert_or_assign(k, v);  // the external file wins
+			g_tables.emplace_back(key, std::move(t));
 			return &g_tables.back().second;
 		}
 
-		std::string GameLanguage()
+		void Activate(const Table* t, const std::string& lang)
 		{
-			if (auto ini = RE::INISettingCollection::GetSingleton())
-				if (auto s = ini->GetSetting("sLanguage:General"); s && s->GetType() == RE::Setting::Type::kString && s->GetString())
-					return SharedLanguage::Normalize(s->GetString());
-			return "";
+			const Table* now = t ? t : &g_empty;
+			if (g_tr.exchange(now, std::memory_order_acq_rel) == now && lang == g_lang) return;
+			g_lang = lang;
+			spdlog::info("language: Legende shows {} ({} texts)", t ? lang : std::string("English"), t ? t->size() : 0);
+		}
+
+		// framework callback, main thread: once right after Register and on every change (also OFF / back on)
+		void OnLanguage(const char*, const char* language, void*)
+		{
+			std::scoped_lock l(g_loadLock);
+			const std::string lang = language ? language : "OFF";
+			const Table* t = nullptr;
+			std::string shown = lang;
+			if (lang != "OFF" && lang != "ENGLISH") t = FrameworkTable(lang);
+			if (!t && (t = Legacy())) shown = "translation.json";
+			else if (t && Legacy()) shown = "translation.json + " + lang;
+			Activate(t, shown);
+			Book::Redraw();
 		}
 	}
 
-	// setting: "AUTO", "ENGLISH" or a language; resolves it, loads the table and makes it active
-	void ApplyLanguage(const std::string& setting)
+	void LoadTranslation()
 	{
 		std::scoped_lock l(g_loadLock);
-		const std::string s = SharedLanguage::Normalize(setting);
-		std::string lang = "ENGLISH";
-		const Table* t = nullptr;
-		// user decision 27.12. (spec 0b): an installed external translation wins, text by text, in every mode.
-		// Per text: old translation.json (community translations, e.g. Spanish Nexus 205026), then
-		// Translations/<LANG> of the shared system, then English. ENGLISH and OFF only switch the <LANG> file off.
-		const Table* legacy = TableFor("LEGACY");
-		const Table* own = nullptr;
-		if (s == SharedLanguage::kEnglish || s == SharedLanguage::kOff) {
-		} else if (s != SharedLanguage::kAuto) {
-			if ((own = TableFor(s))) lang = s;
-		} else {
-			std::vector<std::string> tries;
-			{ std::ifstream f(kDir / "language.txt", std::ios::binary); std::string w; if (f && std::getline(f, w)) tries.push_back(SharedLanguage::Normalize(w)); }
-			if (auto g = GameLanguage(); !g.empty()) tries.push_back(g);
-			for (auto& c : tries)
-				if (c != SharedLanguage::kAuto && c != SharedLanguage::kEnglish && (own = TableFor(c))) { lang = c; break; }
-		}
-		if (own && legacy) {
-			const std::string key = "MERGED:" + lang;
-			for (auto& [l, tb] : g_tables) if (l == key) t = &tb;
-			if (!t) {
-				Table m = *own;
-				for (auto& [k, v] : *legacy) m.insert_or_assign(k, v);
-				g_tables.emplace_back(key, std::move(m));
-				t = &g_tables.back().second;
-			}
-			lang = "translation.json + " + lang;
-		} else if (own) {
-			t = own;
-		} else if (legacy) {
-			t = legacy;
-			lang = "translation.json";
-		}
-		const Table* now = t ? t : &g_empty;
-		if (g_tr.exchange(now, std::memory_order_acq_rel) == now && lang == g_lang) return;  // nothing changed
-		g_lang = lang;
-		spdlog::info("language: setting {}, Legende shows {} ({} texts)", s, t ? lang : std::string("English"), t ? t->size() : 0);
+		Activate(Legacy(), "translation.json");
 	}
 
-	void LoadTranslation() { ApplyLanguage(SharedLanguage::ReadSetting()); }
+	void ConnectTranslationFramework()
+	{
+		g_tf = TranslationFramework::Get();
+		if (!g_tf) { spdlog::info("Translation Framework not installed - translation.json or English as before"); return; }
+		// the F1 menu's tab names are registered once at game start (SKSE Menu Framework); the rest switches live
+		if (!g_tf->Register("Legende", "Legende", "F1 menu tab names", OnLanguage, nullptr))
+			spdlog::warn("Translation Framework: registering Legende failed");
+		else {
+			spdlog::info("Translation Framework {}: Legende registered", g_tf->Version());
+			if (Legacy()) g_tf->SetExternalNote("Legende", "translation.json (installed translation) has priority");
+		}
+	}
 
 	bool HasTranslation() { return !T().empty(); }
 

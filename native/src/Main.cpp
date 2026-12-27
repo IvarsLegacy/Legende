@@ -1,7 +1,6 @@
 // Legende - SKSE entry, Papyrus natives (script LGD_Core), exported C API for Heartbound
 #include "Plugin.h"
 #include "../include/LegendeAPI.h"
-#include "SharedLanguage.h"
 extern "C" __declspec(dllexport) std::uint32_t Legende_RecordActAbout(const char* id, float amount, std::uint32_t about);
 
 #include <spdlog/sinks/basic_file_sink.h>
@@ -601,8 +600,9 @@ namespace
 
 	void OnMessage(SKSE::MessagingInterface::Message* m)
 	{
-		if (m->type == SKSE::MessagingInterface::kDataLoaded) {
-			LoadTranslation();  // again: the game's sLanguage is surely known now (MCM Replacer, if there, also sends 'LANG')
+		if (m->type == SKSE::MessagingInterface::kPostLoad) {
+			ConnectTranslationFramework();  // optional In-Game Translation Framework
+		} else if (m->type == SKSE::MessagingInterface::kDataLoaded) {
 			LoadSettings();
 			LoadData();
 			Integr::Init();
@@ -775,12 +775,6 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	// messages from other plugins (Heartbound): LegendeAPI.h
 	SKSE::GetMessagingInterface()->RegisterListener(nullptr, [](SKSE::MessagingInterface::Message* m) {
-		// MCM Replacer's language switch (SharedLanguage.h): always on the main thread
-		if (m && m->type == SharedLanguage::kMessageType && m->data && m->sender && std::string_view(m->sender) == SharedLanguage::kSender) {
-			LGD::ApplyLanguage(std::string(static_cast<const char*>(m->data), strnlen(static_cast<const char*>(m->data), m->dataLen)));
-			LGD::Book::Redraw();
-			return;
-		}
 		if (!m || m->type != LegendeAPI::kGiveDrink || !m->data || m->dataLen < sizeof(LegendeAPI::GiveDrink)) return;
 		const auto g = *static_cast<const LegendeAPI::GiveDrink*>(m->data);
 		SKSE::GetTaskInterface()->AddTask([g] {

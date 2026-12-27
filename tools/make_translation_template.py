@@ -83,10 +83,10 @@ def main():
     texts = collect()
     tpl = {
         "_readme": "Legende translation of the texts inside LegendeCore.dll and its scripts (F1 menu, Book of Legend rows "
-                   "and settings, notifications). Shared translation system of MCM Replacer, Heartbound and Legende: copy "
-                   "this file to Data/SKSE/Plugins/Legende/Translations/<LANG>.json (GERMAN.json, FRENCH.json, ...; or a "
-                   "<LANG>.txt with one 'English<TAB>translation' line per text) and fill in the values. Set _name to the "
-                   "language's own name (shown on MCM Replacer's language switch) and _by to your name. "
+                   "and settings, notifications). Two ways: (1) as before, save it as Data/SKSE/Plugins/Legende/translation.json "
+                   "- this file always wins; (2) with the In-Game Translation Framework, save it as "
+                   "Data/SKSE/Plugins/TranslationFramework/Legende/<LANG>.json (GERMAN.json, SPANISH.json, ...) and pick the "
+                   "language in the framework's menu; set _name to the language's own name and _by to your name. "
                    "An empty value keeps the English text, so new texts after an update simply stay English. "
                    "Keep every %d, %s, %.1f, %%, {}, {:.0f} ... in the same order, or the line is skipped (see Legende.log). "
                    "Some texts are pieces of a longer line (\" / week\", \"Expand: \"): keep their spaces. "
