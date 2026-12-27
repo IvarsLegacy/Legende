@@ -169,7 +169,8 @@ namespace LGD
 		void OnLanguage(const char*, const char* language, void*)
 		{
 			std::scoped_lock l(g_loadLock);
-			const std::string lang = language ? language : "OFF";
+			std::string lang = language && *language ? language : "OFF";  // compare case-insensitively ("off", "german")
+			std::transform(lang.begin(), lang.end(), lang.begin(), [](unsigned char c) { return static_cast<char>(std::toupper(c)); });
 			const Table* t = nullptr;
 			std::string shown = lang;
 			if (lang != "OFF" && lang != "ENGLISH") t = FrameworkTable(lang);
