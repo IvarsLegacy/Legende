@@ -85,6 +85,9 @@ Good to know
   from Legende (1.2.3), so nobody breaks away from a hug to wave at you.
 - Town herald (1.3.0): his mouth moves when he speaks, and he stays out of the crowd's reactions. Crowds applaud
   instead of the war cheer (that looked like waving an invisible banner).
+- Realmforge (1.3.0, optional): founding your realm, conquering or negotiating cities, becoming Jarl, plundering,
+  executing or pardoning prisoners and changing taxes count as deeds in that hold. In holds you rule, people greet
+  you as their Jarl and the guards salute. Realmforge reads your standing there for how content the people are.
 - Thane of Whiterun (1.2.3) counts as soon as Balgruuf names you Thane at the end of Dragon Rising.
 - Feeding as a vampire (1.2.2) only counts as seen when someone other than your victim is close enough to watch.
 - Greetings (1.2.2): only people within about 10 metres walk over; guards, traders and anyone further away greet you
