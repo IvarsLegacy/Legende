@@ -46,7 +46,8 @@ namespace LegendeAPI
 	//   taxes_raised, taxes_lowered (only when the player changes them; amount = the new level)
 	// Papyrus: Int LGD_Core.RecordActIn(String act, Float amount, Int hold)
 	// Who rules a hold: send RulerChanged when it changes and once after every kPostLoadGame for each hold that is not vanilla
-	// (Legende does not save it). Legende then skips its "Jarl's contract" in holds the player rules.
+	// (Legende does not save it). In holds the player rules Legende skips its "Jarl's contract", people greet "my Jarl"
+	// (remarks, GetAddress), the guards salute and the book shows "you are Jarl here".
 	inline constexpr std::uint32_t kRulerChanged = 0x4C475252;  // 'LGRR'
 	struct RulerChanged
 	{

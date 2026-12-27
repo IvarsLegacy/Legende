@@ -67,7 +67,7 @@ def lines():
             out.append({"id": base, "text": text, "group": group, "key": key, "gender": ""})
 
     r = json.loads((ROOT / "data" / "remarks.json").read_text(encoding="utf-8"))
-    for group in ("behavior", "passing", "title", "stories", "dark", "new"):  # "new" was NEW below, now in remarks.json
+    for group in ("behavior", "passing", "title", "stories", "dark", "new", "jarl"):  # jarl: 1.3.1 Realmforge  # "new" was NEW below, now in remarks.json
         v = r.get(group)
         items = v.items() if isinstance(v, dict) else [("all", v)] if isinstance(v, list) else []
         for key, texts in items:

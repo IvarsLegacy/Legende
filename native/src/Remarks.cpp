@@ -24,7 +24,7 @@ namespace LGD::Remarks
 	namespace
 	{
 		using Lines = std::vector<std::string>;
-		std::map<std::string, Lines> g_behavior, g_passing, g_title, g_stories, g_dark, g_new;
+		std::map<std::string, Lines> g_behavior, g_passing, g_title, g_stories, g_dark, g_new, g_jarl;
 		struct Picked { std::string text, voice; };  // voice: id of the recorded line ("" = none)
 		struct VoiceSet
 		{
@@ -245,6 +245,7 @@ namespace LGD::Remarks
 		ReadMap(j, "stories", g_stories);
 		ReadMap(j, "dark", g_dark);
 		ReadMap(j, "new", g_new);
+		ReadMap(j, "jarl", g_jarl);  // Realmforge: people of a hold the player rules
 		spdlog::info("remarks: {} reaction sets, {} passing, {} title tones, {} stories, {} dark", g_behavior.size(), g_passing.size(), g_title.size(), g_stories.size(), g_dark.size());
 		// recorded lines: data/voices.json names them, Data\Sound\Legende\Voice\<folder> holds the files
 		g_voices.clear();
@@ -306,6 +307,9 @@ namespace LGD::Remarks
 			whisper = line.has_value();
 		}
 		auto& c = Engine();
+		const bool greets = b == Behavior::Admire || b == Behavior::Bow || b == Behavior::Salute || b == Behavior::Wave || b == Behavior::Kneel;
+		if (!line && greets && Realm::PlayerRules(l.hold) && std::uniform_real_distribution<float>(0, 1)(g_rng) < 0.6f)
+			line = PickLine("jarl", g_jarl, "all");  // Realmforge: you rule this hold
 		const std::string title = WornTitle(c);
 		if (!line && !title.empty() && (b == Behavior::Admire || b == Behavior::Bow || b == Behavior::Salute || b == Behavior::Wave || b == Behavior::Kneel) &&
 			std::uniform_real_distribution<float>(0, 1)(g_rng) < 0.5f) {
@@ -339,6 +343,8 @@ namespace LGD::Remarks
 			line = StoryLine(a, l, now, force ? 0.05f : 0.3f);
 			whisper = line.has_value();
 		}
+		if (!line && j.level != Level::Hated && Realm::PlayerRules(l.hold) && std::uniform_real_distribution<float>(0, 1)(g_rng) < 0.5f)
+			line = PickLine("jarl", g_jarl, "all");  // Realmforge: you rule this hold
 		const std::string title = WornTitle(c);
 		const bool knows = j.familiarity > 2.0f || j.level == Level::Liked || j.level == Level::Admired || j.level == Level::Worshipped;
 		if (!line && !title.empty() && knows && j.level != Level::Hated && std::uniform_real_distribution<float>(0, 1)(g_rng) < 0.5f) {

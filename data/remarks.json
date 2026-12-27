@@ -335,6 +335,14 @@
    "I heard what {he} did. Gods."
   ]
  },
+ "jarl": {
+  "all": [
+   "My Jarl.",
+   "Hail, my Jarl!",
+   "Make way for the Jarl!",
+   "Long may you rule, my Jarl."
+  ]
+ },
  "new": {
   "property": [
    "{He} owns half the market, you know.",

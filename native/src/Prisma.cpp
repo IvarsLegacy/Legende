@@ -320,7 +320,8 @@ namespace LGD::Book
 				auto r = GoRow(grp, "Standing", "goto:standing", "-100 to +100. Rises when people here hear of good deeds.", Signed(s));
 				r["a"] = StandingWord(s);
 				r["lvl"] = StandingWord(s);
-				if (IsThaneOf(here)) r["b"] = "you are Thane here";
+				if (Realm::PlayerRules(here)) r["b"] = "you are Jarl here";  // Realmforge
+				else if (IsThaneOf(here)) r["b"] = "you are Thane here";
 				r["bar"] = s;
 				rows.push_back(r);
 				if (c.settings.gameEffects) {

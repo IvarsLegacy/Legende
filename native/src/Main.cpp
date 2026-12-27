@@ -62,6 +62,7 @@ namespace
 		std::scoped_lock l(Lock());
 		auto L = ListenerOf(a);
 		auto j = Engine().Judge(L, PersonalOf(a), PlayerAppearance(), Now());
+		if (Realm::PlayerRules(L.hold) && j.level != Level::Hated) return Tr("my Jarl");  // Realmforge: you rule this hold
 		return Engine().AddressFor(j, L, Now()).c_str();
 	}
 	// what this NPC heard about you, as one line for dialogue/menu
