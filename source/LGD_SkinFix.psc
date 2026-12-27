@@ -39,9 +39,22 @@ Event OnInit()
 	EndWhile
 	player.QueueNiNodeUpdate()
 	If removed > 0
-		Debug.Notification("Legende: body textures repaired (" + removed + " broken entries removed).")
+		Note("Legende: body textures repaired ({} broken entries removed).", removed)
 	Else
-		Debug.Notification("Legende: body textures are fine, nothing to repair.")
+		Note("Legende: body textures are fine, nothing to repair.")
 	EndIf
 	Stop()
 EndEvent
+
+; 1.3.0: translated notification (falls back to English without LegendeCore.dll)
+Function Note(String asText, String asArg = "") Global
+	String t = LGD_Core.Translate(asText, asArg)
+	If t == ""
+		t = asText
+		Int i = StringUtil.Find(t, "{}")
+		If i >= 0
+			t = StringUtil.Substring(t, 0, i) + asArg + StringUtil.Substring(t, i + 2)
+		EndIf
+	EndIf
+	Debug.Notification(t)
+EndFunction

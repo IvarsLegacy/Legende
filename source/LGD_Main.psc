@@ -195,15 +195,15 @@ Function LetterEffect(String asKind, Int aiAmount, Form akForm) Global
 		pc.AddItem(Game.GetFormFromFile(0x0C0404, "Skyrim.esm"))
 	ElseIf asKind == "bounty_reach"    ; SR_Note_OnRead_AddBountyReach
 		reach.SetCrimeGoldViolent(aiAmount)
-		Debug.Notification("There is a bounty of " + aiAmount + " septims on your head in the Reach.")
+		Note("There is a bounty of {} septims on your head in the Reach.", aiAmount)
 	ElseIf asKind == "bounty_reach_clear"  ; SR_Note_OnRead_ClearBountyReach
 		reach.SetCrimeGold(0)         ; both kinds: the betrayal letter's bounty is a violent one
 		reach.SetCrimeGoldViolent(0)
-		Debug.Notification("Your bounty in the Reach has been lifted.")
+		Note("Your bounty in the Reach has been lifted.")
 	ElseIf asKind == "curse"           ; SR_Note_AddSpellOnRead_Scr: the hagravens' letter curses its reader
 		(Game.GetFormFromFile(0x023BB6, "Skyrim.esm") as Sound).Play(pc)
 		Utility.Wait(1.0)
-		Debug.Notification("The letter was cursed!")
+		Note("The letter was cursed!")
 		pc.PlayIdle(Game.GetFormFromFile(0x10E812, "Skyrim.esm") as Idle)
 		pc.AddSpell(Game.GetFormFromFile(0x0B8782, "Skyrim.esm") as Spell, false)
 		pc.AddSpell(Game.GetFormFromFile(0x0B877F, "Skyrim.esm") as Spell, false)
@@ -218,4 +218,17 @@ Function LetterEffect(String asKind, Int aiAmount, Form akForm) Global
 			q.SetStage(aiAmount)
 		EndIf
 	EndIf
+EndFunction
+
+; 1.3.0: translated notification (falls back to English without LegendeCore.dll)
+Function Note(String asText, String asArg = "") Global
+	String t = LGD_Core.Translate(asText, asArg)
+	If t == ""
+		t = asText
+		Int i = StringUtil.Find(t, "{}")
+		If i >= 0
+			t = StringUtil.Substring(t, 0, i) + asArg + StringUtil.Substring(t, i + 2)
+		EndIf
+	EndIf
+	Debug.Notification(t)
 EndFunction

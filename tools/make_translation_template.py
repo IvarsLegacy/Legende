@@ -61,6 +61,13 @@ def collect():
                     s = unescape(m.group(1))
                     if text_like(s):
                         add(s, f)
+    # Papyrus notifications (1.3.0): Note("...") in source/*.psc
+    psc = os.path.join(ROOT, 'source')
+    for f in sorted(os.listdir(psc)):
+        if f.endswith('.psc'):
+            for line in open(os.path.join(psc, f), encoding='utf-8'):
+                for m in re.finditer(r'\bNote\("((?:[^"\\]|\\.)*)"', line):
+                    add(m.group(1), f)
     for path in EXTRA:
         for line in open(path, encoding='utf-8'):
             if line.lstrip().startswith('//'):
@@ -75,13 +82,18 @@ def collect():
 def main():
     texts = collect()
     tpl = {
-        "_readme": "Legende translation of the texts inside LegendeCore.dll (F1 menu, Book of Legend rows and settings, "
-                   "notifications). Copy this file to translation.json in the same folder and fill in the values. "
+        "_readme": "Legende translation of the texts inside LegendeCore.dll and its scripts (F1 menu, Book of Legend rows "
+                   "and settings, notifications). Shared translation system of MCM Replacer, Heartbound and Legende: copy "
+                   "this file to Data/SKSE/Plugins/Legende/Translations/<LANG>.json (GERMAN.json, FRENCH.json, ...; or a "
+                   "<LANG>.txt with one 'English<TAB>translation' line per text) and fill in the values. Set _name to the "
+                   "language's own name (shown on MCM Replacer's language switch) and _by to your name. "
                    "An empty value keeps the English text, so new texts after an update simply stay English. "
-                   "Keep every placeholder (%d, %s, %.1f, %%, {}, {:.0f} ...) in the same order, or the line is skipped "
-                   "(see Legende.log). Some texts are pieces of a longer line (\" / week\", \"Expand: \"): keep their "
-                   "spaces. Texts of quests, titles, letters and remarks are in the other files of data/.",
-        "_version": "Legende 1.2.3",
+                   "Keep every %d, %s, %.1f, %%, {}, {:.0f} ... in the same order, or the line is skipped (see Legende.log). "
+                   "Some texts are pieces of a longer line (\" / week\", \"Expand: \"): keep their spaces. "
+                   "Texts of quests, titles, letters and remarks are in the other files of data/.",
+        "_version": "Legende 1.3.0",
+        "_name": "",
+        "_by": "",
     }
     for s, _ in texts:
         tpl[s] = ""

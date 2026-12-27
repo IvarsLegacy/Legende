@@ -732,7 +732,7 @@ Function Outcast(Actor player, Float v, Bool on) Global
 		If !member
 			player.AddToFaction(f)
 			JoinEvil(player, f)
-			Debug.Notification("Your wickedness is known everywhere. The holds see you as an enemy - bandits and their kind as one of their own.")
+			Note("Your wickedness is known everywhere. The holds see you as an enemy - bandits and their kind as one of their own.")
 			Quest q = E(0x809) as Quest
 			If q && !q.IsRunning()
 				q.Start()
@@ -746,7 +746,7 @@ Function Outcast(Actor player, Float v, Bool on) Global
 		LeaveEvil(player, f)
 		player.RemoveFromFaction(f)
 		player.StopCombatAlarm()
-		Debug.Notification("You are no longer seen as an outcast.")
+		Note("You are no longer seen as an outcast.")
 	EndIf
 EndFunction
 
@@ -771,4 +771,17 @@ Function ApplyAll(Bool withHead) Global
 		v = now
 		tries += 1
 	EndWhile
+EndFunction
+
+; 1.3.0: translated notification (falls back to English without LegendeCore.dll)
+Function Note(String asText, String asArg = "") Global
+	String t = LGD_Core.Translate(asText, asArg)
+	If t == ""
+		t = asText
+		Int i = StringUtil.Find(t, "{}")
+		If i >= 0
+			t = StringUtil.Substring(t, 0, i) + asArg + StringUtil.Substring(t, i + 2)
+		EndIf
+	EndIf
+	Debug.Notification(t)
 EndFunction

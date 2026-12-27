@@ -1208,6 +1208,7 @@ namespace LGD::Book
 		Show();
 	}
 	bool IsOpen() { return open; }
+	void Redraw() { if (open) Render(); }
 
 	// test entry (LGD_Core.DebugBook): drives the book like a player would, and logs the page it would draw
 	void Debug(const std::string& cmd)

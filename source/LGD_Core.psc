@@ -3,6 +3,8 @@ Scriptname LGD_Core Hidden
 
 Int Function GetVersion() Global Native
 Float Function GetMoral() Global Native
+; 1.3.0: a text through the translation table (shared translation system); "{}" in it is replaced by asArg
+String Function Translate(String asText, String asArg = "") Global Native
 Float Function GetFame() Global Native
 Bool Function IsOutcast() Global Native
 Int Function GetOverlayPhase() Global Native

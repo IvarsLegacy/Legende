@@ -1,6 +1,7 @@
 // Legende - SKSE entry, Papyrus natives (script LGD_Core), exported C API for Heartbound
 #include "Plugin.h"
 #include "../include/LegendeAPI.h"
+#include "SharedLanguage.h"
 extern "C" __declspec(dllexport) std::uint32_t Legende_RecordActAbout(const char* id, float amount, std::uint32_t about);
 
 #include <spdlog/sinks/basic_file_sink.h>
@@ -89,6 +90,14 @@ namespace
 		if (k == "firsttrust") return m.firstTrust;
 		return m.weight;
 	}
+	// 1.3.0: Papyrus notifications through the translation table; "{}" in the text takes asArg (after translating)
+	RE::BSFixedString Translate(SFT*, RE::BSFixedString asText, RE::BSFixedString asArg)
+	{
+		std::string t = Tr(std::string(asText.c_str()));
+		if (auto i = t.find("{}"); i != std::string::npos) t.replace(i, 2, asArg.c_str());
+		return t;
+	}
+
 	RE::BSFixedString GetTitle(SFT*)
 	{
 		std::scoped_lock l(Lock());
@@ -518,6 +527,7 @@ namespace
 		vm->RegisterFunction("GetHeadline", S, GetHeadline);
 		vm->RegisterFunction("GetRelationshipMod", S, GetRelationshipMod);
 		vm->RegisterFunction("GetTitle", S, GetTitle);
+		vm->RegisterFunction("Translate", S, Translate);
 		vm->RegisterFunction("GetUnlockedTitles", S, GetUnlockedTitles);
 		vm->RegisterFunction("SetTitle", S, SetTitle);
 		vm->RegisterFunction("BuyTitle", S, BuyTitle);
@@ -592,6 +602,7 @@ namespace
 	void OnMessage(SKSE::MessagingInterface::Message* m)
 	{
 		if (m->type == SKSE::MessagingInterface::kDataLoaded) {
+			LoadTranslation();  // again: the game's sLanguage is surely known now (MCM Replacer, if there, also sends 'LANG')
 			LoadSettings();
 			LoadData();
 			Integr::Init();
@@ -764,12 +775,18 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	// messages from other plugins (Heartbound): LegendeAPI.h
 	SKSE::GetMessagingInterface()->RegisterListener(nullptr, [](SKSE::MessagingInterface::Message* m) {
+		// MCM Replacer's language switch (SharedLanguage.h): always on the main thread
+		if (m && m->type == SharedLanguage::kMessageType && m->data && m->sender && std::string_view(m->sender) == SharedLanguage::kSender) {
+			LGD::ApplyLanguage(std::string(static_cast<const char*>(m->data), strnlen(static_cast<const char*>(m->data), m->dataLen)));
+			LGD::Book::Redraw();
+			return;
+		}
 		if (!m || m->type != LegendeAPI::kGiveDrink || !m->data || m->dataLen < sizeof(LegendeAPI::GiveDrink)) return;
 		const auto g = *static_cast<const LegendeAPI::GiveDrink*>(m->data);
 		SKSE::GetTaskInterface()->AddTask([g] {
 			LGD::Drunk::GiveDrink(RE::TESForm::LookupByID<RE::Actor>(g.giver), RE::TESForm::LookupByID<RE::Actor>(g.receiver), g.drink);
 		});
 	});
-	spdlog::info("Legende 1.2.3 loaded (API {}, game {})", kVersion, REL::Module::get().version().string());
+	spdlog::info("Legende 1.3.0 loaded (API {}, game {})", kVersion, REL::Module::get().version().string());
 	return true;
 }

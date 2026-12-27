@@ -86,8 +86,10 @@ namespace LGD
 	void MirrorGreetingGlobals(RE::PlayerCharacter* pc);  // LegendeStimmen.esp state globals
 	extern bool g_ignoreDeaths;  // Legende.ini [Debug] IgnoreDeaths: skip every death (crash hunting)
 	void Notify(const std::string& text);
-	// Translate.cpp: Data/SKSE/Plugins/Legende/translation.json (English text -> translation), loaded at plugin load
-	void LoadTranslation();
+	// Translate.cpp: shared translation system (Legende/Translations/<LANG>.txt|json, SKSE/Language.txt, MCM Replacer's
+	// 'LANG' message); the old Legende/translation.json stays a fallback
+	void LoadTranslation();                       // reads the shared setting and applies it
+	void ApplyLanguage(const std::string& setting);  // "AUTO", "ENGLISH", "GERMAN" ... (main thread)
 	bool HasTranslation();
 	const char* Tr(const char* s);
 	std::string Tr(const std::string& s);
@@ -154,6 +156,7 @@ namespace LGD
 		void Open(const std::string& tab = "overview");
 		void OpenEstate(const std::string& propertyId); // sign activated
 		bool IsOpen();
+		void Redraw();                                 // draws the open book again (language switch)
 		void Debug(const std::string& cmd);           // tests: open:<tab> estate:<id> cmd:<lgSend> pad:<act> close dump
 	}
 	// drunkenness (Drunk.cpp)
