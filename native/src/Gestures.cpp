@@ -1,4 +1,4 @@
-// Legende - gestures, facial expressions and small "passing" reactions (data/gestures.json).
+﻿// Legende - gestures, facial expressions and small "passing" reactions (data/gestures.json).
 // The events are Skyrim.esm IDLE animation events: Open/Dynamic Animation Replacer mods that replace those idles
 // show their own animation automatically. Everything here runs on the main thread (inside the ticker task, or an
 // SKSE task for the test calls), never during a loading screen (Animate).
@@ -153,6 +153,7 @@ namespace LGD::Gestures
 			if (a->AsActorState()->GetSitSleepState() != RE::SIT_SLEEP_STATE::kNormal) return false;  // sitting, sleeping, at furniture
 			if (a->IsOnMount() || a->IsInKillMove()) return false;
 			if (HeldInPlace(a)) return false;  // 1.2.3: in an OStim scene, held by Heartbound or another mod
+			if (IsHerald(a)) return false;  // 1.3.0: the herald only cries the news
 			return true;
 		}
 

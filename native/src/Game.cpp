@@ -1,4 +1,4 @@
-// Legende - game adapter: forms, holds, listeners, witnesses, quest queries, settings, data, NPC updates
+﻿// Legende - game adapter: forms, holds, listeners, witnesses, quest queries, settings, data, NPC updates
 #include "Plugin.h"
 
 #include <SimpleIni.h>
@@ -519,6 +519,7 @@ namespace LGD
 		auto one = [&](RE::Actor* a) {
 			if (!a || a == pc || a->IsDead() || !a->Is3DLoaded() || a->IsPlayerTeammate() || a->IsHostileToActor(pc)) { ++nSkip; return; }
 			if (LoadedRecently(a->GetFormID())) { ++nSkip; return; }  // body still being built by OBody / RaceMenu
+			if (IsHerald(a)) { ++nSkip; return; }  // 1.3.0: the herald has his own job (crying the news), no crowd gestures
 			const float dist = a->GetPosition().GetDistance(ppos);
 			if (dist > 3000.0f) { ++nFar; return; }
 			if (!a->GetActorBase() || !a->GetActorBase()->HasApplicableKeywordString("ActorTypeNPC")) { ++nKw; return; }

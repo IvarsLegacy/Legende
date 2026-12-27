@@ -83,6 +83,8 @@ Good to know
   example from OStim Romance) is not a love scene, so nobody laughs at you for it.
 - People another mod is holding in place (an OStim scene, a Heartbound hug or talk) get no gestures or reactions
   from Legende (1.2.3), so nobody breaks away from a hug to wave at you.
+- Town herald (1.3.0): his mouth moves when he speaks, and he stays out of the crowd's reactions. Crowds applaud
+  instead of the war cheer (that looked like waving an invisible banner).
 - Thane of Whiterun (1.2.3) counts as soon as Balgruuf names you Thane at the end of Dragon Rising.
 - Feeding as a vampire (1.2.2) only counts as seen when someone other than your victim is close enough to watch.
 - Greetings (1.2.2): only people within about 10 metres walk over; guards, traders and anyone further away greet you
