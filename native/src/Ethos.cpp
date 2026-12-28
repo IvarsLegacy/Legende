@@ -69,6 +69,36 @@ namespace LGD::Ethos
 			return total;
 		}
 
+		// 1.3.0 (Nexus 28.12., "a stolen item stored in my own chest costs Moral again every time I take it out, down to -500"):
+		// the monitor only compared the stolen count in the player's inventory, so putting an item away and taking it back
+		// looked like a new theft. Now a gain only counts when taking it is a theft in the game's own eyes.
+		bool ForeignOwner(RE::TESForm* owner, RE::PlayerCharacter* pc)
+		{
+			if (!owner || owner == pc || owner == pc->GetActorBase()) return false;
+			if (auto f = owner->As<RE::TESFaction>(); f && pc->IsInFaction(f)) return false;
+			return true;
+		}
+		std::unordered_map<RE::FormID, std::int32_t> g_dropped;  // base object -> stolen items the player dropped this session
+
+		// Was this gain a theft? Pickpocketing, or taking from a container that belongs to someone else (ContainerMenu
+		// "steal" mode, or the container's own owner when another mod such as QuickLoot moves the item without the menu).
+		// Taking back from your own or an unowned chest, a follower, a merchant (BarterMenu) or a script is not.
+		bool GainIsTheft(std::uint32_t from, RE::PlayerCharacter* pc)
+		{
+			if (from == 0) return true;  // from the world: dropped items are settled by g_dropped
+			auto src = RE::TESForm::LookupByID<RE::TESObjectREFR>(from);
+			if (!src) return false;
+			auto ui = RE::UI::GetSingleton();
+			const bool menu = ui && ui->IsMenuOpen(RE::ContainerMenu::MENU_NAME);
+			const auto mode = menu ? RE::ContainerMenu::GetContainerMode() : RE::ContainerMenu::ContainerMode::kLoot;
+			if (src->As<RE::Actor>()) return menu && mode == RE::ContainerMenu::ContainerMode::kPickpocket;
+			if (menu && mode == RE::ContainerMenu::ContainerMode::kSteal) return true;
+			if (menu || (ui && ui->IsMenuOpen(RE::BarterMenu::MENU_NAME))) return false;
+			auto owner = src->GetOwner();
+			if (!owner) if (auto cell = src->GetParentCell()) owner = cell->GetOwner();
+			return ForeignOwner(owner, pc);
+		}
+
 		struct TheftSink : RE::BSTEventSink<RE::TESContainerChangedEvent>
 		{
 			RE::BSEventNotifyControl ProcessEvent(const RE::TESContainerChangedEvent* ev, RE::BSTEventSource<RE::TESContainerChangedEvent>*) override
@@ -85,7 +115,20 @@ namespace LGD::Ethos
 						std::scoped_lock l(g_theftLock);
 						auto& known = g_stolen[ev->baseObj];
 						if (gained && now > known) added = now - known;
+						if (lost && ev->newContainer == 0 && now < known) g_dropped[ev->baseObj] += known - now;
 						known = now;
+						if (added > 0 && ev->oldContainer == 0) {  // picking a dropped stolen item back up is not a new theft
+							auto it = g_dropped.find(ev->baseObj);
+							if (it != g_dropped.end()) {
+								const auto back = (std::min)(added, it->second);
+								added -= back;
+								if ((it->second -= back) <= 0) g_dropped.erase(it);
+							}
+						}
+					}
+					if (added > 0 && !GainIsTheft(ev->oldContainer, pc)) {
+						spdlog::info("theft monitor: {} stolen x{} taken back from {:08X}, not a new theft", ev->baseObj, added, ev->oldContainer);
+						added = 0;
 					}
 					if (added <= 0) return RE::BSEventNotifyControl::kContinue;
 					auto w = Witnesses(pc);
@@ -341,6 +384,7 @@ namespace LGD::Ethos
 		{
 			std::scoped_lock l(g_theftLock);
 			g_stolen.clear();
+			g_dropped.clear();
 			int kinds = 0;
 			if (auto changes = pc ? pc->GetInventoryChanges() : nullptr; changes && changes->entryList)
 				for (auto& e : *changes->entryList) {
