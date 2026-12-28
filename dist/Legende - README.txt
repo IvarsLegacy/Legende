@@ -98,6 +98,9 @@ Good to know
 - German (1.3.0): Legende comes with a German translation of the F1 menu, the Book of Legend and its messages. It
   is used through Polyglot - In-Game Translation Framework (optional): pick the language for Legende in Polyglot's
   menu, it switches right away (only the F1 menu's tab names need a restart). Without Polyglot nothing changes.
+- Book of Legend power (1.3.1): if a start or reset mod (Live Another Life, other alternate starts, skill or spell
+  resets) takes the lesser power away, it comes back after the next loading screen. You can also get it any time
+  in the F1 menu: Legende, Morality, Settings, "Get the Book of Legend power".
 - Translations (1.2.1): the texts built into the DLL (F1 menu, the book's rows and settings, notifications) can be
   translated in SKSE/Plugins/Legende/translation.json. Copy translation.template.json from the same folder, rename it
   and fill in the values; an empty value keeps the English text, so new texts after an update just stay English.
