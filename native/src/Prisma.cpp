@@ -439,7 +439,7 @@ namespace LGD::Book
 		void PageRumours(json& d, Core& c, double now, Hold here)
 		{
 			auto pc = RE::PlayerCharacter::GetSingleton();
-			const int gold = pc ? static_cast<int>(pc->GetGoldAmount()) : 0;
+			const int gold = pc ? ActorGold(pc) : 0;
 			const auto sp = FindSpreader();
 			auto& rows = d["rows"];
 			const auto pend = c.PendingRumours();
@@ -662,7 +662,7 @@ namespace LGD::Book
 				d["sub"] = fmt::format("{} · {}", TypeLabel(p->type), d["sub"].get<std::string>());
 			}
 			auto pc = RE::PlayerCharacter::GetSingleton();
-			const int gold = pc ? static_cast<int>(pc->GetGoldAmount()) : 0;
+			const int gold = pc ? ActorGold(pc) : 0;
 			// a mine's ore pays the miners first: show what is left for the owner, the wages go into the hint
 			const int gross = lvl ? Estates::IncomeWeek(*p) : Estates::IncomeWeek(*p, 3);
 			d["summary"] = json::array({ Card(lvl ? "yours" : "price", lvl ? "yes" : Gold(p->price)),

@@ -43,6 +43,18 @@ namespace LGD
 	void NoteActivatedActor(RE::Actor* a);
 	// 1.2.3 (Nexus via Heartbound 26.12., "the friend started pulling away and doing the Legende wave" during a hug):
 	// someone another mod holds in place - OStim locks scene actors with SetRestrained + SetDontMove, Heartbound holds
+	// 1.3.0 (Nexus crash log, 1.6.640): CommonLib's Actor::GetGoldAmount dereferences the default object "Gold" without a
+	// check and crashed when a mod's DefaultObjectManager override left it empty. Count the gold form (0xF) directly.
+	inline int ActorGold(RE::Actor* a)
+	{
+		if (!a) return 0;
+		static auto gold = RE::TESForm::LookupByID<RE::TESBoundObject>(0xF);
+		if (!gold) return 0;
+		const auto n = a->GetInventoryCounts([](RE::TESBoundObject& o) { return o.GetFormID() == 0xF; }, true);
+		const auto it = n.find(gold);
+		return it != n.end() ? static_cast<int>(it->second) : 0;
+	}
+
 	// talk partners with SetDontMove - gets no gesture and no reaction from Legende.
 	// 1.3.0: the town herald (LegendeWelt.esp 0x8A0, placed by Herald.cpp)
 	inline bool IsHerald(RE::Actor* a)

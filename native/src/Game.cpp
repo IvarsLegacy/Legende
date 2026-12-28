@@ -543,7 +543,7 @@ namespace LGD
 			c.npcLastReaction = R.last;
 			c.playerOutcast = g_core.state.outcast;
 			c.playerThaneHere = IsThaneOf(L.hold) || Realm::PlayerRules(L.hold);  // the guards salute their Jarl too (Realmforge)
-			c.playerGold = static_cast<int>(pc->GetGoldAmount());
+			c.playerGold = ActorGold(pc);
 			c.darkRumour = darkIn(L.hold);
 			c.rumourAttackOk = rumourOk;
 			auto b = g_core.ChooseBehavior(J, L, ap, c);

@@ -121,7 +121,7 @@ namespace LGD::Herald
 		std::scoped_lock l(Lock());
 		if (index < 0 || index >= static_cast<int>(g_offer.size())) return 0;
 		auto pc = RE::PlayerCharacter::GetSingleton();
-		int gold = pc ? static_cast<int>(pc->GetGoldAmount()) : 0;
+		int gold = pc ? ActorGold(pc) : 0;
 		const int before = gold;
 		std::string why;
 		if (!Engine().BuyTitle(g_offer[index], gold, why)) {
@@ -148,7 +148,7 @@ namespace LGD::Herald
 		if (!pc || !base || !pc->Is3DLoaded()) return;
 		std::scoped_lock l(Lock());
 		auto& c = Engine();
-		UpdateOffers(static_cast<int>(pc->GetGoldAmount()));
+		UpdateOffers(ActorGold(pc));
 		if (!c.settings.news && !c.settings.titles) { spdlog::debug("herald: news and titles switched off"); return; }
 		const auto ppos = pc->GetPosition();
 		const double t = Seconds();
