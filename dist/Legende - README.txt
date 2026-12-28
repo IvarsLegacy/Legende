@@ -85,6 +85,8 @@ Good to know
   from Legende (1.2.3), so nobody breaks away from a hug to wave at you.
 - Town herald (1.3.0): his mouth moves when he speaks, and he stays out of the crowd's reactions. Crowds applaud
   instead of the war cheer (that looked like waving an invisible banner).
+- Theft (1.3.0): a stolen item counts once. Putting it into your own chest or any container that is not someone
+  else's, giving it to a follower or dropping it, then taking it back costs no morality again.
 - Realmforge (1.3.0, optional): founding your realm, conquering or negotiating cities, becoming Jarl, plundering,
   executing or pardoning prisoners and changing taxes count as deeds in that hold. In holds you rule, people greet
   you as their Jarl and the guards salute. Realmforge reads your standing there for how content the people are.
