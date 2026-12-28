@@ -1193,7 +1193,7 @@ namespace LGD::Book
 	}
 
 	// the player always has the power (also on old saves)
-	void GivePower(const char* why)
+	int GivePower(const char* why)
 	{
 		auto dh = RE::TESDataHandler::GetSingleton();
 		auto power = dh ? dh->LookupForm<RE::SpellItem>(0x890, kEsp) : nullptr;
@@ -1201,11 +1201,13 @@ namespace LGD::Book
 		static bool missingLogged = false;
 		if (!power || !pc) {
 			if (!missingLogged) { missingLogged = true; spdlog::warn("Book of Legend power: {} not found ({})", power ? "player" : "spell Legende.esp 0x890", why); }
-			return;
+			return -1;
 		}
-		if (pc->HasSpell(power)) return;
+		if (pc->HasSpell(power)) return 0;
 		pc->AddSpell(power);
-		spdlog::info("Book of Legend power given ({}){}", why, pc->HasSpell(power) ? "" : " - but the player still lacks it");
+		const bool has = pc->HasSpell(power);
+		spdlog::info("Book of Legend power given ({}){}", why, has ? "" : " - but the player still lacks it");
+		return has ? 1 : -1;
 	}
 
 	void Init()

@@ -130,6 +130,21 @@ namespace LGD::Ethos
 
 		void __stdcall RenderSettings()
 		{
+			ImGuiT::SeparatorText("Book of Legend");
+			if (ImGuiT::Button("Get the Book of Legend power")) {
+				// 1.3.1: start mods (Live Another Life, Alternate Start variants) or skill/spell reset mods can take the lesser power away
+				SKSE::GetTaskInterface()->AddTask([] {
+					const int r = Book::GivePower("menu button");
+					using Fn = void(const char*, const char*, bool);  // DebugNotification, as Notify() but also with notifications off
+					static REL::Relocation<Fn> note{ RELOCATION_ID(52050, 52933) };
+					note(r > 0 ? Tr("Book of Legend power added. You find it under Magic, Powers.") :
+					                      r == 0 ? Tr("You already have the Book of Legend power. You find it under Magic, Powers.") :
+					                               Tr("The Book of Legend power could not be added. Please send Legende.log."), nullptr, false);
+				});
+			}
+			ImGuiMCP::SameLine();
+			ImGuiT::TextDisabled("(if a start or reset mod took the power away)");
+
 			Toggle("Show transformation, halo and horns", kGOverlay, true);
 			Toggle("Outcast system and headwear", kGSystem, true);
 			Toggle("Overlay on the face", 0x856, true);
