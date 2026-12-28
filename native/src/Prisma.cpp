@@ -1029,6 +1029,28 @@ namespace LGD::Book
 				return RE::BSEventNotifyControl::kContinue;
 			}
 		} g_activate;
+		// 1.3.1: a new game's character creation (race change) can take the power away again after kNewGame gave it
+		// (Nexus report, 1.7): give it back when a race switch completes, the race menu closes or a loading screen ends
+		struct RaceSink : RE::BSTEventSink<RE::TESSwitchRaceCompleteEvent>
+		{
+			RE::BSEventNotifyControl ProcessEvent(const RE::TESSwitchRaceCompleteEvent* e, RE::BSTEventSource<RE::TESSwitchRaceCompleteEvent>*) override
+			{
+				if (e && e->subject && e->subject->IsPlayerRef())
+					SKSE::GetTaskInterface()->AddTask([] { GivePower("race switch"); });
+				return RE::BSEventNotifyControl::kContinue;
+			}
+		} g_race;
+		struct PowerMenuSink : RE::BSTEventSink<RE::MenuOpenCloseEvent>
+		{
+			RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* e, RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override
+			{
+				if (e && !e->opening && (e->menuName == RE::RaceSexMenu::MENU_NAME || e->menuName == RE::LoadingMenu::MENU_NAME)) {
+					const char* why = e->menuName == RE::RaceSexMenu::MENU_NAME ? "race menu closed" : "loading screen";
+					SKSE::GetTaskInterface()->AddTask([why] { GivePower(why); });
+				}
+				return RE::BSEventNotifyControl::kContinue;
+			}
+		} g_powerMenu;
 	}
 
 	namespace
@@ -1171,12 +1193,19 @@ namespace LGD::Book
 	}
 
 	// the player always has the power (also on old saves)
-	void GivePower()
+	void GivePower(const char* why)
 	{
 		auto dh = RE::TESDataHandler::GetSingleton();
 		auto power = dh ? dh->LookupForm<RE::SpellItem>(0x890, kEsp) : nullptr;
 		auto pc = RE::PlayerCharacter::GetSingleton();
-		if (power && pc && !pc->HasSpell(power)) pc->AddSpell(power);
+		static bool missingLogged = false;
+		if (!power || !pc) {
+			if (!missingLogged) { missingLogged = true; spdlog::warn("Book of Legend power: {} not found ({})", power ? "player" : "spell Legende.esp 0x890", why); }
+			return;
+		}
+		if (pc->HasSpell(power)) return;
+		pc->AddSpell(power);
+		spdlog::info("Book of Legend power given ({}){}", why, pc->HasSpell(power) ? "" : " - but the player still lacks it");
 	}
 
 	void Init()
@@ -1184,7 +1213,9 @@ namespace LGD::Book
 		if (auto h = RE::ScriptEventSourceHolder::GetSingleton()) {
 			h->AddEventSink<RE::TESSpellCastEvent>(&g_cast);
 			h->AddEventSink<RE::TESActivateEvent>(&g_activate);
+			h->AddEventSink<RE::TESSwitchRaceCompleteEvent>(&g_race);
 		}
+		if (auto ui = RE::UI::GetSingleton()) ui->AddEventSink<RE::MenuOpenCloseEvent>(&g_powerMenu);
 		// [Book] UIHost = auto (Prisma UI if installed, else Magelight UI) | prisma | magelight
 		std::string host = "auto";
 		{

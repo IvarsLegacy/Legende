@@ -644,7 +644,7 @@ namespace
 			SweepQuests(true);  // quests finished before installing Legende
 			LogThanes();
 			Ethos::OnGameStart();
-			Book::GivePower();
+			Book::GivePower(m->type == SKSE::MessagingInterface::kNewGame ? "new game" : "save loaded");
 			Estates::OnLoad();
 			Drunk::OnLoad();
 			Forsworn::OnLoad();
@@ -653,7 +653,7 @@ namespace
 			SettleAfterLoad();
 			ResetTransient();
 			Ethos::OnGameStart();
-			Book::GivePower();
+			Book::GivePower(m->type == SKSE::MessagingInterface::kNewGame ? "new game" : "save loaded");
 			Estates::OnLoad();
 			Drunk::OnLoad();
 			Forsworn::OnLoad();

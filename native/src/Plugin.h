@@ -171,7 +171,7 @@ namespace LGD
 	namespace Book
 	{
 		void Init();                                   // after data loaded (Prisma UI may be missing)
-		void GivePower();                              // on load / new game
+		void GivePower(const char* why = "game load");  // on load / new game, race switch, race menu, loading screens
 		void Open(const std::string& tab = "overview");
 		void OpenEstate(const std::string& propertyId); // sign activated
 		bool IsOpen();
