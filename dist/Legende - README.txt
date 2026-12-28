@@ -90,6 +90,8 @@ Good to know
 - Realmforge (1.3.0, optional): founding your realm, conquering or negotiating cities, becoming Jarl, plundering,
   executing or pardoning prisoners and changing taxes count as deeds in that hold. In holds you rule, people greet
   you as their Jarl and the guards salute. Realmforge reads your standing there for how content the people are.
+- Aetherium Forge Destroys Items (1.3.1, optional): an artifact you destroy in the Aetherium Forge becomes a deed
+  of your legend, with the faith, law and dependability values AFDI gives Skyrim Reputation.
 - Thane of Whiterun (1.2.3) counts as soon as Balgruuf names you Thane at the end of Dragon Rising.
 - Feeding as a vampire (1.2.2) only counts as seen when someone other than your victim is close enough to watch.
 - Greetings (1.2.2): only people within about 10 metres walk over; guards, traders and anyone further away greet you
