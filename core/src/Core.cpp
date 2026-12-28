@@ -480,7 +480,7 @@ namespace Legende
 		return AddDeed(std::move(d));
 	}
 
-	std::uint32_t Core::RecordAct(const std::string& actId, double now, Hold where, const std::vector<std::uint32_t>& witnesses, float amount)
+	std::uint32_t Core::RecordAct(const std::string& actId, double now, Hold where, const std::vector<std::uint32_t>& witnesses, float amount, const Axes* axes)
 	{
 		auto* r = data.Act(actId);
 		if (!r) return 0;
@@ -502,7 +502,7 @@ namespace Legende
 			if (actId == "temple_donation") d.moral = std::min(25.0f, amount / 100.0f);
 			// the -3 of the theft itself comes from RecordTheft (ETHOS); being caught only adds weight for valuable loot
 			if (actId == "theft") d.moral = -std::min(12.0f, std::floor(amount / 200.0f));
-			d.axes = r->axes;
+			d.axes = axes ? *axes : r->axes;
 		}
 		if (r->news && settings.news) {
 			d.news = *r->news;

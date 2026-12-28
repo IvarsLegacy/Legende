@@ -47,7 +47,8 @@ namespace LGD::UI
 				{ "best_friend", "A best friend speaks for you" }, { "friend_praise", "Friends speak well of you" }, { "friendship_ended", "Ended a friendship" },
 				{ "friend_betrayed", "Betrayed a friend" }, { "partner_neglected", "Neglected a partner" },
 				{ "public_indecency", "Public indecency" }, { "sexual_assault", "Sexual assault" }, { "drunk_in_public", "Drunk in public" },
-				{ "drink_given", "Bought a round" }, { "brothel_opened", "Opened a brothel" }, { "rumour_praise", "Paid for a good word" } };
+				{ "drink_given", "Bought a round" }, { "brothel_opened", "Opened a brothel" }, { "rumour_praise", "Paid for a good word" },
+				{ "artifact_destroyed", "Destroyed an artifact in the Aetherium Forge" } };
 			for (auto& [id, label] : k)
 				if (d.key == id) return Tr(label);
 			return d.key;

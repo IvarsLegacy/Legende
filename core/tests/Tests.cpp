@@ -426,6 +426,18 @@ int main(int argc, char** argv)
 				"band %d, halved %d/%d (standing %.1f, deeds %zu)", full.barterBand, full.barterHalved, half.barterHalved, g.HoldStanding(Hold::WR, 40.0), g.state.deeds.size());
 			CHECK(std::fabs((half.barterBuyMult - 1.0f) * 2.0f - (full.barterBuyMult - 1.0f)) < 0.001f, "buy %.3f -> %.3f (half the discount)", full.barterBuyMult, half.barterBuyMult);
 		}
+		{  // 1.3.1 AFDI: an artifact destroyed in the Aetherium Forge, with AFDI's own Reputation values or the act's
+			Core f = base;
+			Axes afdi; afdi.aedric = 5; afdi.law = -1; afdi.dependability = 2;
+			const auto a0 = f.TotalAxes();
+			CHECK(f.RecordAct("artifact_destroyed", 7.0, Hold::RI, {}, 0, &afdi) != 0, "AFDI deed recorded");
+			const auto a1 = f.TotalAxes();
+			CHECK(std::fabs(a1.aedric - a0.aedric - 5) < 0.01f && std::fabs(a1.law - a0.law + 1) < 0.01f && std::fabs(a1.dependability - a0.dependability - 2) < 0.01f,
+				"AFDI's values used: aedric %.1f law %.1f dep %.1f", a1.aedric - a0.aedric, a1.law - a0.law, a1.dependability - a0.dependability);
+			CHECK(f.state.deeds.back().news.topics == std::vector<std::string>{ "daedra" } && f.state.deeds.back().news.isNews(), "it is a daedra story");
+			f.RecordAct("artifact_destroyed", 7.5, Hold::RI, {});
+			CHECK(std::fabs(f.TotalAxes().aedric - a1.aedric - 2) < 0.01f, "without AFDI's values the act's own: %.1f", f.TotalAxes().aedric - a1.aedric);
+		}
 		{  // 1.2.1 fair landlord: low rent +1 morality (+1 more from dependability), praised in the hold, once a day
 			Core f = base;
 			const float m0 = f.Moral();

@@ -276,6 +276,7 @@ namespace LGD
 	}
 	// optional OStim / SexLab: love scenes with the player (Intimacy.cpp)
 	namespace Intimacy { void Init(); }
+	namespace Afdi { void Init(); }  // 1.3.1 Aetherium Forge Destroys Items: artifacts destroyed in the forge are deeds
 	namespace Herald { void Load(const std::string& dataFolder); void Tick(); bool Near(); int Buy(int index); }
 
 	// ETHOS takeover (Ethos.cpp, Menu.cpp). Legende.esp keeps ETHOS's records at ETHOS id + 0x40.

@@ -411,7 +411,8 @@ namespace Legende
 		// Checks a quest's branches; when one matches and the quest was not yet counted, records it. Returns deed id or 0.
 		std::uint32_t CheckQuest(const std::string& edid, const GameQuery& q, double now, Hold where = Hold::None);
 		std::uint32_t RecordKill(const KillInfo& k, double now);
-		std::uint32_t RecordAct(const std::string& actId, double now, Hold where, const std::vector<std::uint32_t>& witnesses, float amount = 0);
+		std::uint32_t RecordAct(const std::string& actId, double now, Hold where, const std::vector<std::uint32_t>& witnesses, float amount = 0,
+		                        const Axes* axes = nullptr);  // axes: instead of the act's own (1.3.1 AFDI: its per-artifact values)
 		// ShadowMask: a guard saw the player take the mask off - the outlaw's deeds become the player's, and that is news
 		int           UnmaskOutlaw(double now, Hold where, const std::vector<std::uint32_t>& witnesses);
 		// ETHOS theft monitor: items taken that belong to someone else (seen or not). One theft = one pickup event.

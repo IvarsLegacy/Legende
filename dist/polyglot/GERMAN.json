@@ -701,5 +701,6 @@
  "(if a start or reset mod took the power away)": "(falls eine Start- oder Reset-Mod die Kraft entfernt hat)",
  "Book of Legend power added. You find it under Magic, Powers.": "Kraft „Buch der Legende“ erhalten. Du findest sie unter Magie, Kräfte.",
  "You already have the Book of Legend power. You find it under Magic, Powers.": "Du hast die Kraft „Buch der Legende“ schon. Du findest sie unter Magie, Kräfte.",
- "The Book of Legend power could not be added. Please send Legende.log.": "Die Kraft „Buch der Legende“ konnte nicht vergeben werden. Bitte Legende.log schicken."
+ "The Book of Legend power could not be added. Please send Legende.log.": "Die Kraft „Buch der Legende“ konnte nicht vergeben werden. Bitte Legende.log schicken.",
+ "Destroyed an artifact in the Aetherium Forge": "Ein Artefakt in der Ätherium-Schmiede zerstört"
 }

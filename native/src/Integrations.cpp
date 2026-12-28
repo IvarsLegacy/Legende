@@ -53,6 +53,7 @@ namespace LGD::Integr
 			Add("ETHOS", "ETHOS (conflict warning)", "ETHOS.esp", "Legende has its own morality system: you are told to disable ETHOS, or morality counts twice.");
 			Add("ImmersiveSpeechcraft", "Immersive Speechcraft", "Immersive Speechcraft.esp", "Robbing, begging, gifts, insults and tricks in its dialogue count as deeds.");
 			Add("EconomyOverhaul", "Economy Overhaul", "EconomyOverhaulandSpeechcraftImprovements.esp", "Its haggling perks already move prices: Legende's price band is halved and the total kept within limits.");
+			Add("AFDI", "Aetherium Forge Destroys Items", "Aetherium Forge Destroys Items.esp", "Destroying an artifact in the Aetherium Forge counts as a deed, with the reputation values AFDI gives it.");
 			// one switch per other mod that data/modlinks.json and data/quests_mods.json know
 			auto plugins = ModLinks::Plugins();
 			{ std::scoped_lock l(Lock()); for (auto& q : Engine().data.quests) if (!q.plugin.empty()) plugins.push_back(q.plugin); }
