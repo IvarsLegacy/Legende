@@ -90,6 +90,8 @@ Good to know
 - Realmforge (1.3.0, optional): founding your realm, conquering or negotiating cities, becoming Jarl, plundering,
   executing or pardoning prisoners and changing taxes count as deeds in that hold. In holds you rule, people greet
   you as their Jarl and the guards salute. Realmforge reads your standing there for how content the people are.
+- No greetings from far away (1.3.2, Nexus report): reputation greetings used as idle chatter are only spoken
+  when you are close by.
 - Aetherium Forge Destroys Items (1.3.1, optional): an artifact you destroy in the Aetherium Forge becomes a deed
   of your legend, with the faith, law and dependability values AFDI gives Skyrim Reputation.
 - Thane of Whiterun (1.2.3) counts as soon as Balgruuf names you Thane at the end of Dragon Rising.
