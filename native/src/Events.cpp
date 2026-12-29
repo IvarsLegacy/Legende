@@ -605,8 +605,16 @@ namespace LGD
 					// one of Legende's voiced reputation lines (LegendeStimmen*.esp, SR's greetings): note who said which
 					if (auto info = RE::TESForm::LookupByID(ev->topicInfoFormID); info && info->GetFile(0)) {
 						const std::string_view file = info->GetFile(0)->GetFilename();
-						if (file.starts_with("LegendeStimmen"))
-							spdlog::info("voiced line: {} says {:08X} ({})", ev->speakerRef->GetDisplayFullName(), ev->topicInfoFormID, file);
+						if (file.starts_with("LegendeStimmen")) {
+							// 1.3.2: kind of line and distance to the player (Idle lines must be near since the Nexus report)
+							auto ti = info->As<RE::TESTopicInfo>();
+							auto tp = ti ? ti->parentTopic : nullptr;
+							const int sub = tp ? static_cast<int>(tp->data.subtype.get()) : -1;
+							auto pc = RE::PlayerCharacter::GetSingleton();
+							const float dist = pc ? ev->speakerRef->GetPosition().GetDistance(pc->GetPosition()) : -1.0f;
+							spdlog::info("voiced line: {} says {:08X} ({}), {} at {:.0f} units", ev->speakerRef->GetDisplayFullName(), ev->topicInfoFormID, file,
+								sub == static_cast<int>(RE::DIALOGUE_DATA::Subtype::kIdle) ? "idle" : sub == static_cast<int>(RE::DIALOGUE_DATA::Subtype::kHello) ? "hello" : "other", dist);
+						}
 						else
 							spdlog::debug("topic: {} says {:08X} ({})", ev->speakerRef->GetDisplayFullName(), ev->topicInfoFormID, file);
 					}
