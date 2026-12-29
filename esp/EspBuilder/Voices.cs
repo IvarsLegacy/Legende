@@ -121,6 +121,8 @@ static class Voices
     const uint TiredShared = 0x5E951E;   // SR's "You look tired." (the new shared line goes into the same topic)
     const uint ExclusionList = 0x2B90E8;
     static readonly FormKey idleSalute = new(ModKey.FromNameAndExtension("Skyrim.esm"), 0x0B240C);
+    static readonly FormKey playerRef = new(ModKey.FromNameAndExtension("Skyrim.esm"), 0x000014);
+    const float IdleNear = 300f;  // units (~4 m): Idle lines only this close to the player
     static ISkyrimModDisposableGetter imp = null!;
     static ModKey impKey;
     static Dictionary<FormKey, IMajorRecordGetter> impByKey = null!;
@@ -507,7 +509,7 @@ static class Voices
         }
         // ---- copy topics and infos, voice rename list
         var voiceMap = new List<(Dictionary<string, List<(string f, Match m)>> files, string oldId, string newBase)>();
-        int unlinked = 0, saluted = 0, sriData = 0;
+        int unlinked = 0, saluted = 0, sriData = 0, idleNear = 0;
         foreach (var t in topics)
         {
             var nt = (DialogTopic)t.Duplicate(lmap[t.FormKey]);
@@ -527,6 +529,15 @@ static class Voices
                 nr.Conditions.Clear();
                 var where = $"{t.EditorID}/{r.FormKey.ID:X6}";
                 nr.Conditions.AddRange(Rewrite(Source(r.FormKey, r.Conditions, where), where));
+                if (t.Subtype == DialogTopic.SubtypeEnum.Idle)
+                {   // 1.3.1 (Nexus 25./29.12.): Idle lines are said unprompted, from any distance and right after a cell
+                    // loads; SR's reuse greetings like "Can I help you?", so people seemed to address the player from far away.
+                    // Only near the player now. First and without OR, so it is ANDed with SR's OR groups.
+                    var d = new GetDistanceConditionData { RunOnType = Condition.RunOnType.Subject };
+                    d.Target.Link.SetTo(playerRef);
+                    nr.Conditions.Insert(0, new ConditionFloat { CompareOperator = CompareOperator.LessThan, ComparisonValue = IdleNear, Data = d });
+                    idleNear++;
+                }
                 nr.VirtualMachineAdapter = Fragment(r, fullTopic);
                 if (Salute.Contains(r.FormKey.ID))
                     foreach (var resp in nr.Responses)
@@ -602,6 +613,7 @@ static class Voices
         report.Add($"   conditions: reputation->faction rank {repl}, keyword->global {kwRepl}, vampire->VampireStatus {vampRepl}, dropped {dropped}; removed links to other SR topics {unlinked}; leftover SR links {left}");
         report.Add($"   fragments: {string.Join(", ", frag.Select(kv => $"{kv.Key} {kv.Value}"))}; voice files copied {copied}, voiced infos without SR audio {silent}");
         report.Add($"   SRI: salute responses {saluted}, emotion / tired-line changes {sriData}, new tired line {(tiredKey is FormKey tkr ? $"0x{tkr.ID:X} in {tiredHolder!.EditorID}" : "-")}");
+        report.Add($"   Idle lines only within {IdleNear} units of the player: {idleNear}"); Console.WriteLine($"{Path.GetFileName(plugin)}: idle lines limited to {IdleNear} units: {idleNear}");
         return left == 0 ? 0 : 1;
     }
 }
