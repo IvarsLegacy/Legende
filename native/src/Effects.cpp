@@ -125,6 +125,10 @@ namespace LGD
 		CheckDungeonCleared(pc);
 		// 1.3.3: also while an Adventurers Guild crest stamp gives its own discount in this hold, so the two do not stack
 		c.settings.barterShared = Integr::PluginOn("EconomyOverhaulandSpeechcraftImprovements.esp") || Guild::StampDiscount();
+		if (static bool was = false; was != c.settings.barterShared) {
+			was = c.settings.barterShared;
+			spdlog::info("prices: Legende's band {} (another mod's discount {})", was ? "halved" : "full", was ? "applies here" : "does not apply");
+		}
 		const auto e = c.Effects(HoldOfRef(pc), Now());   // all neutral when the module is off
 		const bool on = c.settings.gameEffects;
 		ApplyAV(pc, RE::ActorValue::kSpeech, "speech", on ? e.speechBonus + (hooded ? 0.0f : e.speechPenalty) : 0.0f);
