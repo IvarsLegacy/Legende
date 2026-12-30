@@ -486,7 +486,6 @@
  "Pay a bard, innkeeper or beggar to spread your version of a story.": "Bezahl einen Barden, Wirt oder Bettler, damit er deine Version einer Geschichte verbreitet.",
  "{} dark": "{} dunkle",
  "Buying prices": "Einkaufspreise",
- "Your standing, at half strength: Economy Overhaul's haggling perks move prices too.": "Dein Ansehen, mit halber Stärke: Die Feilsch-Perks von Economy Overhaul ändern die Preise auch.",
  "Merchants ask more or less, depending on your standing.": "Händler verlangen mehr oder weniger, je nach deinem Ansehen.",
  "Selling prices": "Verkaufspreise",
  "This much more or less merchants pay you.": "So viel mehr oder weniger zahlen dir Händler.",
@@ -702,5 +701,14 @@
  "Book of Legend power added. You find it under Magic, Powers.": "Kraft „Buch der Legende“ erhalten. Du findest sie unter Magie, Kräfte.",
  "You already have the Book of Legend power. You find it under Magic, Powers.": "Du hast die Kraft „Buch der Legende“ schon. Du findest sie unter Magie, Kräfte.",
  "The Book of Legend power could not be added. Please send Legende.log.": "Die Kraft „Buch der Legende“ konnte nicht vergeben werden. Bitte Legende.log schicken.",
- "Destroyed an artifact in the Aetherium Forge": "Ein Artefakt in der Ätherium-Schmiede zerstört"
+ "Destroyed an artifact in the Aetherium Forge": "Ein Artefakt in der Ätherium-Schmiede zerstört",
+ "Joined the Adventurers Guild": "Der Abenteurergilde beigetreten",
+ "Adventurers Guild: Rank D": "Abenteurergilde: Rang D",
+ "Adventurers Guild: Rank C": "Abenteurergilde: Rang C",
+ "Adventurers Guild: Rank B": "Abenteurergilde: Rang B",
+ "Adventurers Guild: Rank A": "Abenteurergilde: Rang A",
+ "Adventurers Guild: Rank S": "Abenteurergilde: Rang S",
+ "Earned a hold's crest on the Guild Card": "Das Wappen eines Fürstentums auf der Gildenkarte erhalten",
+ "Your party passed the Golden Hand": "Deine Gruppe hat die Goldene Hand überholt",
+ "Your standing, at half strength: another discount works here too (Economy Overhaul's haggling perks or an Adventurers Guild crest stamp).": "Dein Ansehen, halb so stark: Hier wirkt schon ein anderer Rabatt (die Feilsch-Perks von Economy Overhaul oder ein Wappenstempel der Abenteurergilde)."
 }

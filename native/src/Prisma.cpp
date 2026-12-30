@@ -502,7 +502,7 @@ namespace LGD::Book
 				rows.push_back(GoRow("", "Rumours", "sub:rumours", "Pay a bard, innkeeper or beggar to spread your version of a story.",
 					dark.empty() ? std::string("") : TrF("{} dark", dark.size())));
 			}
-			add("Buying prices", pct(e.barterBuyMult), e.barterHalved ? "Your standing, at half strength: Economy Overhaul's haggling perks move prices too."
+			add("Buying prices", pct(e.barterBuyMult), e.barterHalved ? "Your standing, at half strength: another discount works here too (Economy Overhaul's haggling perks or an Adventurers Guild crest stamp)."
 				: "Merchants ask more or less, depending on your standing.");
 			add("Selling prices", pct(e.barterSellMult), "This much more or less merchants pay you.");
 			add("Speech", Signed(e.speechBonus + e.speechPenalty), "Fame opens doors. A hood also hides a good name.");

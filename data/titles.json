@@ -910,6 +910,30 @@
    },
    "note": "OStim/SexLab, optional (Intimacy.cpp): verheiratet, zehnmal mit dem eigenen Ehepartner, nie fremdgegangen",
    "nameDe": "Der / Die Treue"
+  },
+  {
+   "id": "ag_rank_a",
+   "name": "A-Rank Adventurer",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "ag_rank": 5
+    }
+   },
+   "nameDe": "Abenteurer vom Rang A"
+  },
+  {
+   "id": "ag_rank_s",
+   "name": "S-Rank Adventurer",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "ag_rank": 6
+    }
+   },
+   "nameDe": "Abenteurer vom Rang S"
   }
  ]
 }

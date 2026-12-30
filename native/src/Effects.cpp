@@ -123,7 +123,8 @@ namespace LGD
 		UpdateSkills(pc);
 		UpdateSides(pc);
 		CheckDungeonCleared(pc);
-		c.settings.barterShared = Integr::PluginOn("EconomyOverhaulandSpeechcraftImprovements.esp");
+		// 1.3.3: also while an Adventurers Guild crest stamp gives its own discount in this hold, so the two do not stack
+		c.settings.barterShared = Integr::PluginOn("EconomyOverhaulandSpeechcraftImprovements.esp") || Guild::StampDiscount();
 		const auto e = c.Effects(HoldOfRef(pc), Now());   // all neutral when the module is off
 		const bool on = c.settings.gameEffects;
 		ApplyAV(pc, RE::ActorValue::kSpeech, "speech", on ? e.speechBonus + (hooded ? 0.0f : e.speechPenalty) : 0.0f);

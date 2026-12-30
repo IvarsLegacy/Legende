@@ -636,6 +636,7 @@ namespace
 			Letters::Init();
 			Intimacy::Init();
 			Afdi::Init();
+			Guild::Init();
 			if (auto ui = RE::UI::GetSingleton()) ui->AddEventSink<RE::MenuOpenCloseEvent>(&g_firstGame);
 			spdlog::info("Legende ready");
 		} else if (m->type == SKSE::MessagingInterface::kPostLoadGame) {

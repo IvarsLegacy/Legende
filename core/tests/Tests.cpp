@@ -438,6 +438,18 @@ int main(int argc, char** argv)
 			f.RecordAct("artifact_destroyed", 7.5, Hold::RI, {});
 			CHECK(std::fabs(f.TotalAxes().aedric - a1.aedric - 2) < 0.01f, "without AFDI's values the act's own: %.1f", f.TotalAxes().aedric - a1.aedric);
 		}
+		{  // 1.3.3 Adventurers Guild: rank stories carry no morality; B stays in its hold, A and S travel
+			Core f = base;
+			const float m0 = f.Moral(), fame0 = f.Fame();
+			for (auto id : { "ag_registered", "ag_rank_d", "ag_rank_c", "ag_rank_b", "ag_rank_a", "ag_rank_s", "ag_hold_stamp", "ag_rival_passed" })
+				CHECK(f.RecordAct(id, 8.0, Hold::WR, {}) != 0, "%s recorded", id);
+			CHECK(std::fabs(f.Moral() - m0) < 0.01f, "no morality from guild ranks: %.2f -> %.2f", m0, f.Moral());
+			CHECK(f.Fame() > fame0 + 20.0f, "fame rises: %.1f -> %.1f", fame0, f.Fame());
+			auto deed = [&](const char* k) -> const Deed& { return *std::find_if(f.state.deeds.begin(), f.state.deeds.end(), [&](const Deed& d) { return d.key == k; }); };
+			CHECK(f.Coverage(deed("ag_rank_b"), Hold::WR, 30.0) > 0.0f && f.Coverage(deed("ag_rank_b"), Hold::RI, 60.0) == 0.0f,
+				"rank B: Whiterun %.2f, Riften %.2f", f.Coverage(deed("ag_rank_b"), Hold::WR, 30.0), f.Coverage(deed("ag_rank_b"), Hold::RI, 60.0));
+			CHECK(f.Coverage(deed("ag_rank_s"), Hold::RI, 60.0) > 0.0f, "rank S reaches Riften: %.2f", f.Coverage(deed("ag_rank_s"), Hold::RI, 60.0));
+		}
 		{  // 1.2.1 fair landlord: low rent +1 morality (+1 more from dependability), praised in the hold, once a day
 			Core f = base;
 			const float m0 = f.Moral();

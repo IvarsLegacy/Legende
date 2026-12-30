@@ -54,6 +54,8 @@ namespace LGD::Integr
 			Add("ImmersiveSpeechcraft", "Immersive Speechcraft", "Immersive Speechcraft.esp", "Robbing, begging, gifts, insults and tricks in its dialogue count as deeds.");
 			Add("EconomyOverhaul", "Economy Overhaul", "EconomyOverhaulandSpeechcraftImprovements.esp", "Its haggling perks already move prices: Legende's price band is halved and the total kept within limits.");
 			Add("AFDI", "Aetherium Forge Destroys Items", "Aetherium Forge Destroys Items.esp", "Destroying an artifact in the Aetherium Forge counts as a deed, with the reputation values AFDI gives it.");
+			Add("AdventurersGuild", "Adventurers Guild", "AdventurersGuild.esp", "Guild promotions, hold crest stamps and passing the Golden Hand become stories; a stamp's guild discount and Legende's prices do not stack.");
+			const auto fixed = g_defs.size();
 			// one switch per other mod that data/modlinks.json and data/quests_mods.json know
 			auto plugins = ModLinks::Plugins();
 			{ std::scoped_lock l(Lock()); for (auto& q : Engine().data.quests) if (!q.plugin.empty()) plugins.push_back(q.plugin); }
@@ -62,7 +64,7 @@ namespace LGD::Integr
 					auto name = plugin.substr(0, plugin.find_last_of('.'));
 					Add(plugin, name, plugin, "Houses, shops, inns and quests of this mod count for Legende.");
 				}
-			std::sort(g_defs.begin() + 8, g_defs.end(), [](const Def& a, const Def& b) { return Lower(a.name) < Lower(b.name); });
+			std::sort(g_defs.begin() + static_cast<std::ptrdiff_t>(fixed), g_defs.end(), [](const Def& a, const Def& b) { return Lower(a.name) < Lower(b.name); });
 		}
 	}
 

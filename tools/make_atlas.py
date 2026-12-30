@@ -326,10 +326,11 @@ Legende notices many other mods and counts what you do in them. Each one can be 
 - Economy Overhaul: Legende's price bonus or penalty is halved, because its haggling already moves prices.
 - Shadowmask: behind a mask or a disguise your deeds are not yours, until a guard unmasks you.
 - Aetherium Forge Destroys Items: destroying an artifact in the Aetherium Forge becomes a deed of your legend.
+- Adventurers Guild: every new guild rank becomes a story. Rank E to C is local talk, from rank B the whole hold knows, rank A reaches the neighbouring holds and rank S is told across Skyrim. A hold's crest stamp and your party passing the Golden Hand are stories too, and ranks A and S give you a title. Guild ranks add fame, not morality: the jobs and dungeons behind them already count on their own. Only a rank higher than any before counts, so a recalculated or lowered rank tells nothing new. Where a crest stamp gives you the guild's discount, Legende's price bonus is halved so the two do not stack.
 - Polyglot: lets you play Legende in German or another language and switch right away.
 
 People another mod is holding in place (a scene, a hug, a talk) get no gestures from Legende, so nobody breaks away from a hug to wave at you.
-""", G, tags=["heartbound", "ostim", "sexlab", "realmforge", "polyglot", "compatibility"])
+""", G, tags=["heartbound", "ostim", "sexlab", "realmforge", "adventurers guild", "polyglot", "compatibility"])
 
 # ---------------------------------------------------------------- help
 G = "Help"

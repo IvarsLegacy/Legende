@@ -92,6 +92,12 @@ Good to know
 - Realmforge (1.3.0, optional): founding your realm, conquering or negotiating cities, becoming Jarl, plundering,
   executing or pardoning prisoners and changing taxes count as deeds in that hold. In holds you rule, people greet
   you as their Jarl and the guards salute. Realmforge reads your standing there for how content the people are.
+- Adventurers Guild (1.3.3, optional): every new guild rank becomes a story (from rank B the whole hold knows,
+  rank S is told across Skyrim), so do crest stamps and passing the Golden Hand; ranks A and S give a title. Fame
+  only, no morality, and only a rank higher than any before counts. A crest stamp's discount and Legende's prices
+  do not stack.
+- Former love-scene partners (1.3.3, Nexus report) keep knowing you after they stop following you, and they never
+  gossip about the scenes they shared with you.
 - No greetings from far away (1.3.2, Nexus report): reputation greetings used as idle chatter are only spoken
   when you are close by.
 - Aetherium Forge Destroys Items (1.3.1, optional): an artifact you destroy in the Aetherium Forge becomes a deed

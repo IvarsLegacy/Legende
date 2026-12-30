@@ -48,7 +48,10 @@ namespace LGD::UI
 				{ "friend_betrayed", "Betrayed a friend" }, { "partner_neglected", "Neglected a partner" },
 				{ "public_indecency", "Public indecency" }, { "sexual_assault", "Sexual assault" }, { "drunk_in_public", "Drunk in public" },
 				{ "drink_given", "Bought a round" }, { "brothel_opened", "Opened a brothel" }, { "rumour_praise", "Paid for a good word" },
-				{ "artifact_destroyed", "Destroyed an artifact in the Aetherium Forge" } };
+				{ "artifact_destroyed", "Destroyed an artifact in the Aetherium Forge" },
+				{ "ag_registered", "Joined the Adventurers Guild" }, { "ag_rank_d", "Adventurers Guild: Rank D" }, { "ag_rank_c", "Adventurers Guild: Rank C" },
+				{ "ag_rank_b", "Adventurers Guild: Rank B" }, { "ag_rank_a", "Adventurers Guild: Rank A" }, { "ag_rank_s", "Adventurers Guild: Rank S" },
+				{ "ag_hold_stamp", "Earned a hold's crest on the Guild Card" }, { "ag_rival_passed", "Your party passed the Golden Hand" } };
 			for (auto& [id, label] : k)
 				if (d.key == id) return Tr(label);
 			return d.key;
