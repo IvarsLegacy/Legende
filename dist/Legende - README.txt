@@ -11,6 +11,8 @@ Requirements
 - Angelic Halos and Demonic Horns (meshes and textures for halo and horns)
 - Optional: Prisma UI or Magelight UI (Book of Legend; Legende takes whichever is installed,
   Legende.ini [Book] UIHost = auto | prisma | magelight), SKSE Menu Framework (settings menu)
+- Optional: Mod Atlas shows the in-game guide for Legende (SKSE/Plugins/SkyrimTutorials/Packs/lenceviox-legende.json;
+  without Mod Atlas the file does nothing)
 - Works together with Heartbound: https://www.nexusmods.com/skyrimspecialedition/mods/204498
 
 Do not use together with (Legende replaces them):

@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "id": "lenceviox-legende",
+  "title": "Legende",
+  "version": "1.0.0",
+  "documented_mod_version": "1.3.3",
+  "requires_plugin": "Legende.esp",
+  "articles": [
+    {
+      "id": "overview",
+      "is_overview": true,
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Welcome to Legende",
+      "text": "Skyrim remembers who you are. Legende is a reputation, morality and renown system inspired by Fable. Everything you do is seen, told and retold: some deeds stay rumours, some become legend, and some are never known at all. Your soul changes either way, and so does the way Skyrim treats you.\n\nLegende keeps three values apart, and it helps to understand them early:\n- Morality is what you really are. Every deed counts, even one nobody saw.\n- Fame is how well known you are.\n- Standing is what the people of each hold think of you, based only on what they know.\n\nGetting started is simple:\n- You get the lesser power \"Book of Legend\" automatically. Cast it to open the book with everything about you.\n- Settings live in the book (Settings tab) and in the SKSE Menu Framework (F1, entry \"Legende\"). There is no MCM.\n- Then just play. At the start nobody knows you, so almost nobody reacts. That is intended: reactions, remarks and titles come once your deeds become known.\n\nEvery part of Legende can be switched off on its own, and it works on new and existing saves. The pages below explain each part in more detail.",
+      "tags": [
+        "reputation",
+        "morality",
+        "fame",
+        "fable"
+      ]
+    },
+    {
+      "id": "book-of-legend",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "The Book of Legend",
+      "group": "Getting started",
+      "text": "The Book of Legend is your window into your own story. Cast the lesser power \"Book of Legend\" to open it.\n\nThe main page shows the important things at a glance: your morality, fame, your standing where you are right now, your best and worst hold, property income and the latest news about you. Every row leads to its own page:\n- Standing: what every hold thinks of you.\n- Effects: what your reputation does for you here (prices, speech, sneak, shout), plus rumours you can pay for.\n- Reputation: the finer sides of your name, such as faith, law and dependability.\n- Titles: choose which title you wear.\n- Property: everything you own, income waiting for you, expansions, guards and supply crates.\n- Chronicle: your deeds and who knows about them.\n- Statistics: kills by type, thefts and more.\n- Settings: switches, values and the look of the book.\n\nControls:\n- Controller: D-pad or left stick to move, LB/RB to turn the page, A to choose, B to go back or close.\n- Keyboard and mouse: click to choose, Esc to go back or close.\n\nWhen you click something like \"Buy\" or \"Collect\", the answer appears in the info line at the bottom of the book, for example when you don't have enough gold.\n\nLost the power, for example after an alternate start or a reset mod? It comes back after the next loading screen. You can also get it any time: F1, Legende, Morality, Settings, \"Get the Book of Legend power\".",
+      "tags": [
+        "book",
+        "menu",
+        "controller",
+        "keys"
+      ]
+    },
+    {
+      "id": "settings",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Settings and switches",
+      "group": "Getting started",
+      "text": "Legende is built so you can keep what you like and switch off the rest.\n\nYou find the switches in two places:\n- In the Book of Legend, on the Settings page.\n- In the SKSE Menu Framework: press F1 and open \"Legende\".\n\nEvery module can be turned off on its own: morality, the transformation, outcasts, fame and news, standing, titles, voiced greetings, reactions and gestures, remarks as you pass, attacks over dark rumours, vampire and werewolf rumours, gameplay effects, factions and courier letters, raids on your property, contracts, relationships, gold rewards for kills and the notifications in the top left corner.\n\nUnder \"Other mods\" each supported mod can be switched off separately. You can also tune how strongly people judge your race, how loud the spoken remarks are, and switch property off for the whole of Skyrim or for single towns (handy with city overhauls).\n\nThe look of the book (themes and colours) is chosen in its Settings page too.",
+      "tags": [
+        "settings",
+        "mcm",
+        "f1",
+        "modules"
+      ]
+    },
+    {
+      "id": "three-values",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Morality, fame and standing",
+      "group": "Your reputation",
+      "text": "Legende tracks three things, and they work very differently.\n\nMorality (-500 to +500) is what you really are. Every deed counts, even in secret. It drives the visible change of your body. A murder nobody saw still darkens your soul.\n\nFame (0 to 1000) is how well known you are. It grows with the news of your deeds and does not fade. The more famous you are, the faster news about you travels, and the harder it gets to gain even more.\n\nStanding per hold (-100 to +100) is what the people of Whiterun, Riften, Solstheim and every other hold think of you. It only changes when people there know about a deed, and old deeds slowly fade from memory. So you can be a hero in one hold and hated in the next.\n\nIn short: morality counts everything, fame and standing only count what people know.",
+      "tags": [
+        "morality",
+        "fame",
+        "standing",
+        "hold"
+      ]
+    },
+    {
+      "id": "what-counts",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "What counts as good or evil",
+      "group": "Your reputation",
+      "text": "Almost everything you do leaves a mark on your morality.\n\nKilling:\n- Murdering a peaceful citizen costs a lot, a guard even more. Even a chicken or a fox counts.\n- Bandits, Forsworn, necromancers, monsters, undead and Daedra are good kills (a little each, capped per day). Hagravens, dragon priests and dragons count more.\n- Anyone who attacked you first is not a murder. Kills by your followers and summons count as yours.\n\nCrime:\n- Every theft costs a little, seen or not. Getting caught pickpocketing, assault, trespassing and prison escapes cost too.\n- A stolen item counts once. Storing it in your own chest or giving it to a follower and taking it back costs nothing again.\n\nGood deeds:\n- Temple donations (a lot), gifts to beggars (a little, a few times a day), paying your bounty, clearing dungeons, marriage and notice board jobs.\n\nDark deeds:\n- Cannibalism, feeding as a vampire in front of people and similar acts weigh heavily. Raising the dead only counts when someone sees it.\n\nQuests:\n- Over 200 quests are judged by the choices you make, from Daedric deeds to true heroism.\n\nA short \"Moral +N / -N\" message in the top left tells you how a kill was judged. With gold rewards on, kills also pay a few septims.\n\nPlaying a thief with a good heart? Stealing still counts as a bad deed, but giving to beggars and temples lets you balance it out.",
+      "tags": [
+        "morality",
+        "deeds",
+        "theft",
+        "kill",
+        "donation"
+      ]
+    },
+    {
+      "id": "transformation",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Your body changes",
+      "group": "Your reputation",
+      "text": "Like in Fable, your soul shows on your body, step by step and never as a sudden switch.\n\n- From morality +-100 your skin starts to change: a good soul grows bright filigree, an evil one black-red veins. It gets stronger the further you go.\n- From +-300 a circle appears on the ground in your chosen colour.\n- From +-380 your eyes glow.\n- From +-400 a swarm follows you: butterflies or flies.\n- From +-480 a haze surrounds you.\n- At +480 you get a halo, at -480 horns.\n\nEverything disappears again when your morality drops back below the threshold.\n\nHalo, horns and glowing eyes show even under a hood, so people recognise you by them.\n\nYou can tune or switch off every part (face, body, hands, aura, eye colour, glow, halo and horns): F1, Legende, Morality, Settings.",
+      "tags": [
+        "halo",
+        "horns",
+        "aura",
+        "eyes",
+        "transformation"
+      ]
+    },
+    {
+      "id": "outcast",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Becoming an outcast",
+      "group": "Your reputation",
+      "text": "Sink to morality -400 and you become an outcast.\n\nGuards of every hold, the Legion, the Stormcloaks and Raven Rock attack you on sight, citizens flee, and an angry mob may come for you. On the other hand, bandits, Forsworn, necromancers, warlocks and vampires leave you alone.\n\nYou are forgiven once your morality climbs back above -350.\n\nDon't want this at all? The outcast system can be switched off in the settings.",
+      "tags": [
+        "outcast",
+        "evil",
+        "guards"
+      ]
+    },
+    {
+      "id": "news",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "How news travels",
+      "group": "Your reputation",
+      "text": "Your deeds don't reach the whole of Skyrim at once. They travel like real news.\n\n- Whoever sees a deed knows it at once.\n- Everyone else hears it later: first in the same hold, then in the neighbouring holds. Big news travels about a day per hold, small news can take a week or never leave its hold. Solstheim hears late, by ship.\n- Innkeepers, bards and jarls hear the most, hermits the least.\n- Secret deeds stay secret until three people know. Then they become a rumour.\n- Old deeds fade. Great legends, like killing Alduin, never fade completely.\n\nA town herald in Whiterun, Solitude, Windhelm, Riften and Markarth calls out the latest story about you when you come close.\n\nHoods and helmets: strangers don't recognise you and only half believe what they heard. Friends, followers and partners still know you.\n\nWearing the Gray Cowl: your deeds are blamed on the Gray Fox. Your morality still changes, your fame and standing don't.",
+      "tags": [
+        "news",
+        "herald",
+        "hood",
+        "gray cowl",
+        "witness"
+      ]
+    },
+    {
+      "id": "race",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Judged by your race",
+      "group": "Your reputation",
+      "text": "Before people know anything about you, they already have an opinion about your race. A Breton is thought a bit shady and self-serving, a Nord dependable and pious, and a Dunmer gets the worst of it.\n\nIt is only a starting point: your deeds soon outweigh it. Race mods count as their base race.\n\nYou can choose how strong this prejudice is in the Book of Legend: Settings, Values, \"Judged by your race\" (Normal, Mild, Off or Harsh).",
+      "tags": [
+        "race",
+        "prejudice"
+      ]
+    },
+    {
+      "id": "rumours",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Telling your own story",
+      "group": "Rumours and suspicion",
+      "text": "You don't have to leave your name to chance. You can pay people to spread a story for you.\n\nOpen the Book of Legend: Effects, Rumours. You need to stand next to a bard, an innkeeper or a beggar, because they are the ones who spread it.\n\nThere are three offers:\n- A word in passing: cheap, but not often believed.\n- A well-told story: more expensive, believed more often.\n- Spread far and wide: costly, but most people believe it.\nBards and cities make a rumour a bit more believable.\n\nWhat it does:\n- A counter-rumour weakens a story about you. Against vampire or werewolf whispers it lowers the suspicion.\n- A paid good word raises your standing in that hold.\n\nIt settles about a day later, the next time you change area, wait or sleep.\n\nBe careful: the gold is gone even if nobody believes the story, and sometimes you get caught paying. Then the bribe itself becomes the story.",
+      "tags": [
+        "rumour",
+        "rumor",
+        "bard",
+        "innkeeper",
+        "bribe"
+      ]
+    },
+    {
+      "id": "dark-rumours",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Dark rumours and attacks",
+      "group": "Rumours and suspicion",
+      "text": "While dark stories about you go round in a hold (murder, cannibalism, the Dark Brotherhood, or whispers that you are a vampire or a werewolf), a bold, decent citizen may decide to attack you.\n\nThis happens at most once a day per place, never in an inn, and never from guards, merchants, priests or jarls. A message tells you why, for example \"<Name> has heard what people say about you, and believes it.\"\n\nTo calm things down, pay for a counter-rumour. If you don't want these attacks at all, switch off \"Attacks over dark rumours\".",
+      "tags": [
+        "attack",
+        "dark rumour"
+      ]
+    },
+    {
+      "id": "vampire-werewolf",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Vampire and werewolf suspicion",
+      "group": "Rumours and suspicion",
+      "text": "People notice the signs: feeding, transformations seen by others, mauled bodies, being a vampire or carrying beast blood. The suspicion slowly goes down again over time, and a cure resets it.\n\n- From suspicion level 3 people whisper about it, which counts as a dark rumour.\n- From level 5 the Vigilants of Stendarr become hostile.\n- As a well-known vampire, the Dawnguard turns against you, unless you are one of them.\n\nFeeding as a vampire only counts as seen when someone other than your victim is close enough to watch. Feed unseen and nobody knows.\n\nA counter-rumour lowers the suspicion. Killing many Thalmor, by the way, makes the Thalmor holdouts hostile.",
+      "tags": [
+        "vampire",
+        "werewolf",
+        "vigilant",
+        "dawnguard",
+        "feeding"
+      ]
+    },
+    {
+      "id": "heart-gossip",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Gossip about your heart",
+      "group": "Rumours and suspicion",
+      "text": "Love and friendship make stories too: an affair, a broken heart, a mistreated partner or a betrayed friend, but also a faithful marriage or a best friend who vouches for you.\n\nNobody cares about the love life of a nobody. Below fame 80 only those who were there know. The more famous you are, the more people talk, and from fame 250 the story reaches other holds.\n\nThese stories appear in the book under \"Gossip about your heart\", where you can pay for a counter-rumour.\n\nA scene with your spouse is never infidelity, your own home is private, and followers, your spouse and partners never count as strangers watching.",
+      "tags": [
+        "love",
+        "affair",
+        "marriage",
+        "relationship"
+      ]
+    },
+    {
+      "id": "reactions",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Reactions, greetings and remarks",
+      "group": "How Skyrim reacts",
+      "text": "Once people know you, Skyrim starts to react.\n\nIf you are liked, admired or worshipped, people stop to look, wave, applaud, bow, kneel, pray or follow you around. Children run after a hero and guards salute.\n\nIf you are disliked, hated or feared, they whisper, mock you, throw rotten vegetables, step aside, cower and flee. A very dark soul makes people run away.\n\nPriests bless a good soul and pray when an evil one passes. Beggars ask a rich hero for coins. Even seated guests in an inn react from their chairs.\n\nVoiced greetings: thousands of greeting lines react to your reputation, your title and your vampire or werewolf nature. People only greet you when you are close by.\n\nRemarks as you pass: people say what they think of you, use your title and whisper the stories they heard. The remark is shown as a subtitle line, and in many voice types it is spoken out loud. Too loud? Book of Legend, Settings, \"Volume of remarks\".\n\nReactions are rare on purpose: only a few people at once, each person only every few hours, and never in combat, dialogue or scenes. Right after loading a save nobody gestures until you leave the area.",
+      "tags": [
+        "reaction",
+        "greeting",
+        "remark",
+        "voice",
+        "gesture"
+      ]
+    },
+    {
+      "id": "effects",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "What your reputation does for you",
+      "group": "How Skyrim reacts",
+      "text": "Your name has real effects on your game:\n\n- Prices: cheaper in holds that love you, a lot more expensive where they hate you. Selling works the other way round.\n- Speech: a bonus where you are loved, a penalty where you are hated. A hood hides the penalty.\n- Fear: from morality -300 people run from you.\n- Fame: a Speech bonus once you are well known, and the Voice returns faster for a famous dragon slayer.\n- Sneak and pickpocket: a bonus for a well-known criminal.\n\nThe Effects page of the book shows all of this for the hold you are standing in. Switch off \"Gameplay effects\" to remove them all.",
+      "tags": [
+        "prices",
+        "speech",
+        "sneak",
+        "shout",
+        "bonus"
+      ]
+    },
+    {
+      "id": "titles",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Titles and nicknames",
+      "group": "How Skyrim reacts",
+      "text": "There are dozens of titles to collect: some you earn (Dragonborn, Thane, Bane of Alduin, the Saint, the Butcher ...), some you buy, and some are nicknames people give you.\n\nYou wear one title at a time: Book of Legend, Titles. People who know you use it in greetings and remarks.\n\nBuying a title: talk to the town herald and say you'd like to buy a title. The cheapest is a joke, the most expensive are Lord and Lady, which need a lot of gold and fame. Some titles need a good or evil soul. Buying one costs a little morality, because people know it was paid for.\n\nNicknames are given by the people, whether you like it or not: Chicken Terror, Light-Fingers, the Naked, Benefactor ... They fade when you stop doing what earned them. You can't buy them away.",
+      "tags": [
+        "title",
+        "nickname",
+        "herald",
+        "lord"
+      ]
+    },
+    {
+      "id": "letters",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Courier letters and factions",
+      "group": "How Skyrim reacts",
+      "text": "The normal courier brings letters when your deeds call for them: invitations, offers to train, rewards, warnings and bans.\n\nSome letters have real consequences, so read carefully:\n- A letter from the hagravens is cursed when you read it.\n- One letter can put a bounty on you in the Reach; others clear it and pay you.\n- The Companions or the College can suspend you if you are known as a murderer. Both come with a way back.\n- The Thieves Guild may offer a way back in, and Madanach an alliance with the Forsworn.\n\nGuards, merchants, jarls, the Companions, the College, the Thieves Guild, the Dark Brotherhood and the Dawnguard all respond to your name. After you help Madanach escape, the Forsworn see you as an ally, as long as you don't kill too many of them.",
+      "tags": [
+        "courier",
+        "letter",
+        "faction",
+        "companions",
+        "forsworn"
+      ]
+    },
+    {
+      "id": "property-buy",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Buying property",
+      "group": "Property",
+      "text": "Over a hundred houses, shops, inns, farms, mines and a few special buildings across Skyrim are for sale. Each one has a sign at the door.\n\nActivate the sign to see the price and buy. If you don't have enough gold, nothing happens and the book tells you so in its info line at the bottom.\n\nPrices range from a few hundred gold for small mines to a fortune for big inns. Selling gives back about half to two thirds.\n\nBuying a mine drives out the creatures living in it (in the vanilla mines Legende knows). They only leave once the mine is really yours.\n\nVanilla and Hearthfire homes, and many modded player homes, count as your property too.\n\nUsing a city overhaul? You can switch property off for the whole of Skyrim or for single towns in the settings. A town switched off shows no signs and sells nothing; what you already own there keeps earning.",
+      "tags": [
+        "property",
+        "buy",
+        "house",
+        "mine",
+        "farm",
+        "inn",
+        "shop",
+        "sign"
+      ]
+    },
+    {
+      "id": "property-income",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Rent and income",
+      "group": "Property",
+      "text": "Houses, shops and inns earn rent every week. You choose the rent: none, low, usual, high or extortionate.\n\n- Owning, buying, expanding and selling property costs no morality.\n- Extortionate rent costs morality and your tenants talk about it.\n- A low rent on a house, shop or inn gains a little morality and a good word in that hold (once a day).\n\nFarms and mines earn a fixed weekly income at any rent. Mines pay their workers first.\n\nIncome piles up while you travel. Collect it in the Book of Legend under Property.",
+      "tags": [
+        "rent",
+        "income",
+        "gold"
+      ]
+    },
+    {
+      "id": "property-empire",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Expansions, guards and raids",
+      "group": "Property",
+      "text": "Every property can grow in steps: Deed, Expanded, Guildhall Charter and finally Grand Monopoly, each one earning more than the last.\n\nGuards: hire a night watch, the hold garrison or elite mercenaries. Unguarded property gets raided now and then by bandits, Forsworn in the Reach, vampires in Hjaalmarch or ash spawn on Solstheim. A raid carries off part of a week's income and the property earns less for a few days. Elite mercenaries drive most raiders off. Guards cost a weekly wage. Raids can be switched off (module \"Raids on your property\").\n\nTrade events change every few days: trade festivals, rich ore veins, war supply orders, a bumper harvest, a blizzard, bandits on the roads or a Thalmor tariff audit. The book shows the current one.\n\nYour deeds help your business: several properties in one hold, cleared dungeons there and a slain dragon all raise your income. An unpaid bounty lets the jarl seize part of it.\n\nSupply crates come every few days: ingots from mines, wheat and firewood from farms, mead and bread from inns, leather and salt from shops. Collect them in the book.",
+      "tags": [
+        "expansion",
+        "guards",
+        "raid",
+        "trade event",
+        "crates"
+      ]
+    },
+    {
+      "id": "contracts",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Contracts by courier",
+      "group": "Property",
+      "text": "Once you own property, the Jarl's steward of that hold, the Companions and the Thieves Guild (if you are a member) start sending you contracts by courier: clear a lair, slay a dragon, deliver supply crates or expand your holdings.\n\nThere are three tiers, Bronze, Silver and Gold. You fulfil them simply by doing it in the world, there is nothing to click. The pay and a letter of thanks arrive by courier.\n\nAfter a Gold contract for a Jarl you receive an Imperial Charter, which raises the income of all your property in that hold.\n\nDon't want contracts? Switch off the module \"Contracts by courier\".",
+      "tags": [
+        "contract",
+        "jarl",
+        "steward",
+        "courier"
+      ]
+    },
+    {
+      "id": "other-mods",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Working with other mods",
+      "group": "Other mods",
+      "text": "Legende notices many other mods and counts what you do in them. Each one can be switched off under \"Other mods\" in the settings.\n\n- Heartbound: partners and friends react to the stories they hear about you.\n- OStim and SexLab: intimate scenes only count when something sexual happens. A kiss, a hug or a dance is not a love scene.\n- Realmforge: founding your realm, conquering cities, becoming Jarl, plundering and how you treat prisoners count as deeds. In holds you rule, people greet you as their Jarl.\n- Immersive Speechcraft: robbing, begging, gifts, provoking and tricks count as deeds.\n- Economy Overhaul: Legende's price bonus or penalty is halved, because its haggling already moves prices.\n- Shadowmask: behind a mask or a disguise your deeds are not yours, until a guard unmasks you.\n- Aetherium Forge Destroys Items: destroying an artifact in the Aetherium Forge becomes a deed of your legend.\n- Polyglot: lets you play Legende in German or another language and switch right away.\n\nPeople another mod is holding in place (a scene, a hug, a talk) get no gestures from Legende, so nobody breaks away from a hug to wave at you.",
+      "tags": [
+        "heartbound",
+        "ostim",
+        "sexlab",
+        "realmforge",
+        "polyglot",
+        "compatibility"
+      ]
+    },
+    {
+      "id": "tips",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "Good to know",
+      "group": "Help",
+      "text": "A few things that save surprises:\n\n- Morality counts everything, fame and standing only what people know.\n- Kills by your followers and summons count as yours. A guard who started a fight with you while you had no bounty is no murder.\n- Paying for a rumour spends the gold even if nobody believes it.\n- At morality -400 you become an outcast; you are forgiven above -350.\n- Love and friendship stories only spread once you are known.\n- People only walk over to greet you when they are close. Loading doors and fast travel end every greeting, so nobody follows you through.\n- Thane of Whiterun counts as soon as Balgruuf names you Thane.\n- Some courier letters have consequences. Read them before you act.",
+      "tags": [
+        "tips",
+        "faq"
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "category": "Gameplay",
+      "subject": "Legende",
+      "title": "If something looks wrong",
+      "group": "Help",
+      "text": "Matte or dark body that stays wrong after changing clothes: a broken skin texture entry from another mod or tool is stored in your save. Open the console and type:\nstopquest LGD_SkinFix\nstartquest LGD_SkinFix\nLegende removes only empty skin texture entries from your character and tells you how many it found. Save afterwards to keep the repair.\n\nThe Book of Legend power is gone: it comes back after the next loading screen, or get it in F1, Legende, Morality, Settings.\n\nRemoving Legende in the middle of a playthrough is not recommended. If you must: first switch off \"Show transformation, halo and horns\" (F1, Legende, Morality, Settings) and the module \"Gameplay effects\", wait a few seconds, save, then uninstall.",
+      "tags": [
+        "help",
+        "skin",
+        "uninstall",
+        "problem"
+      ]
+    }
+  ]
+}
