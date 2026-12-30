@@ -45,7 +45,9 @@
   /* opened at a property sign: one small window, as large as its few rows */
   .book.compact { width: 62vh; height: auto; max-height: 84vh; }
   .book.compact aside { display: none; }
-  .book.compact #list { flex: none; overflow: visible; }
+  /* ... but never taller than the book: with many rows (a bought property: rent, expansion, guards) the list scrolls */
+  .book.compact main { min-height: 0; }
+  .book.compact #list { flex: 0 1 auto; min-height: 0; overflow: hidden; }
   .book.compact #inner { position: relative; padding-bottom: 1.6vh; }
   .book.compact #crumb { display: none; }
 
