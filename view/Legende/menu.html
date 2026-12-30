@@ -556,6 +556,7 @@
   // d: {title, sub, tab, tabs:[{id,name}], back, page, summary:[{label,value}], hero, chips:[{icon,label,value,go}], closed:[group], rows, empty, hint}
   // row: {group, name, a, b, c, bar, dim, detail, action, go, toggle}
   // Rows with a group become fold-out sections. Up/down walks section heads and rows; A / Enter / click opens a section or picks a row.
+  var hintUp = false;  // an action's answer (data.hint) stays in the detail line until the player moves the selection
   var data = null, items = [], sel = 0, pad = false, folded = {}, seenFold = {}, selKey = null, scrollOff = 0;
   var tabIcon = { overview: "overview", standing: "standing", effects: "effects", axes: "axes", titles: "titles", property: "property", chronicle: "chronicle", stats: "stats", settings: "settings" };
 
@@ -613,6 +614,7 @@
   function render(d) {
     var samePage = data && data.tab === d.tab && !!data.back === !!d.back && data.page === d.page;
     data = d;
+    if (!d.hint) hintUp = false;
     if (!samePage) { selKey = null; scrollOff = 0; }
     var pk = pageKey();
     if (!seenFold[pk]) { seenFold[pk] = true; (d.closed || []).forEach(function (g) { folded[pk + "|" + g] = true; }); }
@@ -740,7 +742,8 @@
     selKey = it ? it.key : null;
     if (el) { el.classList.add("sel"); reveal(el); } else setScroll(0);
     var txt = "";
-    if (it && it.kind === "row") txt = it.r.detail || data.hint || "";
+    if (hintUp && data.hint) txt = data.hint;
+    else if (it && it.kind === "row") txt = it.r.detail || data.hint || "";
     else if (it) txt = (folded[pageKey() + "|" + it.g] ? T("Folded away. ") : "") + (pad ? "A" : T("Enter or click")) + (folded[pageKey() + "|" + it.g] ? T(" opens this section.") : T(" folds this section away."));
     else txt = data.hint || "";
     document.getElementById("detail").innerHTML = txt ? icon("info") + "<div>" + esc(txt) + "</div>" : "";
@@ -769,15 +772,15 @@
     }
   }
 
-  function hover(i) { if (!pad && i !== sel) { var keep = scrollOff; select(i); setScroll(keep); } }
-  function clickItem(i) { if (i !== sel) select(i); activate(); }
+  function hover(i) { if (!pad && i !== sel) { hintUp = false; var keep = scrollOff; select(i); setScroll(keep); } }
+  function clickItem(i) { if (i !== sel) { hintUp = false; select(i); } activate(); }
   function activate() {
     var it = items[sel];
     if (!it) return;
     if (it.kind === "head") { var id = pageKey() + "|" + it.g; folded[id] = !folded[id]; var keep = scrollOff; draw(); setScroll(keep); reveal(document.getElementById("it" + sel)); return; }
-    if (it.r.action) send("act:" + it.r.action);
+    if (it.r.action) { hintUp = true; send("act:" + it.r.action); }
   }
-  function move(n) { if (items.length) select((sel + n + items.length) % items.length); }
+  function move(n) { hintUp = false; if (items.length) select((sel + n + items.length) % items.length); }
   function tab(n) {
     if (!data || !data.tabs || !data.tabs.length || data.back) return;
     var i = 0;
