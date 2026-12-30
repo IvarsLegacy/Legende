@@ -2,6 +2,7 @@
 #include "Plugin.h"
 
 #include <SimpleIni.h>
+#include <format>
 #include <fstream>
 #include <nlohmann/json.hpp>
 
@@ -245,16 +246,25 @@ namespace LGD
 	}
 	void InvalidateListener(RE::FormID id) { std::scoped_lock l(Lock()); g_listeners.erase(id); }
 
+	bool FormerLover(RE::FormID id)
+	{
+		std::scoped_lock l(Lock());
+		return id && Engine().Stat(std::format("intim_partner:{:08X}", id)) > 0;
+	}
+
 	PersonalRelation PersonalOf(RE::Actor* a)
 	{
 		PersonalRelation p;
 		if (!a) return p;
+		std::scoped_lock l(Lock());
 		auto it = g_personal.find(a->GetFormID());
 		if (it != g_personal.end()) {
 			p.exists = true;
 			p.aff = it->second.aff; p.trust = it->second.trust; p.hoursTogether = it->second.hours; p.stage = it->second.stage;
-		} else if (a->IsPlayerTeammate()) {
-			p.exists = true; p.aff = 40; p.trust = 50; p.hoursTogether = 20; p.stage = 2;  // followers know you, even without Heartbound
+		} else if (a->IsPlayerTeammate() || FormerLover(a->GetFormID())) {
+			// followers know you, even without Heartbound. 1.3.3 (Nexus 30.12.): so does someone you shared a love scene
+			// with - before, they were a stranger again as soon as they stopped following you
+			p.exists = true; p.aff = 40; p.trust = 50; p.hoursTogether = 20; p.stage = 2;
 		}
 		return p;
 	}

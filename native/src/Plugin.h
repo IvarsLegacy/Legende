@@ -38,6 +38,7 @@ namespace LGD
 	Legende::Listener ListenerOf(RE::Actor* a);
 	Legende::Appearance PlayerAppearance();
 	Legende::PersonalRelation PersonalOf(RE::Actor* a);  // from Heartbound via SetPersonal (exported), else vanilla rank
+	bool FormerLover(RE::FormID id);        // 1.3.3: had an OStim/SexLab scene with the player (stat intim_partner:<id>)
 	std::vector<std::uint32_t> Witnesses(RE::TESObjectREFR* around, float radius = 2500.0f);
 	void FeedingSeen();                     // 1.2.2: "Necks Bitten" rose (stat pull)
 	void NoteActivatedActor(RE::Actor* a);

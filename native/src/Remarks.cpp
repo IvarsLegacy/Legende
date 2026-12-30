@@ -211,8 +211,12 @@ namespace LGD::Remarks
 		std::optional<Picked> StoryLine(RE::Actor* a, const Listener& l, double now, float minStrength)
 		{
 			auto& c = Engine();
+			// 1.3.3 (Nexus 30.12., "the npc I had an OStim scene with tells the whole town"): a lover keeps the bedroom stories
+			// to themselves - they were there, it is not gossip to them
+			const bool lover = FormerLover(l.formId);
 			for (auto& s : c.StoriesHeard(l, now)) {
 				if (s.strength < minStrength || s.about == l.formId) continue;  // she does not gossip about herself
+				if (lover && (s.act == "affair_married" || s.act == "affair_discovered" || s.act == "infidelity" || s.act == "public_indecency")) continue;
 				if (auto line = PickLine("stories", g_stories, s.act, {}, NameOf(s.about))) return line;
 			}
 			for (auto& r : AllDarkRumours(l.hold, now)) {
