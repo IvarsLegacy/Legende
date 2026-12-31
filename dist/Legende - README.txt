@@ -98,6 +98,9 @@ Good to know
   do not stack.
 - Former love-scene partners (1.3.3, Nexus report) keep knowing you after they stop following you, and they never
   gossip about the scenes they shared with you.
+- Esc always gets you out (1.3.3, Nexus report on 1.6.1170): the window at a property sign and the Book of Legend now
+  also listen for Esc directly, even when the UI mod keeps the key from the game, and check that the window really
+  closed. If you ever get stuck, please send Documents\My Games\Skyrim Special Edition\SKSE\Legende.log.
 - No greetings from far away (1.3.2, Nexus report): reputation greetings used as idle chatter are only spoken
   when you are close by.
 - Aetherium Forge Destroys Items (1.3.1, optional): an artifact you destroy in the Aetherium Forge becomes a deed
