@@ -619,6 +619,7 @@
     var samePage = data && data.tab === d.tab && !!data.back === !!d.back && data.page === d.page;
     data = d;
     if (!d.hint) hintUp = false;
+    mouseLive = false;
     if (!samePage) { selKey = null; scrollOff = 0; }
     var pk = pageKey();
     if (!seenFold[pk]) { seenFold[pk] = true; (d.closed || []).forEach(function (g) { folded[pk + "|" + g] = true; }); }
@@ -636,7 +637,7 @@
       h += '<div class="tab' + (x.id === data.tab ? " on" : "") + '" onclick="send(\'tab:' + esc(x.id) + '\')">' + icon(tabIcon[x.id] || "info") + "<span>" + esc(x.name) + "</span></div>";
     });
     document.getElementById("tabs").innerHTML = h;
-    document.getElementById("tabkeys").innerHTML = t.length > 1 ? key(pad ? "LB" : "Q") + "<span>" + T("page") + "</span>" + key(pad ? "RB" : "E") : "";
+    document.getElementById("tabkeys").innerHTML = t.length > 1 ? key(pad ? "LB" : "A") + "<span>" + T("page") + "</span>" + key(pad ? "RB" : "D") : "";
     var cur = null;
     t.forEach(function (x) { if (x.id === data.tab) cur = x; });
     document.getElementById("page").textContent = data.back ? (data.page || "") : (cur ? cur.name : (data.page || ""));
@@ -748,7 +749,7 @@
     var txt = "";
     if (hintUp && data.hint) txt = data.hint;
     else if (it && it.kind === "row") txt = it.r.detail || data.hint || "";
-    else if (it) txt = (folded[pageKey() + "|" + it.g] ? T("Folded away. ") : "") + (pad ? "A" : T("Enter or click")) + (folded[pageKey() + "|" + it.g] ? T(" opens this section.") : T(" folds this section away."));
+    else if (it) txt = (folded[pageKey() + "|" + it.g] ? T("Folded away. ") : "") + (pad ? "A" : T("E or click")) + (folded[pageKey() + "|" + it.g] ? T(" opens this section.") : T(" folds this section away."));
     else txt = data.hint || "";
     document.getElementById("detail").innerHTML = txt ? icon("info") + "<div>" + esc(txt) + "</div>" : "";
     drawHelp();
@@ -776,7 +777,10 @@
     }
   }
 
-  function hover(i) { if (!pad && i !== sel) { hintUp = false; var keep = scrollOff; select(i); setScroll(keep); } }
+  // 1.3.3: only a mouse that really moves picks a row. A redraw puts new rows under a resting cursor (in game it sits in the
+  // middle of the window) and mouseenter would steal the selection and wipe an action's answer such as "not enough gold".
+  var mouseAt = "", mouseLive = false;
+  function hover(i) { if (mouseLive && !pad && i !== sel) { hintUp = false; var keep = scrollOff; select(i); setScroll(keep); } }
   function clickItem(i) { if (i !== sel) { hintUp = false; select(i); } activate(); }
   function activate() {
     var it = items[sel];
@@ -798,13 +802,23 @@
     var it = items[sel];
     var can = it && (it.kind === "head" || it.r.action);
     var what = it && it.kind === "head" ? (folded[pageKey() + "|" + it.g] ? T("Open") : T("Fold")) : T("Choose");
-    var h = "<span>" + key("↑↓") + T("Select") + "</span>" + (can ? "<span>" + key(pad ? "A" : "Enter") + what + "</span>" : "") +
+    var h = "<span>" + key("↑↓") + T("Select") + "</span>" + (can ? "<span>" + key(pad ? "A" : "E") + what + "</span>" : "") +
             "<span>" + key(pad ? "B" : "Esc") + (data.back ? T("Back") : T("Close")) + "</span>";
     document.getElementById("help").innerHTML = h;
   }
   function setPad(p) { if (pad !== p) { pad = p; if (data) { drawNav(); drawHelp(); } } }
 
+  // one choice per 250 ms: the DLL sends "choose" for E / Enter (Prisma keeps them from the page), and where the key
+  // reaches the page too (Magelight), it must not buy twice
+  var lastChoose = 0;
+  function choose(from) {
+    var t = Date.now(); if (t - lastChoose < 250) return; lastChoose = t; mouseLive = false;
+    var it = items[sel];
+    try { window.pageLog("choose (" + (from || "key") + "): " + (it ? (it.kind === "head" ? "section " + it.g : (it.r.action || "row without action")) : "nothing selected")); } catch (x) {}
+    activate();
+  }
   function padInput(a) {
+    if (a === "choose") { choose("dll"); return; }  // keyboard key read by the DLL: keep the keyboard hints
     setPad(true);
     var it = items[sel], isHead = it && it.kind === "head", isFolded = isHead && folded[pageKey() + "|" + it.g];
     if (a === "up") move(-1); else if (a === "down") move(1);
@@ -814,20 +828,48 @@
     else if (a === "a" || a === "accept") activate();
     else if (a === "b" || a === "back" || a === "cancel") back();
   }
-  document.addEventListener("keydown", function (e) {
+  // 1.3.3: the game's web view does not always name keys: Enter can come as key "Unidentified" with keyCode 13, as "\r",
+  // or only as a keypress character (main-game run 31.12.: arrows arrived, Enter did nothing). Name them from the code.
+  var KC = { 13: "Enter", 27: "Escape", 38: "ArrowUp", 40: "ArrowDown", 37: "ArrowLeft", 39: "ArrowRight", 32: " ", 9: "Tab", 8: "Backspace" };
+  var lastEnter = 0, enterSeen = false;
+  function keyName(e) {
     var k = e.key;
+    if (k === "\r" || k === "\n") k = "Enter";
+    if (!k || k === "Unidentified") k = KC[e.keyCode || e.which] || k;
+    return k;
+  }
+  function noteEnter(how) { lastEnter = Date.now(); if (!enterSeen) { enterSeen = true; try { window.pageLog("enter key arrives as " + how); } catch (x) {} } }
+  document.addEventListener("keypress", function (e) {
+    var c = e.charCode || e.keyCode || e.which;
+    if (c !== 13 && e.key !== "Enter" && e.key !== "\r") return;
+    e.preventDefault();
+    if (Date.now() - lastEnter < 250) return;  // the keydown already chose
+    noteEnter("keypress only (key " + JSON.stringify(e.key) + ", code " + c + ")");
+    choose();
+  });
+  document.addEventListener("keydown", function (e) {
+    var k = keyName(e);
     setPad(false);
+    mouseLive = false;
+    if (k === "Enter") noteEnter("keydown (key " + JSON.stringify(e.key) + ", code " + (e.keyCode || e.which) + ")");
     if (k === "ArrowUp" || k === "w" || k === "W") move(-1);
     else if (k === "ArrowDown" || k === "s" || k === "S") move(1);
-    else if (k === "q" || k === "Q" || k === "ArrowLeft" || k === "a" || k === "A") tab(-1);
-    else if (k === "e" || k === "E" || k === "ArrowRight" || k === "d" || k === "D") tab(1);
-    else if (k === "Enter" || k === " ") activate();
+    // 1.3.3 (user): E chooses, like Skyrim's Activate key in every menu; Enter and Space too. A / D and the arrows turn pages.
+    else if (k === "ArrowLeft" || k === "a" || k === "A") tab(-1);
+    else if (k === "ArrowRight" || k === "d" || k === "D") tab(1);
+    else if (k === "Enter" || k === " " || k === "e" || k === "E") choose();
     else if (k === "Escape" || k === "Tab" || k === "Backspace") back();
     else return;
     e.preventDefault();
   });
-  document.addEventListener("mousemove", function () { setPad(false); });
-  document.addEventListener("wheel", function (e) { setScroll(scrollOff + (e.deltaY > 0 ? 1 : -1) * window.innerHeight * 0.07); e.preventDefault(); }, { passive: false });
+  document.addEventListener("mousemove", function (e) {
+    setPad(false);
+    var at = e.screenX + "," + e.screenY;
+    if (at === mouseAt) return;
+    var was = mouseLive; mouseAt = at; mouseLive = true;
+    if (!was) { var t = e.target && e.target.closest ? e.target.closest('[id^="it"]') : null; if (t) hover(+t.id.slice(2)); }
+  });
+  document.addEventListener("wheel", function (e) { mouseLive = false; setScroll(scrollOff + (e.deltaY > 0 ? 1 : -1) * window.innerHeight * 0.07); e.preventDefault(); }, { passive: false });
 </script>
 </body>
 </html>

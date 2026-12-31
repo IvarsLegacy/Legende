@@ -98,6 +98,9 @@ Good to know
   do not stack.
 - Former love-scene partners (1.3.3, Nexus report) keep knowing you after they stop following you, and they never
   gossip about the scenes they shared with you.
+- Keys in the window at a property sign and in the Book of Legend (1.3.3): choose with E, Skyrim's Activate key,
+  as in every Skyrim menu (Enter works too); A / D or left / right turn the pages. Before, E turned the page and
+  Enter never reached the window. An action's answer such as "You don't have enough gold for that." stays visible.
 - Esc always gets you out (1.3.3, Nexus report on 1.6.1170): the window at a property sign and the Book of Legend now
   also listen for Esc directly, even when the UI mod keeps the key from the game, and check that the window really
   closed. If you ever get stuck, please send Documents\My Games\Skyrim Special Edition\SKSE\Legende.log.

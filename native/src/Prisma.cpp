@@ -43,7 +43,8 @@ namespace LGD::Book
 		// Esc / B safety net: the page answers every key with lgSend; if it stays silent (page script broken, listener not
 		// registered), the player would be stuck in a focused window. Nexus report 24.12. (1.6.640): no way out at a sign.
 		std::atomic<std::uint32_t>  g_escGen = 0, g_answered = 0;
-		void WatchEscape();  // below, next to the input sink
+		void WatchEscape();
+		void MarkOpened();  // below, next to the input sink
 
 		// --- the two hosts behind one small set of calls ---
 		bool UiValid()
@@ -186,7 +187,7 @@ namespace LGD::Book
 			return TrF("{} days ago", n);
 		}
 		// 1.3.0: texts of menu.html (T("...") there) - translation template entries
-		constexpr const char* kViewTexts[] = { "The legend of", "you", "no title yet", "Thane here", "Outcast", "Morality", "Fame", "Standing", "Nothing here yet.", "On", "Off", "Folded away. ", "Enter or click", " opens this section.", " folds this section away.", "Open", "Fold", "Choose", "Select", "Back", "Close", "page", "Book of Legend" };  // TRWORDS
+		constexpr const char* kViewTexts[] = { "The legend of", "you", "no title yet", "Thane here", "Outcast", "Morality", "Fame", "Standing", "Nothing here yet.", "On", "Off", "Folded away. ", "E or click", " opens this section.", " folds this section away.", "Open", "Fold", "Choose", "Select", "Back", "Close", "page", "Book of Legend" };  // TRWORDS
 		// level words: shown translated, the English word stays in "lvl" for the page's badge colours  // TRWORDS
 		constexpr const char* kLevelWords[] = { "neutral", "good", "virtuous", "radiant", "holy", "tainted", "corrupted", "depraved", "demonic", "hated", "suspected", "distrusted", "stranger", "familiar", "honored", "revered", "unknown", "known locally", "known", "famous", "renowned", "legendary" };  // TRWORDS
 		const char* MoralWord(float v)
@@ -377,7 +378,7 @@ namespace LGD::Book
 			// numbers
 			rows.push_back(GoRow("Numbers", "Kills", "goto:stats", "Everyone and everything you have killed, by kind under Statistics.", std::to_string(c.Stat(EthosStat(0)))));
 			rows.push_back(GoRow("Numbers", "Quests completed", "goto:stats", "From the game's own statistics.", std::to_string(c.Stat("game:Quests Completed"))));
-			d["hint"] = "Up / down scrolls; LB / RB or Q / E turns the page.";
+			d["hint"] = "Up / down scrolls; LB / RB or A / D turns the page.";
 		}
 
 		// Standing: one row per hold
@@ -1006,7 +1007,11 @@ namespace LGD::Book
 					else sub.clear();
 				}
 				else if (c.starts_with("tab:")) { std::scoped_lock l(Lock()); tab = c.substr(4); estate.clear(); sub.clear(); message.clear(); }
-				else if (c.starts_with("act:")) Act(c.substr(4));
+				else if (c.starts_with("act:")) {
+					Act(c.substr(4));
+					std::scoped_lock l(Lock());
+					spdlog::info("book action {} -> \"{}\"", c.substr(4), message);  // 1.3.3: what the player chose and the answer
+				}
 				Render();
 			});
 		}
@@ -1017,6 +1022,7 @@ namespace LGD::Book
 			// Magelight loads a hidden page late and delivers calls made before DOM ready afterwards: never wait for it there
 			if (!prisma && !ml) { Notify("Legende: the Book of Legend needs Prisma UI or Magelight UI."); return; }
 			if (prisma && !ready) { Notify("Legende: the Book of Legend is not ready yet."); return; }
+			if (!open) MarkOpened();
 			open = true;
 			WatchEscape();
 			const std::string js = "render(" + Build() + ");";
@@ -1043,7 +1049,8 @@ namespace LGD::Book
 			RE::BSEventNotifyControl ProcessEvent(const RE::TESActivateEvent* e, RE::BSTEventSource<RE::TESActivateEvent>*) override
 			{
 				if (!e || !e->actionRef || !e->actionRef->IsPlayerRef() || !e->objectActivated) return RE::BSEventNotifyControl::kContinue;
-				if (auto p = Estates::BySign(e->objectActivated.get())) OpenEstate(p->id);
+				// 1.3.3: E chooses in the open window; the same press must not open the sign again (that would wipe the answer)
+				if (auto p = Estates::BySign(e->objectActivated.get()); p && !open) OpenEstate(p->id);
 				return RE::BSEventNotifyControl::kContinue;
 			}
 		} g_activate;
@@ -1105,6 +1112,19 @@ namespace LGD::Book
 			if (prisma) { spdlog::info("escape key ({}) -> back (Prisma keeps it from the page)", from); Pad("b"); }
 			ArmEscape();
 		}
+		// 1.3.3 (main-game run 31.12. + user): Prisma UI hands Enter to the page no more than Escape, and in Skyrim's menus
+		// you choose with E (Activate) anyway. E / Enter / numpad Enter are read here and sent as "choose"; the page takes
+		// one choose per 250 ms, so a key that does reach the page as well buys once. The E that opened the sign does not count.
+		std::atomic<long long> g_lastChoose = 0, g_openedAt = 0;
+		void OnChoose(const char* from)
+		{
+			const long long t = NowMs();
+			if (t - g_openedAt < 400) return;
+			if (t - g_lastChoose.exchange(t) < 250) return;
+			spdlog::info("choose key ({}) -> choose", from);
+			Pad("choose");
+		}
+		void MarkOpened() { g_openedAt = NowMs(); }
 		// 1.3.3: Esc read straight from Windows while the book is open. Some setups never hand Escape to the game's input
 		// sink while a web window has the keyboard (Magelight UI always; reported on 1.6.1170 with 1.3.2), and the player
 		// was stuck. Runs only while the book is open and Skyrim is the active window.
@@ -1114,15 +1134,22 @@ namespace LGD::Book
 			if (g_watching.exchange(true)) return;
 			std::thread([] {
 				DWORD pid = 0;
-				bool was = (GetAsyncKeyState(VK_ESCAPE) & 0x8000) != 0;
+				auto held = [](int vk) { return (GetAsyncKeyState(vk) & 0x8000) != 0; };
+				bool was = held(VK_ESCAPE);
+				bool wasChoose = held('E') || held(VK_RETURN);  // still held from opening the sign: not a choice
 				while (open) {
 					std::this_thread::sleep_for(std::chrono::milliseconds(40));
-					const bool down = (GetAsyncKeyState(VK_ESCAPE) & 0x8000) != 0;
-					if (down && !was) {
+					const bool down = held(VK_ESCAPE);
+					const bool choose = held('E') || held(VK_RETURN);
+					if ((down && !was) || (choose && !wasChoose)) {
 						GetWindowThreadProcessId(GetForegroundWindow(), &pid);
-						if (pid == GetCurrentProcessId() && open) OnEscape("watchdog");
+						if (pid == GetCurrentProcessId() && open) {
+							if (down && !was) OnEscape("watchdog");
+							if (choose && !wasChoose) OnChoose("watchdog");
+						}
 					}
 					was = down;
+					wasChoose = choose;
 				}
 				g_watching = false;
 			}).detach();
@@ -1138,7 +1165,11 @@ namespace LGD::Book
 					if (e->GetDevice() == RE::INPUT_DEVICE::kKeyboard) {
 						// Prisma UI never hands Escape to the page (arrows and Enter it does; handbook 22.12., same fix as Heartbound):
 						// read it here and send it as B. Magelight takes the keyboard in UI mode, Esc does not come this way there.
-						if (auto b = e->AsButtonEvent(); b && b->IsDown() && b->GetIDCode() == 0x01) OnEscape("input");
+						if (auto b = e->AsButtonEvent(); b && b->IsDown()) {
+							const auto code = b->GetIDCode();
+							if (code == 0x01) OnEscape("input");
+							else if (code == 0x12 || code == 0x1C || code == 0x9C) OnChoose("input");  // E, Enter, numpad Enter
+						}
 						continue;
 					}
 					if (e->GetDevice() != RE::INPUT_DEVICE::kGamepad) continue;
