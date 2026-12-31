@@ -106,6 +106,27 @@ def main():
         json.dump(tpl, f, ensure_ascii=False, indent=1)
         f.write('\n')
     print(f'{len(texts)} texts -> {dst}')
+    # 1.3.4: the same list as "English<TAB>translation" like Polyglot's own GERMAN.txt, for translators (repo only)
+    txt = os.path.join(ROOT, 'SKSE', 'Plugins', 'Polyglot', 'Legende', 'TRANSLATION_TEMPLATE.txt')
+    head = [
+        "# Legende - translation template (" + tpl["_version"] + "), every text of LegendeCore.dll and its scripts:",
+        "# F1 menu, Book of Legend, property signs, notifications.",
+        "# Each line: English<TAB>your translation. Write your text after the tab; a line left empty stays English.",
+        "# Save as <LANGUAGE>.txt (UTF-8), e.g. RUSSIAN.txt, in Data/SKSE/Plugins/Polyglot/Legende/ and pick the",
+        "# language in Polyglot's menu. <LANGUAGE>.json in the same form as GERMAN.json works too.",
+        "# Keep every %d, %s, %.1f, %%, {}, {:.0f} ... in the same order, or Legende skips the line (see Legende.log).",
+        "# Named ones like {0} or {he} may move but must stay; only {male|female} word pairs are translated. Keep",
+        "# leading/trailing spaces of pieces like \" / week\" or \"Expand: \". \\n is a line break.",
+        "# Check your file: python tools/check_translations.py <your file>",
+        "_name\t",
+        "_by\t",
+    ]
+    esc = lambda s: s.replace('\n', '\\n')
+    with open(txt, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('\n'.join(head) + '\n')
+        for s, _ in texts:
+            f.write(esc(s) + '\t\n')
+    print(f'{len(texts)} texts -> {txt}')
 
 
 if __name__ == '__main__':

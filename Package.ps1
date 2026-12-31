@@ -53,7 +53,7 @@ python -I (Join-Path $P 'tools\make_translation_template.py') $P | Out-Null; if 
 Copy-Item (Join-Path $P 'dist\translation.template.json') "$out\SKSE\Plugins\Legende\"
 # 1.3.0 German translation for Polyglot - In-Game Translation Framework (optional; translation.json still wins)
 New-Item -ItemType Directory -Force "$out\SKSE\Plugins\Polyglot\Legende" | Out-Null
-Copy-Item (Join-Path $P 'dist\polyglot\*.json') "$out\SKSE\Plugins\Polyglot\Legende\"
+Copy-Item (Join-Path $P 'SKSE\Plugins\Polyglot\Legende\*.json') "$out\SKSE\Plugins\Polyglot\Legende\"
 # 1.3.3 in-game guide for Mod Atlas (optional; harmless without it), built from tools/make_atlas.py
 python -I (Join-Path $P 'tools\make_atlas.py') | Out-Null; if ($LASTEXITCODE) { throw 'Mod Atlas pack failed' }
 New-Item -ItemType Directory -Force "$out\SKSE\Plugins\SkyrimTutorials\Packs" | Out-Null

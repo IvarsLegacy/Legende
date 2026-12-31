@@ -13,6 +13,8 @@
 !/view/
 !/esp/
 !/dist/
+# 1.3.4: Polyglot files at the same path as in the zip (GERMAN.json, other languages, TRANSLATION_TEMPLATE.txt)
+!/SKSE/
 /esp/*
 !/esp/EspBuilder/
 !/esp/WeltBuilder/
