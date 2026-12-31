@@ -563,6 +563,8 @@
   var tabIcon = { overview: "overview", standing: "standing", effects: "effects", axes: "axes", titles: "titles", property: "property", chronicle: "chronicle", stats: "stats", settings: "settings" };
 
   function send(c) { try { window.lgSend(c); } catch (e) {} }
+  // 1.3.3: a script error on the page goes to Legende.log (a broken page was the likeliest cause of a window that would not close)
+  window.onerror = function (m, s, l) { try { window.pageLog("script error: " + m + " (line " + l + ")"); } catch (e) {} };
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function key(t) { return pad && PAD[t] ? '<span class="key padkey" style="background-image:url(img/' + PAD[t] + '.png)"></span>' : '<span class="key">' + esc(t) + "</span>"; }
   var ART = { overview: "emblem", standing: "standing", effects: "effects", axes: "reputation", titles: "titles", property: "property", chronicle: "chronicle",

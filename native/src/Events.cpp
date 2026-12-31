@@ -581,6 +581,7 @@ namespace LGD
 			Ctl ProcessEvent(const RE::TESCellFullyLoadedEvent*, RE::BSTEventSource<RE::TESCellFullyLoadedEvent>*) override
 			{
 				RequestUpdate(Upd::kNearby | Upd::kEffects | Upd::kSuspicion | Upd::kHerald | Upd::kForsworn);
+				Guild::FollowStamp();  // the guild's stamp discount is set a few seconds after arriving
 				return Ctl::kContinue;
 			}
 		} g_cell;

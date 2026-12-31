@@ -43,6 +43,7 @@ namespace LGD::Book
 		// Esc / B safety net: the page answers every key with lgSend; if it stays silent (page script broken, listener not
 		// registered), the player would be stuck in a focused window. Nexus report 24.12. (1.6.640): no way out at a sign.
 		std::atomic<std::uint32_t>  g_escGen = 0, g_answered = 0;
+		void WatchEscape();  // below, next to the input sink
 
 		// --- the two hosts behind one small set of calls ---
 		bool UiValid()
@@ -71,7 +72,23 @@ namespace LGD::Book
 		}
 		void UiHide()
 		{
-			if (prisma) { if (prisma->IsValid(view)) { prisma->Unfocus(view); prisma->Hide(view); } }
+			if (prisma) {
+				if (!prisma->IsValid(view)) return;
+				prisma->Unfocus(view);
+				prisma->Hide(view);
+				// 1.3.3 (Nexus 31.12., 1.6.1170: still no way out at a sign): check that the window really let go, a moment later
+				std::thread([] {
+					std::this_thread::sleep_for(std::chrono::milliseconds(300));
+					SKSE::GetTaskInterface()->AddUITask([] {
+						if (open || !prisma || !prisma->IsValid(view)) return;
+						const bool focus = prisma->HasFocus(view), shown = !prisma->IsHidden(view);
+						if (!focus && !shown) return;
+						spdlog::warn("book still {} after closing - hiding it again", focus ? "focused" : "shown");
+						prisma->Hide(view);
+						prisma->Unfocus(view);
+					});
+				}).detach();
+			}
 			else if (ml && mlView) { ml->ReleaseUIMode(mlMod); ml->ShowView(mlView, false); }
 		}
 
@@ -1001,6 +1018,7 @@ namespace LGD::Book
 			if (!prisma && !ml) { Notify("Legende: the Book of Legend needs Prisma UI or Magelight UI."); return; }
 			if (prisma && !ready) { Notify("Legende: the Book of Legend is not ready yet."); return; }
 			open = true;
+			WatchEscape();
 			const std::string js = "render(" + Build() + ");";
 			SKSE::GetTaskInterface()->AddUITask([js] { UiShowFocus(js); });
 		}
@@ -1077,6 +1095,38 @@ namespace LGD::Book
 			const std::string a = act;
 			SKSE::GetTaskInterface()->AddUITask([a] { if (open) UiInvoke("padInput('" + a + "');"); });
 		}
+		// Esc seen by the game's input sink or by the watchdog below: one press is handled once
+		std::atomic<long long> g_lastEsc = 0;
+		long long NowMs() { return std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count(); }
+		void OnEscape(const char* from)
+		{
+			const long long t = NowMs();
+			if (t - g_lastEsc.exchange(t) < 300) return;
+			if (prisma) { spdlog::info("escape key ({}) -> back (Prisma keeps it from the page)", from); Pad("b"); }
+			ArmEscape();
+		}
+		// 1.3.3: Esc read straight from Windows while the book is open. Some setups never hand Escape to the game's input
+		// sink while a web window has the keyboard (Magelight UI always; reported on 1.6.1170 with 1.3.2), and the player
+		// was stuck. Runs only while the book is open and Skyrim is the active window.
+		std::atomic<bool> g_watching = false;
+		void WatchEscape()
+		{
+			if (g_watching.exchange(true)) return;
+			std::thread([] {
+				DWORD pid = 0;
+				bool was = (GetAsyncKeyState(VK_ESCAPE) & 0x8000) != 0;
+				while (open) {
+					std::this_thread::sleep_for(std::chrono::milliseconds(40));
+					const bool down = (GetAsyncKeyState(VK_ESCAPE) & 0x8000) != 0;
+					if (down && !was) {
+						GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+						if (pid == GetCurrentProcessId() && open) OnEscape("watchdog");
+					}
+					was = down;
+				}
+				g_watching = false;
+			}).detach();
+		}
 		struct InputSink : RE::BSTEventSink<RE::InputEvent*>
 		{
 			int stickX = 0, stickY = 0;
@@ -1088,10 +1138,7 @@ namespace LGD::Book
 					if (e->GetDevice() == RE::INPUT_DEVICE::kKeyboard) {
 						// Prisma UI never hands Escape to the page (arrows and Enter it does; handbook 22.12., same fix as Heartbound):
 						// read it here and send it as B. Magelight takes the keyboard in UI mode, Esc does not come this way there.
-						if (auto b = e->AsButtonEvent(); b && b->IsDown() && b->GetIDCode() == 0x01) {
-							if (prisma) { spdlog::info("escape key -> back (Prisma keeps it from the page)"); Pad("b"); }
-							ArmEscape();
-						}
+						if (auto b = e->AsButtonEvent(); b && b->IsDown() && b->GetIDCode() == 0x01) OnEscape("input");
 						continue;
 					}
 					if (e->GetDevice() != RE::INPUT_DEVICE::kGamepad) continue;

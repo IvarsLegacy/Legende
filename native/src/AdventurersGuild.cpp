@@ -19,7 +19,10 @@
 #include "Plugin.h"
 
 #include <array>
+#include <atomic>
+#include <chrono>
 #include <format>
+#include <thread>
 
 namespace LGD::Guild
 {
@@ -93,6 +96,7 @@ namespace LGD::Guild
 					SKSE::GetTaskInterface()->AddTask([n, reg] { Rank(n, reg); });
 				} else if (name == "AG_HoldStamped") {
 					SKSE::GetTaskInterface()->AddTask([n] { Stamp(n); });
+					FollowStamp();  // the stamp's discount follows on the guild's next beat
 				} else if (name == "AG_LeaderBoard_PassedRival") {
 					SKSE::GetTaskInterface()->AddTask([] { Rival(); });
 				}
@@ -101,9 +105,30 @@ namespace LGD::Guild
 		} g_sink;
 	}
 
+	static std::atomic<bool> g_priced = false;  // what the last price pass (Effects.cpp) saw
 	bool StampDiscount()
 	{
-		return g_stampGlobal && g_stampGlobal->value >= 0.5f && Integr::On("AdventurersGuild");
+		const bool on = g_stampGlobal && g_stampGlobal->value >= 0.5f && Integr::On("AdventurersGuild");
+		g_priced = on;
+		return on;
+	}
+
+	// The guild sets its stamp global on its own beat, a few seconds after the player arrives somewhere (game test 31.12.: in
+	// Riverwood it went to 1 while Legende had already looked at the new cell and saw 0, so the band was never halved).
+	// After a cell load or a crest stamp Legende looks again a few times; only a change asks for a new price pass.
+	void FollowStamp()
+	{
+		if (!g_stampGlobal) return;
+		static std::atomic<unsigned> gen = 0;
+		const unsigned my = ++gen;
+		std::thread([my] {
+			for (int wait : { 2, 3, 5, 10 }) {
+				std::this_thread::sleep_for(std::chrono::seconds(wait));
+				if (gen != my) return;  // a newer arrival watches now
+				const bool now = g_stampGlobal->value >= 0.5f && Integr::On("AdventurersGuild");
+				if (now != g_priced.load()) RequestUpdate(Upd::kEffects);
+			}
+		}).detach();
 	}
 
 	void Init()
