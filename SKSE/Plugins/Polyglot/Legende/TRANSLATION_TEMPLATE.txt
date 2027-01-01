@@ -1,4 +1,4 @@
-# Legende - translation template (Legende 1.3.3), every text of LegendeCore.dll and its scripts:
+# Legende - translation template (Legende 1.3.4), every text of LegendeCore.dll and its scripts:
 # F1 menu, Book of Legend, property signs, notifications.
 # Each line: English<TAB>your translation. Write your text after the tab; a line left empty stays English.
 # Save as <LANGUAGE>.txt (UTF-8), e.g. RUSSIAN.txt, in Data/SKSE/Plugins/Polyglot/Legende/ and pick the
