@@ -2747,6 +2747,10 @@
         "id": "007AF1"
       },
       "reRentGlobal": null,
+      "location": {
+        "plugin": "Skyrim.esm",
+        "id": "019193"
+      },
       "mineEnemies": [
         {
           "plugin": "Skyrim.esm",
@@ -3005,6 +3009,10 @@
         "id": "004F22"
       },
       "reRentGlobal": null,
+      "location": {
+        "plugin": "Skyrim.esm",
+        "id": "019269"
+      },
       "mineEnemies": [
         {
           "plugin": "Skyrim.esm",
@@ -3085,6 +3093,10 @@
         "id": "004F2A"
       },
       "reRentGlobal": null,
+      "location": {
+        "plugin": "Skyrim.esm",
+        "id": "0B712C"
+      },
       "mineEnemies": [
         {
           "plugin": "Skyrim.esm",
@@ -3248,6 +3260,10 @@
         "id": "004F32"
       },
       "reRentGlobal": null,
+      "location": {
+        "plugin": "Skyrim.esm",
+        "id": "08E1B7"
+      },
       "mineEnemies": [
         {
           "plugin": "Skyrim.esm",
@@ -3339,6 +3355,10 @@
         "id": "004F34"
       },
       "reRentGlobal": null,
+      "location": {
+        "plugin": "Skyrim.esm",
+        "id": "01F7D4"
+      },
       "mineEnemies": [
         {
           "plugin": "Skyrim.esm",
@@ -3465,6 +3485,10 @@
         "id": "004F3C"
       },
       "reRentGlobal": null,
+      "location": {
+        "plugin": "Skyrim.esm",
+        "id": "0FDBDF"
+      },
       "mineEnemies": [
         {
           "plugin": "Skyrim.esm",
@@ -3538,6 +3562,10 @@
         "id": "004F3E"
       },
       "reRentGlobal": null,
+      "location": {
+        "plugin": "Skyrim.esm",
+        "id": "0226B3"
+      },
       "mineEnemies": [
         {
           "plugin": "Skyrim.esm",

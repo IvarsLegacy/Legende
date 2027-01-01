@@ -191,6 +191,7 @@ namespace LGD
 		int price = 0, sellPrice = 0, incomeWeek = 0, upkeepWeek = 0;  // upkeep: miners' wages (Real Estate charges them every period)
 		RE::FormID sign = 0;
 		RefSpec marker, reDeed, reRent;
+		RefSpec location;  // 1.3.4: mines with enemies are sold only once this location is cleared (as in Real Estate)
 		std::vector<RefSpec> mineEnemies;
 	};
 	// ShadowMask (only when ShadowMask.dll is loaded): mask and faction disguises (ShadowMask.cpp)
@@ -227,6 +228,7 @@ namespace LGD
 		void RecountOwned();                        // after ModLinks counted a house bought in another mod
 		void DebugRemigrate();                      // test entry: take Real Estate's safe over again
 		std::string Buy(const std::string& id, int rentLevel);
+		void OnEnemyDeath(RE::FormID dead);         // 1.3.4: a mine with enemies is for sale once they are all dead
 		std::string Sell(const std::string& id);
 		std::string SetRent(const std::string& id, int rentLevel);
 		int  Collect();

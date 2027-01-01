@@ -224,6 +224,7 @@ namespace LGD::Estates
 			if (e.contains("reDeed")) p.reDeed = Ref(e["reDeed"]);
 			if (e.contains("reRentGlobal")) p.reRent = Ref(e["reRentGlobal"]);
 			if (e.contains("mineEnemies")) for (auto& m : e["mineEnemies"]) p.mineEnemies.push_back(Ref(m));
+			if (e.contains("location") && e["location"].is_object()) p.location = Ref(e["location"]);
 			if (!p.id.empty()) g_props.push_back(std::move(p));
 		}
 		spdlog::info("estates: {} properties", g_props.size());
@@ -240,6 +241,41 @@ namespace LGD::Estates
 		return nullptr;
 	}
 
+	// 1.3.4: a mine with enemies is sold only once you cleared it, as Real Estate did (RE_MineNotClearedMsg);
+	// before, buying it first switched the bandits off unfought. Cleared: the game marks the location cleared
+	// (now or ever, so a later respawn does not lock it again), or every enemy of the list is dead or gone.
+	static bool MineCleared(const Property& p)
+	{
+		if (p.type != "mine" || p.mineEnemies.empty()) return true;
+		if (St().contains(K("_clear", p.id))) return true;  // every enemy seen dead (OnEnemyDeath)
+		if (auto loc = Lookup(p.location) ? Lookup(p.location)->As<RE::BGSLocation>() : nullptr; loc && (loc->IsCleared() || loc->everCleared))
+			return true;
+		for (auto& e : p.mineEnemies) {
+			auto r = Lookup(e) ? Lookup(e)->As<RE::TESObjectREFR>() : nullptr;
+			if (!r) return false;  // not loaded: cannot tell, the location flag decides
+			auto a = r->As<RE::Actor>();
+			if (!r->IsDisabled() && !r->IsDeleted() && !(a && a->IsDead())) return false;
+		}
+		return true;
+	}
+
+	// game thread, after a death: once the last enemy of a mine's list died (they are loaded then), the mine counts as cleared
+	// for good, even where the game sets no "cleared" flag for the location (mines without a boss)
+	void OnEnemyDeath(RE::FormID dead)
+	{
+		std::scoped_lock l(Lock());
+		for (auto& p : g_props) {
+			if (p.type != "mine" || p.mineEnemies.empty() || St().contains(K("_clear", p.id))) continue;
+			bool mine = false;
+			for (auto& e : p.mineEnemies) if (auto f = Lookup(e); f && f->GetFormID() == dead) mine = true;
+			if (!mine) continue;
+			if (MineCleared(p)) {
+				St()[K("_clear", p.id)] = 1;
+				spdlog::info("estate {}: last enemy dead - cleared, for sale now", p.id);
+			}
+		}
+	}
+
 	// ----------------------------------------------------------------------------------------------- actions
 	// low rent (level 1) is praised by the tenants, once a day (deeds.json "fair_rent"); farms and mines pay the same at any rent level
 	static bool FairRentCounts(const Property& p) { return p.type != "farm" && p.type != "mine"; }
@@ -253,6 +289,10 @@ namespace LGD::Estates
 			if (p.id != id) continue;
 			if (Level(p) > 0) return "You already own this.";
 			if (!TownOn(p)) return "Property is switched off here (Book of Legend, Settings).";
+			if (!MineCleared(p)) {
+				spdlog::info("estate {}: not cleared yet - no sale", p.id);
+				return Tr("Nobody will work here while it is overrun. Clear it of its enemies first, then the mine is yours to buy.");
+			}
 			if (!pc || pc->GetItemCount(gold) < p.price) return "You don't have enough gold for that.";
 			pc->RemoveItem(gold, p.price, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
 			St()[K("", p.id)] = std::clamp(rentLevel, 0, 4) + 1;

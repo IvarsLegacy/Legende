@@ -15,7 +15,7 @@ SRC = os.path.join(ROOT, 'native', 'src')
 UI_FILES = ['Menu.cpp', 'MenuLegende.cpp', 'Prisma.cpp']        # every text-like literal counts here
 EXTRA = [os.path.join(ROOT, 'core', 'include', 'Legende', 'Econ.h')]  # tier, guard and trade event names
 LIT = re.compile(r'"((?:[^"\\]|\\.)*)"')
-TR = re.compile(r'\bTr\("((?:[^"\\]|\\.)*)"\)')
+TR = re.compile(r'\bTrF?\("((?:[^"\\]|\\.)*)"\s*[,)]')  # Tr("...") and TrF("...", args)
 SKIP_LINE = re.compile(r'#include|spdlog::|GetValue|SetValue|GetBoolValue|SetBoolValue|GetLongValue|SetLongValue|'
                        r'GetDoubleValue|SetDoubleValue|LookupForm|UiInvoke|GetMenuFrameworkFunction|SetSection|'
                        r'BeginTable|PushID|static_assert|\.esp"|Data/|\.json"|\.ini"')

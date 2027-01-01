@@ -415,6 +415,8 @@ static class Estates
             o["reSign"] = Ref(Fk(r["ref"]));
             o["reDeed"] = deed != null ? Ref(deed.Value) : null;
             o["reRentGlobal"] = rent != null ? Ref(rent.Value) : null;
+            // 1.3.4: a mine with enemies is sold only once its location is cleared (RE: _Location.IsCleared(), RE_MineNotClearedMsg)
+            if (type == "mine" && enemies.Count > 0 && loc != null) o["location"] = Ref(loc.Value);
             o["mineEnemies"] = enemies;
             o["note"] = string.Join("; ", notes);
             outProps.Add(o);

@@ -9,6 +9,14 @@
 # Check your file: python tools/check_translations.py <your file>
 _name	
 _by	
+Contract fulfilled. A courier will bring the {} pay.	
+Contract: {} of {} done.	
+Nobody will work here while it is overrun. Clear it of its enemies first, then the mine is yours to buy.	
+{} more attacks on your property.	
+A dragon fell in {}: your property there earns 18 % more for 5 days, and raiders keep away.	
+Legende took over {} properties from Real Estate. You can disable Real Estate now.	
+Moral {:+.0f}	
+{} has heard what people say about you, and believes it.	
 my Jarl	
 Neutral	
 Awakening - a grey sigil of light appears	
@@ -462,9 +470,9 @@ Best standing
 The hold that thinks best of you.	
 Worst standing	
 The hold that thinks least of you.	
+{} holds	
 Thane of	
 In how many holds you are Thane.	
-{} holds	
 Properties	
 Houses, shops, inns, farms and mines you own.	
 Income per week	
@@ -490,8 +498,8 @@ on its way
 A word in passing	
 A well-told story	
 Spread far and wide	
-Pay for it	
 {} % believed	
+Pay for it	
 rumour:{}:{}	
 That story is already on its way.	
 Stand next to a bard, an innkeeper or a beggar: they spread it.	
@@ -560,9 +568,9 @@ Earns about {} per week. Buy it at the sign on site.
 net per week	
 wages per week	
 ready to collect	
+{} more days	
 Trade	
 until tomorrow	
-{} more days	
  Trade changes every 4 days.	
 Steward	
 Collect supply crates	

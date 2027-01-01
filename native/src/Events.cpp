@@ -138,7 +138,11 @@ namespace LGD
 			Ctl ProcessEvent(const RE::TESDeathEvent* ev, RE::BSTEventSource<RE::TESDeathEvent>*) override
 			{
 				// only remember who died and who killed, then leave the event at once
-				if (!ev || !ev->dead || !ev->actorDying || g_ignoreDeaths) return Ctl::kContinue;
+				if (!ev || !ev->dead || !ev->actorDying) return Ctl::kContinue;
+				// 1.3.4: a mine is for sale once its enemies are dead, however they died (no deed, so the filters below do not apply)
+				const auto deadId = ev->actorDying->GetFormID();
+				SKSE::GetTaskInterface()->AddTask([deadId] { Estates::OnEnemyDeath(deadId); });
+				if (g_ignoreDeaths) return Ctl::kContinue;
 				// a kill typed into the console ("kill" to end a stuck fight or a bug) is no deed. The game is paused while the
 				// console is open, so its deaths arrive right after it closes (in-game 23.12.: up to 2 s later).
 				if (auto ui = RE::UI::GetSingleton(); (ui && ui->IsMenuOpen(RE::Console::MENU_NAME)) || SteadyMs() - g_consoleClosedMs.load() < 5000) {
