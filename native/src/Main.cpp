@@ -312,6 +312,22 @@ namespace
 		Book::Debug(c);
 	}
 	void DebugEstateMigrate(SFT*) { Estates::DebugRemigrate(); }
+	// test 1.3.4: a "seen raising the dead" entry at the old price (-10, daedric 1.5) seen by this actor, then the fix again
+	void DebugNecroOld(SFT*, RE::Actor* witness)
+	{
+		{
+			std::scoped_lock l(Lock());
+			auto& c = Engine();
+			Legende::Deed d;
+			d.key = "necromancy_seen"; d.day = Now(); d.moral = -10; d.axes.daedric = 1.5f;
+			if (auto* r = c.data.Act("necromancy_seen"); r && r->news) d.news = *r->news;
+			if (witness) d.witnesses.push_back(witness->GetFormID());
+			c.AddDeed(std::move(d));
+			c.state.stats.erase("fix135_necromancy");
+			spdlog::info("test: old necromancy entry added (witness {:X}), moral {:.1f}", witness ? witness->GetFormID() : 0u, c.Moral());
+		}
+		FixNecromancyDeeds();
+	}
 	void DebugMissiveP(SFT*, RE::TESQuest* q, bool done) { DebugMissive(q, done); }
 	// test: set one of Legende's own counters (state.stats, the same keys GetCounter reads); 0 removes it
 	// test: the same as Realmforge's RulerChanged message (LegendeAPI.h)
@@ -577,6 +593,7 @@ namespace
 		vm->RegisterFunction("IsModuleOn", S, IsModuleOn);
 		vm->RegisterFunction("DebugBook", S, DebugBook);
 		vm->RegisterFunction("DebugEstateMigrate", S, DebugEstateMigrate);
+		vm->RegisterFunction("DebugNecroOld", S, DebugNecroOld);
 		vm->RegisterFunction("DebugAliasRef", S, DebugAliasRef);
 		vm->RegisterFunction("DebugMissive", S, DebugMissiveP);
 		vm->RegisterFunction("DebugGesture", S, DebugGesture);
@@ -644,6 +661,7 @@ namespace
 			SettleAfterLoad();
 			ResetTransient();
 			SweepQuests(true);  // quests finished before installing Legende
+			FixNecromancyDeeds();  // 1.3.4
 			LogThanes();
 			Ethos::OnGameStart();
 			Book::GivePower(m->type == SKSE::MessagingInterface::kNewGame ? "new game" : "save loaded");

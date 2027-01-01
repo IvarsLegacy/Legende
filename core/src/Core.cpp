@@ -480,6 +480,17 @@ namespace Legende
 		return AddDeed(std::move(d));
 	}
 
+	// 1.3.4 (Nexus 01.01.: "-16 per raising tanks standing, a dragon gives +17"): the whole cost is one INI number
+	// (default 6), a third of it at most as the daedric axis (faith), the rest as ETHOS moral
+	void Core::NecromancyCost(float& moral, Axes& axes) const
+	{
+		const float p = std::max(0.0f, settings.necromancyPenalty);
+		const float k = std::max(0.1f, settings.axisToMoral);
+		axes = Axes{};
+		axes.daedric = std::min(0.5f, p / 3.0f / k);
+		moral = -(p - axes.daedric * k);
+	}
+
 	std::uint32_t Core::RecordAct(const std::string& actId, double now, Hold where, const std::vector<std::uint32_t>& witnesses, float amount, const Axes* axes)
 	{
 		auto* r = data.Act(actId);
@@ -503,6 +514,7 @@ namespace Legende
 			// the -3 of the theft itself comes from RecordTheft (ETHOS); being caught only adds weight for valuable loot
 			if (actId == "theft") d.moral = -std::min(12.0f, std::floor(amount / 200.0f));
 			d.axes = axes ? *axes : r->axes;
+			if (actId == "necromancy_seen") NecromancyCost(d.moral, d.axes);
 		}
 		if (r->news && settings.news) {
 			d.news = *r->news;

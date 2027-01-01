@@ -374,6 +374,22 @@ int main(int argc, char** argv)
 		c.RecordAct("theft", 1.2, Hold::WR, { 0x1234 }, 1000.0f);
 		CHECK(c.state.ethos < before - 4.9f, "valuable loot weighs more");
 
+		// 1.3.4: seen raising the dead costs NecromancyPenalty (6) in all, at most 3 a day
+		{
+			float m0 = c.Moral();
+			c.RecordAct("necromancy_seen", 1.3, Hold::WR, { 0x1234 });
+			CHECK(std::fabs(c.Moral() - m0 + 6.0f) < 0.01f, "necromancy costs 6, delta=%.2f", c.Moral() - m0);
+			c.RecordAct("necromancy_seen", 1.31, Hold::WR, { 0x1234 });
+			c.RecordAct("necromancy_seen", 1.32, Hold::WR, { 0x1234 });
+			float m3 = c.Moral();
+			c.RecordAct("necromancy_seen", 1.33, Hold::WR, { 0x1234 });
+			CHECK(std::fabs(c.Moral() - m3) < 0.01f, "fourth raising on one day costs nothing, delta=%.2f", c.Moral() - m3);
+			c.settings.necromancyPenalty = 0;
+			float mz = c.Moral();
+			c.RecordAct("necromancy_seen", 3.0, Hold::WR, { 0x1234 });
+			CHECK(std::fabs(c.Moral() - mz) < 0.01f, "NecromancyPenalty 0 = off");
+			c.settings.necromancyPenalty = 6;
+		}
 		// statistics like ETHOS: a draugr in DraugrFaction and DraugrRace counts once
 		KillInfo dr; dr.factions = { "DraugrFaction" }; dr.races = { "DraugrRace" }; dr.hostileAtDeath = true;
 		c.RecordKill(dr, 2.0);

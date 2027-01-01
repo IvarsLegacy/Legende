@@ -92,6 +92,7 @@ Good to know
 - Realmforge (1.3.0, optional): founding your realm, conquering or negotiating cities, becoming Jarl, plundering,
   executing or pardoning prisoners and changing taxes count as deeds in that hold. In holds you rule, people greet
   you as their Jarl and the guards salute. Realmforge reads your standing there for how content the people are.
+- Raising the dead (1.3.4, Nexus report) counts only when peaceful people see it, not the draugr or bandits you are fighting, and costs 6 instead of 16 (Legende.ini [Tuning] NecromancyPenalty, 0 = off; at most 3 a day). Older entries are corrected once when you load your save.
 - Mines full of enemies (1.3.4, Nexus report) are for sale only once you cleared them, as in Real Estate:
   Embershard, Bilegulch, Halted Stream, Knifepoint Ridge, Kolskeggr, Northwind and Redbelly. Before, buying one
   first simply removed its bandits. The sign tells you when it is not safe yet.

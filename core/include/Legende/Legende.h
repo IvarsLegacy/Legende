@@ -216,6 +216,7 @@ namespace Legende
 		     contracts = true;    // 1.2: contracts from the Jarl and the guilds, by courier
 		bool statistics = true;     // ETHOS statistics (MCM switch; switching off clears them, like ETHOS)
 		float axisToMoral = 4.0f;   // one axis point = 4 moral points
+		float necromancyPenalty = 6.0f;  // 1.3.4 (Nexus): moral cost of being seen raising the dead (was 16), INI [Tuning]
 		float fameScale = 1.0f;
 		float remarkVolume = 1.0f;  // 1.2.1: volume of the voiced remarks as you pass (Legende.ini [Tuning] RemarkVolume, percent)
 		float racism = 1.0f;        // how strongly Skyrim judges the player's race (SR Improved SRTRacismMult; 0 = off)
@@ -411,6 +412,7 @@ namespace Legende
 		// Checks a quest's branches; when one matches and the quest was not yet counted, records it. Returns deed id or 0.
 		std::uint32_t CheckQuest(const std::string& edid, const GameQuery& q, double now, Hold where = Hold::None);
 		std::uint32_t RecordKill(const KillInfo& k, double now);
+		void NecromancyCost(float& moral, Axes& axes) const;  // 1.3.4: necromancy_seen from settings.necromancyPenalty
 		std::uint32_t RecordAct(const std::string& actId, double now, Hold where, const std::vector<std::uint32_t>& witnesses, float amount = 0,
 		                        const Axes* axes = nullptr);  // axes: instead of the act's own (1.3.1 AFDI: its per-artifact values)
 		// ShadowMask: a guard saw the player take the mask off - the outlaw's deeds become the player's, and that is news

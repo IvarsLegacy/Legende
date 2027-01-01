@@ -383,6 +383,16 @@ namespace LGD
 			}
 		} g_shout;
 
+		// 1.3.4 (Nexus 01.01.: "seen raising the dead" by the draugr I fought): a witness is a person (ActorTypeNPC) who is
+		// not fighting the player: no draugr, skeletons or animals, no bandit or necromancer in the fight, no follower or thrall
+		bool NecroWitness(RE::Actor* a, RE::PlayerCharacter* pc)
+		{
+			if (!a || !pc || a->IsPlayerTeammate() || a->IsCommandedActor()) return false;
+			if (!a->HasKeywordString("ActorTypeNPC") || a->HasKeywordString("ActorTypeUndead")) return false;
+			if (a->IsHostileToActor(pc)) return false;
+			return true;
+		}
+
 		// the player raised a corpse (any Reanimate effect: Raise Zombie, Dead Thrall, mod spells). Casting alone is nothing;
 		// it is a deed only when someone awake sees it (Skyrim Reputation counted the necromancy people saw).
 		void OnReanimate(RE::TESObjectREFR* corpse, RE::FormID effect)
@@ -394,7 +404,7 @@ namespace LGD
 			auto pc = RE::PlayerCharacter::GetSingleton();
 			auto w = Witnesses(pc, 2000.0f);
 			std::erase(w, corpse->GetFormID());
-			std::erase_if(w, [](std::uint32_t id) { auto a = RE::TESForm::LookupByID<RE::Actor>(id); return !a || a->IsPlayerTeammate() || a->IsCommandedActor(); });
+			std::erase_if(w, [pc](std::uint32_t id) { return !NecroWitness(RE::TESForm::LookupByID<RE::Actor>(id), pc); });
 			if (w.empty()) return;
 			g_necroAt = t;
 			g_necroRaised.insert(corpse->GetFormID());
@@ -849,6 +859,35 @@ namespace LGD
 	void DebugMissive(RE::TESQuest* q, bool done) { Missive(q, done); }
 
 	void RequestUpdate(unsigned what) { g_dirty |= what; Queue(); }
+	// 1.3.4, once per save: "seen raising the dead" from before cost 16 each, and enemies in the fight counted as witnesses.
+	// Entries nobody peaceful saw (or whose witnesses are gone: draugr and bandits in dungeons are not kept) lose their
+	// cost and stay a secret; the others now cost what NecromancyPenalty says.
+	void FixNecromancyDeeds()
+	{
+		auto pc = RE::PlayerCharacter::GetSingleton();
+		if (!pc) return;
+		std::scoped_lock l(Lock());
+		auto& c = Engine();
+		if (c.state.stats.contains("fix135_necromancy")) return;
+		c.state.stats["fix135_necromancy"] = 1;
+		int cleared = 0, rescaled = 0;
+		float before = c.Moral();
+		for (auto& d : c.state.deeds) {
+			if (d.key != "necromancy_seen" || d.moral > -9.99f) continue;  // only entries at the old price (-10 moral, +1.5 daedric)
+			bool seen = false;
+			for (auto id : d.witnesses) if (NecroWitness(RE::TESForm::LookupByID<RE::Actor>(id), pc)) seen = true;
+			float m = 0; Axes ax{};
+			if (seen) c.NecromancyCost(m, ax);
+			else { d.witnesses.clear(); d.news.vis = Vis::Secret; }
+			c.state.ethos = std::clamp(c.state.ethos + (m - d.moral), -500.0f, 500.0f);
+			c.state.axes += ax;
+			c.state.axes += d.axes * -1.0f;
+			d.moral = m; d.axes = ax;
+			(seen ? rescaled : cleared)++;
+		}
+		if (cleared + rescaled) spdlog::info("1.3.4 necromancy fix: {} entries without a peaceful witness cleared, {} rescaled, moral {:.0f} -> {:.0f}", cleared, rescaled, before, c.Moral());
+	}
+
 	void SettleAfterLoad()
 	{
 		g_settleUntil = SettleClock() + 5.0;

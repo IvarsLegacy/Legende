@@ -100,6 +100,7 @@ namespace LGD
 	void InvalidateListener(RE::FormID id);
 	void RequestUpdate(unsigned what);
 	void SettleAfterLoad();  // Events.cpp: 5 s without any Legende work after a save is loaded / a new game
+	void FixNecromancyDeeds();  // Events.cpp, 1.3.4: old "seen raising the dead" entries, once per save
 	void DebugMissive(RE::TESQuest* q, bool done);  // test entry: a Missives job finished / failed
 	void RequestActor(RE::FormID id);  // judge this one actor on the next frame  // Events.cpp: queue work for the next frame (bits below)
 	namespace Upd { enum : unsigned { kNearby = 1, kEffects = 2, kSuspicion = 4, kHerald = 8, kForsworn = 16, kHouse = 32, kStats = 64, kLook = 128, kCrime = 256, kQuests = 512, kAll = 1023 }; }

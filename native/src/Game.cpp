@@ -134,6 +134,7 @@ namespace LGD
 		if (g_ignoreDeaths) spdlog::warn("debug: deaths are ignored (Legende.ini [Debug] IgnoreDeaths)");
 		s.axisToMoral = static_cast<float>(ini.GetDoubleValue("Tuning", "AxisToMoral", s.axisToMoral));
 		s.fameScale = static_cast<float>(ini.GetDoubleValue("Tuning", "FameScale", s.fameScale));
+		s.necromancyPenalty = std::clamp(static_cast<float>(ini.GetDoubleValue("Tuning", "NecromancyPenalty", s.necromancyPenalty)), 0.0f, 50.0f);
 		s.racism = std::clamp(static_cast<float>(ini.GetDoubleValue("Tuning", "RacePrejudice", s.racism)), 0.0f, 3.0f);
 		s.remarkVolume = std::clamp(static_cast<float>(ini.GetDoubleValue("Tuning", "RemarkVolume", 100.0)) / 100.0f, 0.0f, 1.0f);
 		spdlog::info("settings loaded (behavior={}, relationships={}, outcast={})", s.npcBehavior, s.relationships, s.outcast);
