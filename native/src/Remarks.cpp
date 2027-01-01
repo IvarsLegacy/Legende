@@ -363,6 +363,7 @@ namespace LGD::Remarks
 			if (c.Stat("contracts_done") > 0) keys.emplace_back("contract");
 			if (c.Stat("act:outlaw_unmasked") > 0) keys.emplace_back("outlaw");
 			if (c.Stat("ag_rank") >= 4 && Integr::On("AdventurersGuild")) keys.emplace_back("guild");  // 1.3.3: Adventurers Guild rank B or higher
+			if (c.Stat("isekai_rank") >= 4 && Integr::On("IsekaiHero")) keys.emplace_back("isekai");  // 1.3.4: Isekai Hero System Rank B or higher
 			keys.emplace_back("everyday");
 			line = PickLine("new", g_new, keys[std::uniform_int_distribution<std::size_t>(0, keys.size() - 1)(g_rng)]);
 		}

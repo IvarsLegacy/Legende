@@ -92,6 +92,12 @@ Good to know
 - Realmforge (1.3.0, optional): founding your realm, conquering or negotiating cities, becoming Jarl, plundering,
   executing or pardoning prisoners and changing taxes count as deeds in that hold. In holds you rule, people greet
   you as their Jarl and the guards salute. Realmforge reads your standing there for how content the people are.
+- Isekai Hero (1.3.4, optional): the System's gift is not fame. When a HERO or ASCENDED blessing lifts your skills,
+  your reputation still counts only the skill you earned yourself (measured skill by skill, so SHATTERED and CUSTOM
+  blessings are handled too, and a Reboot that gives your old body back takes the gift back). The gift becomes a story
+  once, and so does every new System Rank from D to S (rank S: title "Otherworlder"; from rank B people remark on you).
+  The System pays System Points for every title earned by deeds and every 100 fame, multiplied like its own rewards
+  (Legende.ini [IsekaiHero] PointsPerTitle = 3, PointsPerFame = 5, 0 = off). Quests, kills and guild work it pays itself.
 - Raising the dead (1.3.4, Nexus report) counts only when peaceful people see it, not the draugr or bandits you are fighting, and costs 6 instead of 16 (Legende.ini [Tuning] NecromancyPenalty, 0 = off; at most 3 a day). Older entries are corrected once when you load your save.
 - Mines full of enemies (1.3.4, Nexus report) are for sale only once you cleared them, as in Real Estate:
   Embershard, Bilegulch, Halted Stream, Knifepoint Ridge, Kolskeggr, Northwind and Redbelly. Before, buying one

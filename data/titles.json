@@ -934,6 +934,19 @@
     }
    },
    "nameDe": "Abenteurer vom Rang S"
+  },
+  {
+   "id": "isekai_rank_s",
+   "name": "Otherworlder",
+   "kind": "earned",
+   "tone": "heroic",
+   "when": {
+    "stat": {
+     "isekai_rank": 6
+    }
+   },
+   "note": "Isekai Hero, optional (IsekaiHero.cpp): System Rank S. Not paid in System Points itself (no loop)",
+   "nameDe": "Weltenwanderer / Weltenwanderin"
   }
  ]
 }

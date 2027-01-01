@@ -281,6 +281,12 @@ namespace LGD
 	// optional OStim / SexLab: love scenes with the player (Intimacy.cpp)
 	namespace Intimacy { void Init(); }
 	namespace Guild { void Init(); bool StampDiscount(); void FollowStamp(); }  // 1.3.3 Adventurers Guild: ranks, crest stamps, leader board become stories
+	namespace Isekai  // 1.3.4 Isekai Hero (IsekaiHero.cpp): the System's gift is not fame, its ranks are stories, renown pays System Points
+	{
+		void Init(); void OnMessage(const SKSE::MessagingInterface::Message* m); void ResetTransient();
+		int OwnSkill(const Legende::Core& c, std::size_t i, int raw); void SeeSkills(const std::array<int, 12>& raw);
+		void PayRenown(Legende::Core& c, double now); int Debug(const std::string& what, int a, int b);
+	}
 	namespace Afdi { void Init(); }  // 1.3.1 Aetherium Forge Destroys Items: artifacts destroyed in the forge are deeds
 	namespace Herald { void Load(const std::string& dataFolder); void Tick(); bool Near(); int Buy(int index); }
 

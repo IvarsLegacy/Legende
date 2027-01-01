@@ -17,6 +17,7 @@ A dragon fell in {}: your property there earns 18 % more for 5 days, and raiders
 Legende took over {} properties from Real Estate. You can disable Real Estate now.	
 Moral {:+.0f}	
 {} has heard what people say about you, and believes it.	
+The System takes note of your renown: +{} System Points.	
 my Jarl	
 Neutral	
 Awakening - a grey sigil of light appears	
@@ -253,6 +254,13 @@ Adventurers Guild: Rank A
 Adventurers Guild: Rank S	
 Earned a hold's crest on the Guild Card	
 Your party passed the Golden Hand	
+A stranger with a veteran's skill	
+A power no mortal should have	
+The System: Rank D	
+The System: Rank C	
+The System: Rank B	
+The System: Rank A	
+The System: Rank S	
 What the people of each hold think of you, from -100 to +100.	
 Standing per hold (-100 .. +100)	
 %s (here)	

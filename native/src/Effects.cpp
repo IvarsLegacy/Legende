@@ -75,8 +75,13 @@ namespace LGD
 				{ "Conjuration", RE::ActorValue::kConjuration }, { "Restoration", RE::ActorValue::kRestoration }, { "Enchanting", RE::ActorValue::kEnchanting } };
 			auto avo = pc->AsActorValueOwner();
 			if (!avo) return;
-			auto& stats = Engine().state.stats;
-			for (auto& [name, av] : skills) stats[std::string("skill:") + name] = static_cast<std::int32_t>(avo->GetBaseActorValue(av));
+			auto& c = Engine();
+			auto& stats = c.state.stats;
+			// 1.3.4 Isekai Hero: what the System handed over (HERO / ASCENDED skill floor) is not the player's own (IsekaiHero.cpp)
+			std::array<int, 12> raw{};
+			for (std::size_t i = 0; i < raw.size(); ++i) raw[i] = static_cast<int>(avo->GetBaseActorValue(skills[i].second));
+			Isekai::SeeSkills(raw);
+			for (std::size_t i = 0; i < raw.size(); ++i) stats[std::string("skill:") + skills[i].first] = Isekai::OwnSkill(c, i, raw[i]);
 			// the player's race for Skyrim Reputation's race scores (srstats.json "race:<Race>"); a vampire keeps the race
 			// Race mods give the player own copies (e.g. "Nord DZ"): the vanilla race is found by name in the editor ID or the race name
 			std::string race;
@@ -129,6 +134,7 @@ namespace LGD
 			was = c.settings.barterShared;
 			spdlog::info("prices: Legende's band {} (another mod's discount {})", was ? "halved" : "full", was ? "applies here" : "does not apply");
 		}
+		Isekai::PayRenown(c, Now());  // 1.3.4: titles and fame the System pays for (only with Isekai Hero)
 		const auto e = c.Effects(HoldOfRef(pc), Now());   // all neutral when the module is off
 		const bool on = c.settings.gameEffects;
 		ApplyAV(pc, RE::ActorValue::kSpeech, "speech", on ? e.speechBonus + (hooded ? 0.0f : e.speechPenalty) : 0.0f);

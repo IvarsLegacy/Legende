@@ -328,6 +328,8 @@ namespace
 		}
 		FixNecromancyDeeds();
 	}
+	// test 1.3.4 Isekai Hero without the mod: fake / tier / rebirth / state / see / forget / granted / pay / gift / own (IsekaiHero.cpp)
+	std::int32_t DebugIsekai(SFT*, RE::BSFixedString what, std::int32_t a, std::int32_t b) { return Isekai::Debug(what.c_str(), a, b); }
 	void DebugMissiveP(SFT*, RE::TESQuest* q, bool done) { DebugMissive(q, done); }
 	// test: set one of Legende's own counters (state.stats, the same keys GetCounter reads); 0 removes it
 	// test: the same as Realmforge's RulerChanged message (LegendeAPI.h)
@@ -594,6 +596,7 @@ namespace
 		vm->RegisterFunction("DebugBook", S, DebugBook);
 		vm->RegisterFunction("DebugEstateMigrate", S, DebugEstateMigrate);
 		vm->RegisterFunction("DebugNecroOld", S, DebugNecroOld);
+		vm->RegisterFunction("DebugIsekai", S, DebugIsekai);
 		vm->RegisterFunction("DebugAliasRef", S, DebugAliasRef);
 		vm->RegisterFunction("DebugMissive", S, DebugMissiveP);
 		vm->RegisterFunction("DebugGesture", S, DebugGesture);
@@ -654,12 +657,14 @@ namespace
 			Intimacy::Init();
 			Afdi::Init();
 			Guild::Init();
+			Isekai::Init();
 			if (auto ui = RE::UI::GetSingleton()) ui->AddEventSink<RE::MenuOpenCloseEvent>(&g_firstGame);
 			spdlog::info("Legende ready");
 		} else if (m->type == SKSE::MessagingInterface::kPostLoadGame) {
 			StartOnFirstGame();
 			SettleAfterLoad();
 			ResetTransient();
+			Isekai::ResetTransient();
 			SweepQuests(true);  // quests finished before installing Legende
 			FixNecromancyDeeds();  // 1.3.4
 			LogThanes();
@@ -672,6 +677,7 @@ namespace
 			StartOnFirstGame();
 			SettleAfterLoad();
 			ResetTransient();
+			Isekai::ResetTransient();
 			Ethos::OnGameStart();
 			Book::GivePower(m->type == SKSE::MessagingInterface::kNewGame ? "new game" : "save loaded");
 			Estates::OnLoad();
@@ -858,6 +864,7 @@ extern "C" __declspec(dllexport) bool SKSEPlugin_Load(const SKSE::LoadInterface*
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	// messages from other plugins (Heartbound): LegendeAPI.h
 	SKSE::GetMessagingInterface()->RegisterListener(nullptr, [](SKSE::MessagingInterface::Message* m) {
+		LGD::Isekai::OnMessage(m);  // 1.3.4: Isekai Hero's kStateChanged (sender IsekaiHeroSKSE; checked inside)
 		if (m && m->type == LegendeAPI::kRulerChanged && m->data && m->dataLen >= sizeof(LegendeAPI::RulerChanged)) {
 			const auto r = *static_cast<const LegendeAPI::RulerChanged*>(m->data);
 			LGD::Realm::SetRuler(r.hold, r.rulerKind, r.jarl);

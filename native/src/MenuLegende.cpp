@@ -51,7 +51,10 @@ namespace LGD::UI
 				{ "artifact_destroyed", "Destroyed an artifact in the Aetherium Forge" },
 				{ "ag_registered", "Joined the Adventurers Guild" }, { "ag_rank_d", "Adventurers Guild: Rank D" }, { "ag_rank_c", "Adventurers Guild: Rank C" },
 				{ "ag_rank_b", "Adventurers Guild: Rank B" }, { "ag_rank_a", "Adventurers Guild: Rank A" }, { "ag_rank_s", "Adventurers Guild: Rank S" },
-				{ "ag_hold_stamp", "Earned a hold's crest on the Guild Card" }, { "ag_rival_passed", "Your party passed the Golden Hand" } };
+				{ "ag_hold_stamp", "Earned a hold's crest on the Guild Card" }, { "ag_rival_passed", "Your party passed the Golden Hand" },
+				{ "isekai_hero", "A stranger with a veteran's skill" }, { "isekai_ascended", "A power no mortal should have" },
+				{ "isekai_rank_d", "The System: Rank D" }, { "isekai_rank_c", "The System: Rank C" }, { "isekai_rank_b", "The System: Rank B" },
+				{ "isekai_rank_a", "The System: Rank A" }, { "isekai_rank_s", "The System: Rank S" } };
 			for (auto& [id, label] : k)
 				if (d.key == id) return Tr(label);
 			return d.key;

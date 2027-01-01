@@ -55,6 +55,7 @@ namespace LGD::Integr
 			Add("EconomyOverhaul", "Economy Overhaul", "EconomyOverhaulandSpeechcraftImprovements.esp", "Its haggling perks already move prices: Legende's price band is halved and the total kept within limits.");
 			Add("AFDI", "Aetherium Forge Destroys Items", "Aetherium Forge Destroys Items.esp", "Destroying an artifact in the Aetherium Forge counts as a deed, with the reputation values AFDI gives it.");
 			Add("AdventurersGuild", "Adventurers Guild", "AdventurersGuild.esp", "Guild promotions, hold crest stamps and passing the Golden Hand become stories; a stamp's guild discount and Legende's prices do not stack.");
+			Add("IsekaiHero", "Isekai Hero", "IsekaiHero.esp", "What the System hands you is not fame; its gifts and your System Rank become stories, and your titles and fame earn System Points.");
 			const auto fixed = g_defs.size();
 			// one switch per other mod that data/modlinks.json and data/quests_mods.json know
 			auto plugins = ModLinks::Plugins();

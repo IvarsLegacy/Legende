@@ -454,6 +454,26 @@ int main(int argc, char** argv)
 			f.RecordAct("artifact_destroyed", 7.5, Hold::RI, {});
 			CHECK(std::fabs(f.TotalAxes().aedric - a1.aedric - 2) < 0.01f, "without AFDI's values the act's own: %.1f", f.TotalAxes().aedric - a1.aedric);
 		}
+		{  // 1.3.4 Isekai Hero: the System's gift and ranks are stories without morality; rank S earns "Otherworlder"; a gifted skill floor is not reputation
+			Core f = base;
+			const float m0 = f.Moral(), fame0 = f.Fame();
+			for (auto id : { "isekai_hero", "isekai_ascended", "isekai_rank_d", "isekai_rank_c", "isekai_rank_b", "isekai_rank_a", "isekai_rank_s" })
+				CHECK(f.RecordAct(id, 8.0, Hold::WR, {}) != 0, "%s recorded", id);
+			CHECK(std::fabs(f.Moral() - m0) < 0.01f, "no morality from the System: %.2f -> %.2f", m0, f.Moral());
+			CHECK(f.Fame() > fame0 + 10.0f, "fame rises: %.1f -> %.1f", fame0, f.Fame());
+			auto has = [&](const char* id) { auto u = f.UnlockedTitles(8.0); return std::find(u.begin(), u.end(), id) != u.end(); };
+			CHECK(!has("isekai_rank_s"), "no Otherworlder before rank S");
+			f.state.stats["isekai_rank"] = 6;
+			CHECK(has("isekai_rank_s"), "rank S: Otherworlder");
+			Core g = base, h = base;
+			for (auto k : { "LightArmor", "HeavyArmor", "Block", "Marksman", "OneHanded", "TwoHanded", "Illusion", "Destruction", "Alteration", "Conjuration", "Restoration", "Enchanting" }) {
+				g.state.stats[std::string("skill:") + k] = 100;  // an ASCENDED body counted as the player's own
+				h.state.stats[std::string("skill:") + k] = 20;   // the same body with the gift taken off (IsekaiHero.cpp OwnSkill)
+			}
+			const auto ag = g.TotalAxes(), ah = h.TotalAxes();
+			CHECK(ag.dependability > ah.dependability + 1.0f && ag.ambition > ah.ambition + 1.0f && ag.aedric > ah.aedric,
+				"skills 100 vs own 20: dependability %.1f/%.1f ambition %.1f/%.1f aedric %.1f/%.1f", ag.dependability, ah.dependability, ag.ambition, ah.ambition, ag.aedric, ah.aedric);
+		}
 		{  // 1.3.3 Adventurers Guild: rank stories carry no morality; B stays in its hold, A and S travel
 			Core f = base;
 			const float m0 = f.Moral(), fame0 = f.Fame();
