@@ -34,6 +34,11 @@ How to use
   Only people within about 5 metres speak (1.2.1), at full volume only close by; the range is "near" in remarks.json.
   Too loud? Book of Legend > Settings > "Volume of remarks" (100/75/50/25 %, Legende.ini [Tuning] RemarkVolume);
   whispered gossip is always half as loud.
+- Alternate start (1.3.4): Book of Legend > Settings > "Dragonborn and dragon talk" off (Legende.ini [Modules]
+  DragonbornComments = 0) silences every line of Legende that takes you for the Dragonborn or talks of your dragons:
+  the voiced greetings ("Dragonborn!", "You saved us all"), title greetings (Dragonborn, Dragonslayer, Dragon Hunter,
+  Bane of Alduin, Bane of Miraak, the Loudmouth), "Heard he slew another dragon." and the herald's dragon news.
+  The base game's own Dragonborn lines are not touched.
 - Property (1.1): expand each property up to "Grand Monopoly" (more income), hire guards, collect supply crates in the
   Book of Legend. Bandits, Forsworn or vampires raid unguarded property now and then; switch: module "Raids on your
   property" or Legende.ini [Modules] EstateRaids = 0. Trade events change every 4 days, a slain dragon or cleared

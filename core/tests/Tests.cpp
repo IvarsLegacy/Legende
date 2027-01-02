@@ -454,6 +454,20 @@ int main(int argc, char** argv)
 			f.RecordAct("artifact_destroyed", 7.5, Hold::RI, {});
 			CHECK(std::fabs(f.TotalAxes().aedric - a1.aedric - 2) < 0.01f, "without AFDI's values the act's own: %.1f", f.TotalAxes().aedric - a1.aedric);
 		}
+		{  // 1.3.4 (Nexus, Alternate Start): the dragon titles are marked; with dragon talk off nobody addresses you by them
+			Core f = base;
+			int marked = 0;
+			for (auto& t : f.data.titles) marked += t.dragon ? 1 : 0;
+			auto title = [&](const char* id) { return std::find_if(f.data.titles.begin(), f.data.titles.end(), [&](const TitleDef& t) { return t.id == id; }); };
+			CHECK(marked == 6 && title("drachenblut")->dragon && title("drachenjaeger")->dragon && !title("held")->dragon, "dragon titles marked: %d", marked);
+			Judgement j{}; j.level = Level::Admired;
+			f.state.activeTitle = "drachenblut";
+			CHECK(f.AddressFor(j, Npc(0x42, Hold::WR), 2.0) == "Dragonborn", "on: \"%s\"", f.AddressFor(j, Npc(0x42, Hold::WR), 2.0).c_str());
+			f.settings.dragonTalk = false;
+			CHECK(f.AddressFor(j, Npc(0x42, Hold::WR), 2.0).empty(), "off: \"%s\"", f.AddressFor(j, Npc(0x42, Hold::WR), 2.0).c_str());
+			f.state.activeTitle = "held";
+			CHECK(!f.AddressFor(j, Npc(0x42, Hold::WR), 2.0).empty(), "off, other title still said: \"%s\"", f.AddressFor(j, Npc(0x42, Hold::WR), 2.0).c_str());
+		}
 		{  // 1.3.4 Isekai Hero: the System's gift and ranks are stories without morality; rank S earns "Otherworlder"; a gifted skill floor is not reputation
 			Core f = base;
 			const float m0 = f.Moral(), fame0 = f.Fame();

@@ -67,7 +67,8 @@ Function ForswornTempEnemy() Global Native
 ; tests: open:<tab> estate:<id> cmd:<lgSend text> pad:<up|down|lb|rb|a|b> close dump (writes the page to LegendeCore.log)
 Function DebugBook(String cmd) Global Native
 Function DebugEstateMigrate() Global Native  ; test: take Real Estate's safe over again
-Int Function DebugIsekai(String what, Int a, Int b) Global Native  ; test 1.3.4: Isekai Hero link with a stand-in for the mod
+Int Function DebugIsekai(String what, Int a, Int b) Global Native
+Int Function DebugDragon(String what, Actor a) Global Native  ; test 1.3.4: Isekai Hero link with a stand-in for the mod
 Function DebugNecroOld(Actor witness) Global Native  ; test 1.3.4: old-price necromancy entry, then the one-time fix
 ObjectReference Function DebugAliasRef(Quest q, String aliasName) Global Native  ; test: what a quest alias points to
 Function DebugMissive(Quest q, Bool done) Global Native  ; test: a Missives job finished / failed

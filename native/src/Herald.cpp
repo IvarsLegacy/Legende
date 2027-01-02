@@ -43,6 +43,16 @@ namespace LGD::Herald
 			return m.get();
 		}
 
+		// news the "dragon" category cries (dragons slain, the Voice, the Greybeards, Alduin, Miraak)
+		bool DragonNews(const Deed& d)
+		{
+			for (auto& cat : g_cats)
+				if (cat.id == "dragon")
+					for (auto& t : d.news.topics)
+						if (cat.topics.contains(t)) return true;
+			return false;
+		}
+
 		// the category of the headline deed in this hold (Brisanz x share of people who heard x memory)
 		int Headline(Hold h, double now)
 		{
@@ -52,6 +62,7 @@ namespace LGD::Herald
 			for (auto& d : c.state.deeds) {
 				if (!d.news.isNews() || (d.news.vis == Vis::Secret && !d.surfaced)) continue;
 				if (now - d.spreadFrom > 30) continue;  // heralds cry fresh news only
+				if (!c.settings.dragonTalk && DragonNews(d)) continue;  // 1.3.4: no "A dragon has fallen!" (Alternate Start)
 				const float s = d.news.brisanz * c.Coverage(d, h, now) * c.Weight(d, now);
 				if (s > bestScore) { bestScore = s; best = &d; }
 			}
@@ -137,6 +148,14 @@ namespace LGD::Herald
 	// game thread, on arriving somewhere and every few seconds only while a herald's gate is near (Events.cpp)
 	static bool g_near = false;
 	bool Near() { return g_near; }
+
+	// test (1.3.4): is the headline the herald would cry where the player stands dragon news? caller holds Lock()
+	int DebugHeadlineIsDragon()
+	{
+		const int cat = Headline(HoldOfRef(RE::PlayerCharacter::GetSingleton()), Now());
+		spdlog::info("herald test: headline category {} ({})", cat, cat >= 0 && cat < static_cast<int>(g_cats.size()) ? g_cats[static_cast<std::size_t>(cat)].id : "?");
+		return cat >= 0 && cat < static_cast<int>(g_cats.size()) && g_cats[static_cast<std::size_t>(cat)].id == "dragon" ? 1 : 0;
+	}
 
 	void Tick()
 	{

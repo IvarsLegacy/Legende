@@ -138,6 +138,7 @@ namespace Legende
 		std::string side;
 		float       fadeDays = 0;
 		bool        suffix = false;
+		bool        dragon = false;   // 1.3.4: takes the player for the Dragonborn / a dragon slayer (Settings::dragonTalk)
 	};
 	// Skyrim Reputation (Improved) stat contributions, data/srstats.json. One rule = one term of SR's SetTotal<Axis>Score:
 	//   value = sum(weight * stat) / div (truncated like SR's "as Int" if truncate), then min(value, cap) when cap > 0,
@@ -213,7 +214,8 @@ namespace Legende
 		     remarks = true,  // unvoiced remarks as a subtitle line
 		     estateRaids = true,  // 1.1: raiders hit unguarded property
 		     barterShared = false,  // not in the INI: set by the DLL when Economy Overhaul is loaded and its link is on
-		     contracts = true;    // 1.2: contracts from the Jarl and the guilds, by courier
+		     contracts = true,    // 1.2: contracts from the Jarl and the guilds, by courier
+		     dragonTalk = true;   // 1.3.4 (Nexus, Alternate Start): people call you Dragonborn / speak of your dragons (INI DragonbornComments)
 		bool statistics = true;     // ETHOS statistics (MCM switch; switching off clears them, like ETHOS)
 		float axisToMoral = 4.0f;   // one axis point = 4 moral points
 		float necromancyPenalty = 6.0f;  // 1.3.4 (Nexus): moral cost of being seen raising the dead (was 16), INI [Tuning]

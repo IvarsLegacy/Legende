@@ -292,6 +292,7 @@ namespace Legende
 				if (t.contains("minMoral")) d.minMoral = t["minMoral"].get<int>();
 				if (t.contains("maxMoral")) d.maxMoral = t["maxMoral"].get<int>();
 				d.fadeDays = t.value("fadeDays", 0.0f);
+				d.dragon = t.value("dragon", false);
 				d.suffix = t.value("suffix", false);
 				if (t.contains("when")) {
 					auto& w = t["when"];

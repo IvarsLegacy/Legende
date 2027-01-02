@@ -330,6 +330,30 @@ namespace
 	}
 	// test 1.3.4 Isekai Hero without the mod: fake / tier / rebirth / state / see / forget / granted / pay / gift / own (IsekaiHero.cpp)
 	std::int32_t DebugIsekai(SFT*, RE::BSFixedString what, std::int32_t a, std::int32_t b) { return Isekai::Debug(what.c_str(), a, b); }
+	// test (1.3.4 dragon talk): title <id> | worn | greet (a = voiced NPC) | everyday | deed (a dragon slain, witnessed here) | headline | global
+	std::int32_t DebugDragon(SFT*, RE::BSFixedString whatIn, RE::Actor* a)
+	{
+		std::string what = whatIn.c_str();
+		std::ranges::transform(what, what.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+		std::scoped_lock l(Lock());
+		auto& c = Engine();
+		if (what.starts_with("title ")) { c.state.activeTitle = what.substr(6); c.state.ownedTitles.insert(c.state.activeTitle); return 1; }
+		if (what == "deed") {  // a dragon slain, seen by the people loaded nearby
+			auto pc = RE::PlayerCharacter::GetSingleton();
+			std::vector<std::uint32_t> w;
+			if (auto pl = RE::ProcessLists::GetSingleton())
+				for (auto& h : pl->highActorHandles)
+					if (auto x = h.get(); x && !x->IsDead() && w.size() < 24) w.push_back(x->GetFormID());
+			Legende::KillInfo k;  // the same path as a real dragon kill (Events.cpp): the kill rule matches the race
+			k.races = { "DragonRace" };
+			k.where = HoldOfRef(pc);
+			k.witnesses = w;
+			return c.RecordKill(k, Now()) != 0 ? static_cast<std::int32_t>(w.size()) : -1;
+		}
+		if (what == "headline") return Herald::DebugHeadlineIsDragon();
+		if (what == "global") { auto g = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESGlobal>(0xC88, "LegendeStimmen.esp"); return g ? static_cast<std::int32_t>(g->value) : -1; }
+		return Remarks::DebugDragon(what, a);
+	}
 	void DebugMissiveP(SFT*, RE::TESQuest* q, bool done) { DebugMissive(q, done); }
 	// test: set one of Legende's own counters (state.stats, the same keys GetCounter reads); 0 removes it
 	// test: the same as Realmforge's RulerChanged message (LegendeAPI.h)
@@ -597,6 +621,7 @@ namespace
 		vm->RegisterFunction("DebugEstateMigrate", S, DebugEstateMigrate);
 		vm->RegisterFunction("DebugNecroOld", S, DebugNecroOld);
 		vm->RegisterFunction("DebugIsekai", S, DebugIsekai);
+		vm->RegisterFunction("DebugDragon", S, DebugDragon);
 		vm->RegisterFunction("DebugAliasRef", S, DebugAliasRef);
 		vm->RegisterFunction("DebugMissive", S, DebugMissiveP);
 		vm->RegisterFunction("DebugGesture", S, DebugGesture);

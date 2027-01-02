@@ -108,6 +108,11 @@ namespace LGD
 		ini.SetBoolValue("Modules", key.c_str(), on);
 		if (ini.SaveFile(file.c_str()) < 0) spdlog::warn("could not write {}", file);
 		else spdlog::info("module {} = {}", key, on);
+		if (key == "Greetings" || key == "DragonbornComments")  // 1.3.4: the voiced lines' switch globals at once, not at the next scan of people nearby
+			if (auto t = SKSE::GetTaskInterface()) t->AddTask([] {
+				std::scoped_lock l(Lock());
+				if (auto pc = RE::PlayerCharacter::GetSingleton()) MirrorGreetingGlobals(pc);
+			});
 	}
 
 	void LoadSettings()
@@ -125,6 +130,7 @@ namespace LGD
 		B("FactionsLetters", s.factionsLetters); B("VampireWerewolf", s.vampireWerewolf); B("NPCBehavior", s.npcBehavior); B("RumourAttacks", s.rumourAttacks);
 		B("Remarks", s.remarks); B("EstateRaids", s.estateRaids); B("Contracts", s.contracts);
 		B("Relationships", s.relationships); B("Rewards", s.rewards); B("Notifications", s.notifications);
+		B("DragonbornComments", s.dragonTalk);
 		g_ignoreDeaths = ini.GetBoolValue("Debug", "IgnoreDeaths", false);
 		if (ini.GetBoolValue("Debug", "Verbose", false)) {  // test runs: why people react or not (Game.cpp nearby counters)
 			spdlog::default_logger()->set_level(spdlog::level::debug);
@@ -774,6 +780,9 @@ namespace LGD
 		SetVoice(0x813, AxisPair(ax.aedric, ax.daedric) >= 5 ? 1.0f : 0.0f);
 		// Thalmor enemy (SR Improved rule, Suspicion.cpp) for the Thalmor comments in LegendeStimmen5.esp
 		SetVoice(0x814, Stat("thalmor_hostile") > 0 ? 1.0f : 0.0f);
+		// 1.3.4 (Nexus, Alternate Start): Skyrim Reputation's own "Dragonborn comments" switch; EspBuilder puts every line that
+		// takes you for the Dragonborn or Alduin's bane, or talks of dragons, behind it (LGDG_MCM_DragonbornComments)
+		SetVoice(0xC88, g_core.settings.dragonTalk ? 1.0f : 0.0f);
 	}
 
 	// ------------------------------------------------------------------ serialization

@@ -1,4 +1,4 @@
-// Legende - builds LegendeStimmen.esp .. LegendeStimmen4.esp: Skyrim Reputation's voiced greetings (Hello / Idle /
+﻿// Legende - builds LegendeStimmen.esp .. LegendeStimmen4.esp: Skyrim Reputation's voiced greetings (Hello / Idle /
 // Goodbye) moved onto Legende. Several ESL plugins because one ESL holds at most 2048 records; the later ones use the
 // earlier ones as masters for the switch globals and copied toggles (shared lines are copied into each plugin).
 //   1/2: general comments (good / unknown / bad / feared / guards); 3: vampire / werewolf, thane, necromancy, talk
@@ -188,6 +188,24 @@ static class Voices
     }
 
     static readonly HashSet<FormKey> vampireForms = new();
+
+    // the player is taken for the Dragonborn (Greybeards' summons done, MQ105 stage 60), Alduin's bane (MQ305 done) or
+    // Paarthurnax's fate is asked about; or the line itself talks of dragons / the Voice (also through its shared audio)
+    static readonly FormKey[] dragonQuests = { new(ModKey.FromNameAndExtension("Skyrim.esm"), 0x0713DC), new(ModKey.FromNameAndExtension("Skyrim.esm"), 0x03FA16) };
+    static readonly FormKey mq305 = new(ModKey.FromNameAndExtension("Skyrim.esm"), 0x046EF2);
+    static readonly Regex dragonWords = new(@"\b(dragon|dovah|alduin|thu'?um|greybeard|paarthurnax|miraak)", RegexOptions.IgnoreCase);
+    static bool Dragonish(IDialogResponsesGetter r, IEnumerable<IConditionGetter> conds)
+    {   // conds: the line's conditions as written (SRI's where SRI overrides them)
+        foreach (var c in conds)
+        {
+            var links = c.Data.EnumerateFormLinks().Select(l => l.FormKey).ToList();
+            if (links.Any(k => dragonQuests.Contains(k))) return true;
+            if (links.Contains(mq305) && c is IConditionFloatGetter f && f.ComparisonValue != 0) return true;
+        }
+        bool Said(IDialogResponsesGetter x) => x.Responses.Any(rr => dragonWords.IsMatch(rr.Text?.String ?? ""));
+        if (Said(r)) return true;
+        return !r.ResponseData.IsNull && byKey.TryGetValue(r.ResponseData.FormKey, out var sh) && sh is IDialogResponsesGetter shr && Said(shr);
+    }
 
     // SR's quest / fragment scripts of the whole-quest copies, renamed (Scriptname line and every renamed type)
     static int WriteScripts(string dir)
@@ -507,6 +525,11 @@ static class Voices
             nq.DialogConditions.AddRange(Rewrite(Source(q.FormKey, q.DialogConditions, q.EditorID!), q.EditorID!));
             mod.Quests.Add(nq);
         }
+        // ---- 1.3.4 (Nexus, Alternate Start): lines that take the player for the Dragonborn / Alduin's bane, or talk of
+        // dragons, all behind SR's own "Dragonborn comments" switch (LGDG_MCM_DragonbornComments, driven by LegendeCore.dll)
+        var dbSr = byEd["SR_MCM_DragonbornComments"].FormKey;
+        if (!map.TryGetValue(dbSr, out var dbGlobal)) throw new InvalidOperationException($"{plugin}: SR_MCM_DragonbornComments was not copied");
+        int dragonGated = 0;
         // ---- copy topics and infos, voice rename list
         var voiceMap = new List<(Dictionary<string, List<(string f, Match m)>> files, string oldId, string newBase)>();
         int unlinked = 0, saluted = 0, sriData = 0, idleNear = 0;
@@ -537,6 +560,13 @@ static class Voices
                     d.Target.Link.SetTo(playerRef);
                     nr.Conditions.Insert(0, new ConditionFloat { CompareOperator = CompareOperator.LessThan, ComparisonValue = IdleNear, Data = d });
                     idleNear++;
+                }
+                if (Dragonish(r, nr.Conditions) && !nr.Conditions.Any(c => c.Data is GetGlobalValueConditionData g && g.Global.Link.FormKey == dbGlobal))
+                {   // first and without OR: ANDed with SR's OR groups
+                    var d = new GetGlobalValueConditionData { RunOnType = Condition.RunOnType.Subject };
+                    d.Global.Link.SetTo(dbGlobal);
+                    nr.Conditions.Insert(0, new ConditionFloat { CompareOperator = CompareOperator.EqualTo, ComparisonValue = 1, Data = d });
+                    dragonGated++;
                 }
                 nr.VirtualMachineAdapter = Fragment(r, fullTopic);
                 if (Salute.Contains(r.FormKey.ID))
@@ -613,7 +643,9 @@ static class Voices
         report.Add($"   conditions: reputation->faction rank {repl}, keyword->global {kwRepl}, vampire->VampireStatus {vampRepl}, dropped {dropped}; removed links to other SR topics {unlinked}; leftover SR links {left}");
         report.Add($"   fragments: {string.Join(", ", frag.Select(kv => $"{kv.Key} {kv.Value}"))}; voice files copied {copied}, voiced infos without SR audio {silent}");
         report.Add($"   SRI: salute responses {saluted}, emotion / tired-line changes {sriData}, new tired line {(tiredKey is FormKey tkr ? $"0x{tkr.ID:X} in {tiredHolder!.EditorID}" : "-")}");
-        report.Add($"   Idle lines only within {IdleNear} units of the player: {idleNear}"); Console.WriteLine($"{Path.GetFileName(plugin)}: idle lines limited to {IdleNear} units: {idleNear}");
+        report.Add($"   Idle lines only within {IdleNear} units of the player: {idleNear}");
+        report.Add($"{plugin}: {dragonGated} lines behind the Dragonborn comments switch");
+        Console.WriteLine($"{Path.GetFileName(plugin)}: idle lines limited to {IdleNear} units: {idleNear}");
         return left == 0 ? 0 : 1;
     }
 }

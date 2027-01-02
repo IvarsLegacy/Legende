@@ -327,6 +327,8 @@ Relationships (Heartbound)
 Relationships	
 Notifications (top left)	
 Notifications	
+Dragonborn and dragon talk	
+(off for an Alternate Start character who is not the Dragonborn)	
 Judged by your race	
 Normal	
 Mild	
@@ -684,6 +686,7 @@ Prices, bonuses, fleeing and guards depending on your standing.
 Guilds react, letters arrive.	
 Your reputation affects Heartbound.	
 Short messages on important changes.	
+People call you Dragonborn, praise you as Alduin's bane and talk of the dragons you slew; the herald cries it. Switch off for an Alternate Start character who is not the Dragonborn.	
 Sigil, eyes, aura, halo or horns.	
 Outcasts (from -400)	
 From -400 morality the holds turn against you.	

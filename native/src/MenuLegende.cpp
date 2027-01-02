@@ -251,6 +251,7 @@ namespace LGD::UI
 			ModuleBox("Factions and courier letters", "FactionsLetters", s.factionsLetters, "");
 			ModuleBox("Relationships (Heartbound)", "Relationships", s.relationships, "");
 			ModuleBox("Notifications (top left)", "Notifications", s.notifications, "");
+			ModuleBox("Dragonborn and dragon talk", "DragonbornComments", s.dragonTalk, "(off for an Alternate Start character who is not the Dragonborn)");
 			ImGuiT::SeparatorText("Judged by your race");
 			{  // Skyrim Reputation's race scores, only the bad part scaled
 				static constexpr std::pair<const char*, float> kLevels[] = { { "Normal", 1.0f }, { "Mild", 0.5f }, { "Off", 0.0f }, { "Harsh", 1.5f } };

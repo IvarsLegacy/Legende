@@ -726,5 +726,8 @@
  "A dragon fell in {}: your property there earns 18 % more for 5 days, and raiders keep away.": "Ein Drache ist in {} gefallen: Dein Besitz dort bringt 5 Tage lang 18 % mehr ein, und Plünderer bleiben fern.",
  "Legende took over {} properties from Real Estate. You can disable Real Estate now.": "Legende hat {} Besitztümer von Real Estate übernommen. Du kannst Real Estate jetzt abschalten.",
  "Moral {:+.0f}": "Moral {:+.0f}",
- "{} has heard what people say about you, and believes it.": "{} hat gehört, was man über dich erzählt, und glaubt es."
+ "{} has heard what people say about you, and believes it.": "{} hat gehört, was man über dich erzählt, und glaubt es.",
+ "Dragonborn and dragon talk": "Drachenblut- und Drachengerede",
+ "(off for an Alternate Start character who is not the Dragonborn)": "(aus für eine Alternate-Start-Figur, die nicht das Drachenblut ist)",
+ "People call you Dragonborn, praise you as Alduin's bane and talk of the dragons you slew; the herald cries it. Switch off for an Alternate Start character who is not the Dragonborn.": "Die Leute nennen dich Drachenblut, feiern dich als Bezwinger Alduins und reden von den Drachen, die du erlegt hast; der Ausrufer verkündet es. Für eine Alternate-Start-Figur, die nicht das Drachenblut ist, abschalten."
 }

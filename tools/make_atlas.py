@@ -66,6 +66,8 @@ Every module can be turned off on its own: morality, the transformation, outcast
 
 Under "Other mods" each supported mod can be switched off separately. You can also tune how strongly people judge your race, how loud the spoken remarks are, and switch property off for the whole of Skyrim or for single towns (handy with city overhauls).
 
+Playing an alternate start character who is not the Dragonborn? Switch off "Dragonborn and dragon talk". Then nobody calls you Dragonborn or praises you as Alduin's bane, people don't greet you with dragon titles like Dragonslayer, nobody talks about the dragons you slew, and the herald doesn't announce it. Only Legende's own lines change. What the base game says about the Dragonborn stays as it is.
+
 The look of the book (themes and colours) is chosen in its Settings page too.
 """, G, tags=["settings", "mcm", "f1", "modules"])
 

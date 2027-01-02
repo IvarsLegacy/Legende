@@ -1,12 +1,13 @@
 {
  "version": 1,
- "_doc": "kind: earned (unlocked by condition), bought (title vendor / town crier; price in gold, needs minFame), nickname (given by the people after repeated deeds, can not be bought away, fades if behaviour stops). tone drives reactions: heroic | noble | holy | dark | fearsome | comic | shady | romantic. Only one title is active; NPCs who know you use it in greetings. Conditions: quest=EDID done; stat=counter>=n; moral/fame thresholds; hold=thane etc. voiceKey = key of the generated voice line set (data/voice_lines.json, generated later with ElevenLabs/Chatterbox).",
+ "_doc": "kind: earned (unlocked by condition), bought (title vendor / town crier; price in gold, needs minFame), nickname (given by the people after repeated deeds, can not be bought away, fades if behaviour stops). tone drives reactions: heroic | noble | holy | dark | fearsome | comic | shady | romantic. Only one title is active; NPCs who know you use it in greetings. Conditions: quest=EDID done; stat=counter>=n; moral/fame thresholds; hold=thane etc. voiceKey = key of the generated voice line set (data/voice_lines.json, generated later with ElevenLabs/Chatterbox). dragon: true = the title takes the player for the Dragonborn or a dragon slayer; with Legende.ini [Modules] DragonbornComments = 0 nobody greets you with it (Alternate Start).",
  "titles": [
   {
    "id": "drachenblut",
    "name": "Dragonborn",
    "kind": "earned",
    "tone": "heroic",
+   "dragon": true,
    "when": {
     "quest": "MQ105"
    },
@@ -17,6 +18,7 @@
    "name": "Dragonslayer",
    "kind": "earned",
    "tone": "heroic",
+   "dragon": true,
    "when": {
     "stat": {
      "dragons": 5
@@ -29,6 +31,7 @@
    "name": "Bane of Alduin",
    "kind": "earned",
    "tone": "heroic",
+   "dragon": true,
    "when": {
     "quest": "MQ305",
     "any": {
@@ -147,6 +150,7 @@
    "name": "Bane of Miraak",
    "kind": "earned",
    "tone": "heroic",
+   "dragon": true,
    "when": {
     "quest": "DLC2MQ06"
    },
@@ -530,6 +534,7 @@
    "name": "the Loudmouth",
    "kind": "nickname",
    "tone": "comic",
+   "dragon": true,
    "when": {
     "stat": {
      "shouts_in_town": 10
@@ -595,6 +600,7 @@
    "name": "Dragon Hunter",
    "kind": "earned",
    "tone": "heroic",
+   "dragon": true,
    "when": {
     "stat": {
      "dragons": 3

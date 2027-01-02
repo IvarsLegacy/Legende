@@ -832,6 +832,7 @@ namespace LGD::Book
 				{ "World", "Factions and courier letters", s.factionsLetters, "FactionsLetters", "Guilds react, letters arrive." },
 				{ "World", "Relationships (Heartbound)", s.relationships, "Relationships", "Your reputation affects Heartbound." },
 				{ "World", "Notifications (top left)", s.notifications, "Notifications", "Short messages on important changes." },
+				{ "World", "Dragonborn and dragon talk", s.dragonTalk, "DragonbornComments", "People call you Dragonborn, praise you as Alduin's bane and talk of the dragons you slew; the herald cries it. Switch off for an Alternate Start character who is not the Dragonborn." },
 				{ "Morality", "Transformation", s.transformation, "Transformation", "Sigil, eyes, aura, halo or horns." },
 				{ "Morality", "Outcasts (from -400)", s.outcast, "Outcast", "From -400 morality the holds turn against you." } };
 			{  // Skyrim Reputation's race scores: how people judge the player's race before they know the deeds
@@ -985,7 +986,7 @@ namespace LGD::Book
 				auto& s = Engine().settings;
 				const std::pair<const char*, bool*> keys[] = { { "Moral", &s.moral }, { "News", &s.news }, { "Standing", &s.standing }, { "Titles", &s.titles },
 					{ "VampireWerewolf", &s.vampireWerewolf }, { "Greetings", &s.greetings }, { "NPCBehavior", &s.npcBehavior }, { "RumourAttacks", &s.rumourAttacks }, { "Remarks", &s.remarks }, { "EstateRaids", &s.estateRaids }, { "Contracts", &s.contracts }, { "GameEffects", &s.gameEffects },
-					{ "FactionsLetters", &s.factionsLetters }, { "Relationships", &s.relationships }, { "Notifications", &s.notifications },
+					{ "FactionsLetters", &s.factionsLetters }, { "Relationships", &s.relationships }, { "Notifications", &s.notifications }, { "DragonbornComments", &s.dragonTalk },
 					{ "Transformation", &s.transformation }, { "Outcast", &s.outcast } };
 				for (auto& [k, v] : keys)  // the test entry (DebugBook) hands the command over in lower case
 					if (_stricmp(p[1].c_str(), k) == 0) { *v = !*v; SaveModuleSetting(k, *v); }

@@ -1155,7 +1155,7 @@ namespace Legende
 		if (!settings.titles || j.level <= Level::Newcomer) return {};
 		auto name = [&](const std::string& id) -> std::string {
 			for (auto& t : data.titles)
-				if (t.id == id) return t.name;
+				if (t.id == id) return t.dragon && !settings.dragonTalk ? std::string() : t.name;  // 1.3.4: no "Dragonborn" when switched off
 			return {};
 		};
 		auto nick = ActiveNicknames(now);

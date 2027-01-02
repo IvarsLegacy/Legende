@@ -142,6 +142,7 @@ namespace LGD
 		void Passing(RE::Actor* a, const Legende::Judgement& j, const Legende::Listener& l, float dist);
 		void Force();  // test: the next React / Passing speaks regardless of chance and rate limits
 		void DebugSay(RE::Actor* a, float dist = 150.0f, bool whisper = false);  // test: a "Liked" passing line in this person's voice, now, as if at dist
+		int  DebugDragon(const std::string& what, RE::Actor* a);  // test (1.3.4): worn title said / title greeting / dragon lines among 300 everyday picks
 		void Clear();
 	}
 	bool IsThaneOf(Legende::Hold h);
@@ -288,7 +289,7 @@ namespace LGD
 		void PayRenown(Legende::Core& c, double now); int Debug(const std::string& what, int a, int b);
 	}
 	namespace Afdi { void Init(); }  // 1.3.1 Aetherium Forge Destroys Items: artifacts destroyed in the forge are deeds
-	namespace Herald { void Load(const std::string& dataFolder); void Tick(); bool Near(); int Buy(int index); }
+	namespace Herald { void Load(const std::string& dataFolder); void Tick(); bool Near(); int Buy(int index); int DebugHeadlineIsDragon(); }
 
 	// ETHOS takeover (Ethos.cpp, Menu.cpp). Legende.esp keeps ETHOS's records at ETHOS id + 0x40.
 	namespace Ethos

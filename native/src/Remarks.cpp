@@ -89,6 +89,15 @@ namespace LGD::Remarks
 			return s;
 		}
 
+		bool DragonTalk(const std::string& l)
+		{
+			std::string s = l;
+			std::ranges::transform(s, s.begin(), [](unsigned char ch) { return static_cast<char>(std::tolower(ch)); });
+			for (auto w : { "dragon", "dovah", "alduin", "thu'um", "greybeard", "miraak" })
+				if (s.find(w) != std::string::npos) return true;
+			return false;
+		}
+
 		// a line from the set; lines naming {partner} or {title} only when there is one. The voice id is the line's place
 		// in remarks.json (tools/voices/male_eventoned.py names the recordings the same way); names said at runtime have none.
 		std::optional<Picked> PickLine(const char* group, const std::map<std::string, Lines>& m, const std::string& key, const std::string& title = {},
@@ -99,6 +108,7 @@ namespace LGD::Remarks
 			std::vector<std::size_t> ok;
 			for (std::size_t i = 0; i < it->second.size(); ++i) {
 				auto& l = it->second[i];
+				if (!Engine().settings.dragonTalk && DragonTalk(l)) continue;  // 1.3.4: "Heard he slew another dragon." (Alternate Start)
 				if ((partner.empty() ? l.find("{partner}") == std::string::npos : true) && (title.empty() ? l.find("{title}") == std::string::npos : true)) ok.push_back(i);
 			}
 			if (ok.empty()) return std::nullopt;
@@ -129,6 +139,8 @@ namespace LGD::Remarks
 		{
 			auto v = VoiceOf(a);
 			if (!v || !c.settings.titles || c.state.activeTitle.empty()) return std::nullopt;
+			for (auto& t : c.data.titles)
+				if (t.id == c.state.activeTitle && t.dragon && !c.settings.dragonTalk) return std::nullopt;  // 1.3.4: no "Hail, Dragonborn!"
 			const int n = std::uniform_int_distribution<int>(1, 2)(g_rng);
 			for (auto id : { std::format("titlegreet_{}_{}_{}", c.state.activeTitle, n, PlayerFemale() ? "f" : "m"), std::format("titlegreet_{}_{}", c.state.activeTitle, n) })
 				if (auto it = v->lines.find(id); it != v->lines.end() && v->files.contains(id)) return Picked{ it->second, id };
@@ -179,7 +191,7 @@ namespace LGD::Remarks
 		{
 			if (!c.settings.titles || c.state.activeTitle.empty()) return {};
 			for (auto& t : c.data.titles)
-				if (t.id == c.state.activeTitle) return UI::TitleName(t.name);
+				if (t.id == c.state.activeTitle) return t.dragon && !c.settings.dragonTalk ? std::string() : UI::TitleName(t.name);
 			return {};
 		}
 		std::string WornTone(Core& c)
@@ -230,6 +242,32 @@ namespace LGD::Remarks
 			(void)a;
 			return std::nullopt;
 		}
+	}
+
+	// test (1.3.4, dragon talk): caller holds Lock()
+	int DebugDragon(const std::string& what, RE::Actor* a)
+	{
+		auto& c = Engine();
+		if (what == "worn") return WornTitle(c).empty() ? 0 : 1;
+		if (what == "greet") {
+			if (a) return TitleGreet(a, c) ? 1 : 0;
+			int voiced = 0, n = 0;  // every person loaded nearby with a recorded voice
+			if (auto pl = RE::ProcessLists::GetSingleton())
+				for (auto& h : pl->highActorHandles)
+					if (auto x = h.get(); x && VoiceOf(x.get())) {
+						++voiced;
+						for (int k = 0; k < 4; ++k) n += TitleGreet(x.get(), c) ? 1 : 0;
+					}
+			spdlog::info("dragon test: {} voiced people nearby, {} title greetings", voiced, n);
+			return voiced ? n : -1;
+		}
+		if (what == "everyday") {
+			int n = 0;
+			for (int i = 0; i < 300; ++i)
+				if (auto l = PickLine("new", g_new, "everyday"); l && DragonTalk(l->text)) ++n;
+			return n;
+		}
+		return -1;
 	}
 
 	void Load(const std::string& dataFolder)
